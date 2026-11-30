@@ -1,17 +1,22 @@
 {
   "description": "Period counted from the letter date. The amount is only under review and must not be reported as due.",
-  "sender": "Arbeitsagentur Musterstadt",
-  "reference": "000TEST0008",
-  "letter_date": "2026-11-16",
-  "subject": "Anhörung zu einer möglichen Überzahlung",
-  "actions": [
-    {"kind": "respond", "required": false, "quote": "geben wir Ihnen Gelegenheit, sich zu äußern"}
-  ],
-  "amounts": [
-    {"kind": "information", "value": "318.20", "currency": "EUR", "quote": "in Höhe von 318,20 EUR"}
-  ],
-  "deadlines": [
-    {"kind": "response", "rule": {"type": "after_letter_date", "amount": 2, "unit": "week"}, "due_date": "2026-11-30", "quote": "innerhalb von zwei Wochen nach dem Datum dieses Schreibens"}
-  ],
-  "appointments": []
+  "extraction": {
+    "sender": {"value": "Arbeitsagentur Musterstadt", "quote": "Arbeitsagentur Musterstadt"},
+    "reference": {"value": "000TEST0008", "quote": "Kundennummer: 000TEST0008"},
+    "letter_date": {"value": "2026-11-16", "quote": "Datum: 16.11.2026"},
+    "subject": {"value": "Anhörung zu einer möglichen Überzahlung", "quote": "Anhörung zu einer möglichen Überzahlung"},
+    "actions": [
+      {"kind": "respond", "required": false, "quote": "geben wir Ihnen Gelegenheit, sich zu äußern"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "318.20", "currency": "EUR", "quote": "in Höhe von 318,20 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "response", "rule": {"type": "after_letter_date", "amount": 2, "unit": "week"}, "quote": "innerhalb von zwei Wochen nach dem Datum dieses Schreibens"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2026-11-30"}
+  ]
 }

@@ -1,19 +1,22 @@
 {
   "description": "An appointment with a date and time, but no deadline.",
-  "sender": "Stadt Musterstadt, Ausländerbehörde",
-  "reference": "ABH-TEST-0003",
-  "letter_date": "2026-10-12",
-  "subject": "Terminbestätigung: Verlängerung Ihrer Aufenthaltserlaubnis",
-  "actions": [
-    {"kind": "attend", "required": true, "quote": "haben wir folgenden Termin für Sie reserviert"},
-    {"kind": "bring_documents", "required": true, "quote": "Bitte bringen Sie folgende Unterlagen mit"},
-    {"kind": "pay", "required": true, "quote": "Die Gebühr ist beim Termin mit Karte zu zahlen."}
-  ],
-  "amounts": [
-    {"kind": "payment_due", "value": "93.00", "currency": "EUR", "quote": "eine Gebühr von 93,00 EUR"}
-  ],
-  "deadlines": [],
-  "appointments": [
-    {"start": "2026-11-10T09:30", "location": "Raum 2.14, Rathausprobe 3, 00000 Musterstadt", "quote": "Dienstag, 10.11.2026, 09:30 Uhr"}
-  ]
+  "extraction": {
+    "sender": {"value": "Stadt Musterstadt, Ausländerbehörde", "quote": "Stadt Musterstadt Ausländerbehörde"},
+    "reference": {"value": "ABH-TEST-0003", "quote": "Aktenzeichen: ABH-TEST-0003"},
+    "letter_date": {"value": "2026-10-12", "quote": "Datum: 12.10.2026"},
+    "subject": {"value": "Terminbestätigung: Verlängerung Ihrer Aufenthaltserlaubnis", "quote": "Terminbestätigung: Verlängerung Ihrer Aufenthaltserlaubnis"},
+    "actions": [
+      {"kind": "attend", "required": true, "quote": "haben wir folgenden Termin für Sie reserviert"},
+      {"kind": "bring_documents", "required": true, "quote": "Bitte bringen Sie folgende Unterlagen mit"},
+      {"kind": "pay", "required": true, "quote": "Die Gebühr ist beim Termin mit Karte zu zahlen."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "93.00", "currency": "EUR", "quote": "eine Gebühr von 93,00 EUR"}
+    ],
+    "deadlines": [],
+    "appointments": [
+      {"date": "2026-11-10", "time": "09:30", "location": "Raum 2.14, Rathausprobe 3, 00000 Musterstadt", "quote": "Dienstag, 10.11.2026, 09:30 Uhr"}
+    ]
+  },
+  "deadline_results": []
 }

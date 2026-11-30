@@ -1,19 +1,24 @@
 {
   "description": "The deadline depends on when the letter arrived, which the letter cannot say. It must stay unresolved.",
-  "sender": "Stadt Musterstadt, Stadtkasse",
-  "reference": "SK-TEST-0006",
-  "letter_date": "2026-10-19",
-  "subject": "Mahnung",
-  "actions": [
-    {"kind": "pay", "required": true, "quote": "Bitte zahlen Sie den Gesamtbetrag"}
-  ],
-  "amounts": [
-    {"kind": "information", "value": "120.00", "currency": "EUR", "quote": "Hundesteuer: 120,00 EUR"},
-    {"kind": "information", "value": "5.00", "currency": "EUR", "quote": "Mahngebühr: 5,00 EUR"},
-    {"kind": "payment_due", "value": "125.00", "currency": "EUR", "quote": "Gesamtbetrag: 125,00 EUR"}
-  ],
-  "deadlines": [
-    {"kind": "payment", "rule": {"type": "after_receipt", "amount": 1, "unit": "week"}, "due_date": null, "unresolved_reason": "receipt_date_unknown", "quote": "innerhalb einer Woche nach Zugang dieses Schreibens"}
-  ],
-  "appointments": []
+  "extraction": {
+    "sender": {"value": "Stadt Musterstadt, Stadtkasse", "quote": "Stadt Musterstadt Stadtkasse"},
+    "reference": {"value": "SK-TEST-0006", "quote": "Kassenzeichen: SK-TEST-0006"},
+    "letter_date": {"value": "2026-10-19", "quote": "Datum: 19.10.2026"},
+    "subject": {"value": "Mahnung", "quote": "Mahnung"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Bitte zahlen Sie den Gesamtbetrag"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "120.00", "currency": "EUR", "quote": "Hundesteuer: 120,00 EUR"},
+      {"kind": "information", "value": "5.00", "currency": "EUR", "quote": "Mahngebühr: 5,00 EUR"},
+      {"kind": "payment_due", "value": "125.00", "currency": "EUR", "quote": "Gesamtbetrag: 125,00 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "after_receipt", "amount": 1, "unit": "week"}, "quote": "innerhalb einer Woche nach Zugang dieses Schreibens"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "unresolved", "reason": "receipt_date_unknown"}
+  ]
 }

@@ -1,15 +1,20 @@
 {
   "description": "Simple case: one fixed deadline and a list of documents to submit.",
-  "sender": "Jobcenter Musterstadt",
-  "reference": "JC-TEST-0002",
-  "letter_date": "2026-10-05",
-  "subject": "Aufforderung zur Mitwirkung",
-  "actions": [
-    {"kind": "submit_documents", "required": true, "quote": "Bitte reichen Sie bis zum 26.10.2026 folgende Unterlagen ein"}
-  ],
-  "amounts": [],
-  "deadlines": [
-    {"kind": "submission", "rule": {"type": "fixed_date", "date": "2026-10-26"}, "due_date": "2026-10-26", "quote": "bis zum 26.10.2026"}
-  ],
-  "appointments": []
+  "extraction": {
+    "sender": {"value": "Jobcenter Musterstadt", "quote": "Jobcenter Musterstadt"},
+    "reference": {"value": "JC-TEST-0002", "quote": "Unser Zeichen: JC-TEST-0002"},
+    "letter_date": {"value": "2026-10-05", "quote": "Datum: 05.10.2026"},
+    "subject": {"value": "Aufforderung zur Mitwirkung", "quote": "Aufforderung zur Mitwirkung"},
+    "actions": [
+      {"kind": "submit_documents", "required": true, "quote": "Bitte reichen Sie bis zum 26.10.2026 folgende Unterlagen ein"}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "submission", "rule": {"type": "fixed_date", "date": "2026-10-26"}, "quote": "bis zum 26.10.2026"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2026-10-26"}
+  ]
 }

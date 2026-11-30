@@ -24,14 +24,22 @@ Requirements: [uv](https://docs.astral.sh/uv/), Python 3.13 and Node.js 24 with 
 
 On Windows with Smart App Control, install Python from [python.org](https://www.python.org/downloads/). The unsigned builds that uv downloads may be blocked.
 
-To change settings, copy `.env.example` to `.env` in the repository root.
+Copy `.env.example` to `.env` in the repository root. To analyse letters, set `AI_MODEL` and, for a hosted service, `AI_API_KEY`. Everything else works without them.
+
+The letter's text is sent to the configured AI service, so use synthetic letters only.
 
 Start the backend:
 
 ```sh
 cd backend
 uv sync --locked
-uv run python -m uvicorn app.main:app --reload
+uv run --env-file ../.env python -m uvicorn app.main:app --reload
+```
+
+To analyse a synthetic letter, run in `backend/` while the backend is running (in PowerShell, use `curl.exe`):
+
+```sh
+curl -H "Content-Type: application/pdf" --data-binary "@../data/synthetic-letters/02-jobcenter-documents/letter.pdf" http://127.0.0.1:8000/letters/analysis
 ```
 
 In a second terminal, start the frontend:

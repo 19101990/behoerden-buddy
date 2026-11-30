@@ -158,16 +158,27 @@ class CalculatedDeadline(Schema):
     due_date: dt.date
 
 
+UnresolvedReason = Literal[
+    # The letter does not say enough.
+    "letter_date_unknown",
+    "receipt_date_unknown",
+    "service_date_unknown",
+    "finality_date_unknown",
+    "recurring",
+    "rule_unclear",
+    "delivery_day_ambiguous",
+    # The letter does not clearly support what the AI reported.
+    "quote_not_found",
+    "date_not_in_quote",
+    "date_implausible",
+    "period_not_in_quote",
+    "delivery_rule_not_found",
+]
+
+
 class UnresolvedDeadline(Schema):
     status: Literal["unresolved"]
-    reason: Literal[
-        "letter_date_unknown",
-        "receipt_date_unknown",
-        "service_date_unknown",
-        "finality_date_unknown",
-        "recurring",
-        "rule_unclear",
-    ]
+    reason: UnresolvedReason
 
 
 DeadlineResult = Annotated[

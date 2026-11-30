@@ -1,0 +1,25 @@
+Musterkasse Gesundheit
+Gesetzliche Krankenversicherung
+Probestraße 4
+00000 Musterstadt
+---
+Herrn
+Max Muster
+Testweg 8
+00000 Musterstadt
+---
+Versichertennummer: X000000004
+Datum: 14.09.2026
+---
+Ihr Antrag auf eine Haushaltshilfe
+---
+Sehr geehrter Herr Muster,
+
+wir haben Ihren Antrag vom 01.09.2026 geprüft. Leider können wir die Kosten für eine Haushaltshilfe nicht übernehmen, weil die Voraussetzungen nach § 38 SGB V nicht erfüllt sind.
+
+Rechtsbehelfsbelehrung
+
+Gegen diesen Bescheid können Sie innerhalb eines Monats nach seiner Bekanntgabe schriftlich, in elektronischer Form oder zur Niederschrift bei der Musterkasse Gesundheit Widerspruch einlegen. Ein Bescheid, der durch die Post übermittelt wird, gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben. Dies gilt nicht, wenn er nicht oder zu einem späteren Zeitpunkt zugegangen ist.
+
+Mit freundlichen Grüßen
+Ihre Musterkasse Gesundheit

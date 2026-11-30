@@ -1,0 +1,26 @@
+Stadt Musterstadt
+Jugendamt
+Rathausprobe 3
+00000 Musterstadt
+---
+Familie
+Beispiel
+Testweg 5
+00000 Musterstadt
+---
+Aktenzeichen: KITA-TEST-0009
+Datum: 09.11.2026
+---
+Elternbeitrag für die Kindertagesbetreuung ab Januar 2027
+---
+Sehr geehrte Familie Beispiel,
+
+ab dem 01.01.2027 beträgt Ihr vorläufiger Elternbeitrag 145,00 EUR monatlich. Der Beitrag ist jeweils bis zum 5. eines Monats zu zahlen.
+
+Für die endgültige Berechnung benötigen wir Ihren Einkommensnachweis für 2025 bis zum 04.12.2026.
+
+Möchten Sie die Geschwisterermäßigung nutzen, stellen Sie den Antrag bitte bis zum 18.12.2026.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Vorlage

@@ -1,0 +1,15 @@
+{
+  "description": "Relative objection period whose last day falls on a Sunday and moves to Monday. The application date is a distractor.",
+  "sender": "Musterkasse Gesundheit",
+  "reference": "X000000004",
+  "letter_date": "2026-09-14",
+  "subject": "Ihr Antrag auf eine Haushaltshilfe",
+  "actions": [
+    {"kind": "object", "required": false, "quote": "Gegen diesen Bescheid können Sie innerhalb eines Monats nach seiner Bekanntgabe"}
+  ],
+  "amounts": [],
+  "deadlines": [
+    {"kind": "objection", "rule": {"type": "after_deemed_delivery", "delivery_days": 4, "amount": 1, "unit": "month"}, "due_date": "2026-10-19", "quote": "innerhalb eines Monats nach seiner Bekanntgabe"}
+  ],
+  "appointments": []
+}

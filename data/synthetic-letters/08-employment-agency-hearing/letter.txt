@@ -1,0 +1,25 @@
+Arbeitsagentur Musterstadt
+Probeplatz 9
+00000 Musterstadt
+---
+Frau
+Ana Exempel
+Testweg 11
+00000 Musterstadt
+---
+Kundennummer: 000TEST0008
+Datum: 16.11.2026
+---
+Anhörung zu einer möglichen Überzahlung
+---
+Sehr geehrte Frau Exempel,
+
+nach unseren Unterlagen haben Sie im September 2026 Arbeitslosengeld in Höhe von 318,20 EUR erhalten, obwohl Sie bereits eine Beschäftigung aufgenommen hatten.
+
+Bevor wir über eine Rückforderung entscheiden, geben wir Ihnen Gelegenheit, sich zu äußern (§ 24 SGB X). Ihre Äußerung erbitten wir innerhalb von zwei Wochen nach dem Datum dieses Schreibens.
+
+Bitte überweisen Sie derzeit noch nichts. Wenn Sie sich nicht äußern, entscheiden wir nach Aktenlage.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

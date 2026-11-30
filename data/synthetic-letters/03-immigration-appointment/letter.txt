@@ -1,0 +1,33 @@
+Stadt Musterstadt
+Ausländerbehörde
+Rathausprobe 3
+00000 Musterstadt
+---
+Frau
+Ana Exempel
+Testweg 11
+00000 Musterstadt
+---
+Aktenzeichen: ABH-TEST-0003
+Datum: 12.10.2026
+---
+Terminbestätigung: Verlängerung Ihrer Aufenthaltserlaubnis
+---
+Sehr geehrte Frau Exempel,
+
+für die Verlängerung Ihrer Aufenthaltserlaubnis haben wir folgenden Termin für Sie reserviert:
+
+Dienstag, 10.11.2026, 09:30 Uhr
+Raum 2.14, Rathausprobe 3, 00000 Musterstadt
+
+Bitte bringen Sie folgende Unterlagen mit:
+- gültiger Reisepass
+- aktuelles biometrisches Lichtbild
+- Nachweis der Krankenversicherung
+- aktueller Arbeitsvertrag
+
+Für die Verlängerung wird eine Gebühr von 93,00 EUR erhoben. Die Gebühr ist beim Termin mit Karte zu zahlen.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Vorlage

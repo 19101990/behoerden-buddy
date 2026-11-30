@@ -1,13 +1,16 @@
 {
   "description": "Information only: several dates and an amount, but no deadline and nothing to do.",
-  "sender": "Rentenstelle Musterland",
-  "reference": "00 000000 B 005",
-  "letter_date": "2026-11-02",
-  "subject": "Ihre Renteninformation 2026",
-  "actions": [],
-  "amounts": [
-    {"kind": "information", "value": "712.45", "currency": "EUR", "quote": "monatlichen Regelaltersrente von 712,45 EUR"}
-  ],
-  "deadlines": [],
-  "appointments": []
+  "extraction": {
+    "sender": {"value": "Rentenstelle Musterland", "quote": "Rentenstelle Musterland"},
+    "reference": {"value": "00 000000 B 005", "quote": "Versicherungsnummer: 00 000000 B 005"},
+    "letter_date": {"value": "2026-11-02", "quote": "Datum: 02.11.2026"},
+    "subject": {"value": "Ihre Renteninformation 2026", "quote": "Ihre Renteninformation 2026"},
+    "actions": [],
+    "amounts": [
+      {"kind": "information", "value": "712.45", "currency": "EUR", "quote": "monatlichen Regelaltersrente von 712,45 EUR"}
+    ],
+    "deadlines": [],
+    "appointments": []
+  },
+  "deadline_results": []
 }

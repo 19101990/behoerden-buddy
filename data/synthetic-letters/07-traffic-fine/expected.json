@@ -1,22 +1,28 @@
 {
   "description": "Two chained deadlines. Neither can be calculated, because the formal service date is not in the letter.",
-  "sender": "Kreis Musterland, Bußgeldstelle",
-  "reference": "OWI-TEST-0007",
-  "letter_date": "2026-10-21",
-  "subject": "Bußgeldbescheid",
-  "actions": [
-    {"kind": "pay", "required": true, "quote": "Zahlen Sie den Gesamtbetrag"},
-    {"kind": "object", "required": false, "quote": "Gegen diesen Bescheid können Sie innerhalb von zwei Wochen nach Zustellung"}
-  ],
-  "amounts": [
-    {"kind": "information", "value": "70.00", "currency": "EUR", "quote": "Geldbuße: 70,00 EUR"},
-    {"kind": "information", "value": "25.00", "currency": "EUR", "quote": "Gebühr: 25,00 EUR"},
-    {"kind": "information", "value": "3.50", "currency": "EUR", "quote": "Auslagen: 3,50 EUR"},
-    {"kind": "payment_due", "value": "98.50", "currency": "EUR", "quote": "Gesamtbetrag: 98,50 EUR"}
-  ],
-  "deadlines": [
-    {"kind": "objection", "rule": {"type": "after_formal_service", "amount": 2, "unit": "week"}, "due_date": null, "unresolved_reason": "service_date_unknown", "quote": "innerhalb von zwei Wochen nach Zustellung"},
-    {"kind": "payment", "rule": {"type": "after_finality", "amount": 2, "unit": "week"}, "due_date": null, "unresolved_reason": "finality_date_unknown", "quote": "spätestens zwei Wochen nach Rechtskraft dieses Bescheides"}
-  ],
-  "appointments": []
+  "extraction": {
+    "sender": {"value": "Kreis Musterland, Bußgeldstelle", "quote": "Kreis Musterland Bußgeldstelle"},
+    "reference": {"value": "OWI-TEST-0007", "quote": "Aktenzeichen: OWI-TEST-0007"},
+    "letter_date": {"value": "2026-10-21", "quote": "Datum: 21.10.2026"},
+    "subject": {"value": "Bußgeldbescheid", "quote": "Bußgeldbescheid"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Zahlen Sie den Gesamtbetrag"},
+      {"kind": "object", "required": false, "quote": "Gegen diesen Bescheid können Sie innerhalb von zwei Wochen nach Zustellung"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "70.00", "currency": "EUR", "quote": "Geldbuße: 70,00 EUR"},
+      {"kind": "information", "value": "25.00", "currency": "EUR", "quote": "Gebühr: 25,00 EUR"},
+      {"kind": "information", "value": "3.50", "currency": "EUR", "quote": "Auslagen: 3,50 EUR"},
+      {"kind": "payment_due", "value": "98.50", "currency": "EUR", "quote": "Gesamtbetrag: 98,50 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "objection", "rule": {"type": "after_formal_service", "amount": 2, "unit": "week"}, "quote": "innerhalb von zwei Wochen nach Zustellung"},
+      {"kind": "payment", "rule": {"type": "after_finality", "amount": 2, "unit": "week"}, "quote": "spätestens zwei Wochen nach Rechtskraft dieses Bescheides"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "unresolved", "reason": "service_date_unknown"},
+    {"status": "unresolved", "reason": "finality_date_unknown"}
+  ]
 }

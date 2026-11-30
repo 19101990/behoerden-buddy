@@ -1,6 +1,10 @@
-from fastapi import APIRouter, HTTPException, Request, Response
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
+from app.ai import LetterModel, ModelError, ModelErrorCode, get_model
+from app.analysis import LetterAnalysis, analyze
 from app.pdf_text import (
     MAX_CHARACTERS,
     MAX_PAGES,
@@ -22,6 +26,23 @@ PDF_MESSAGES: dict[PdfErrorCode, str] = {
     "too_much_text": f"This PDF has more than {MAX_CHARACTERS:,} characters.",
     "too_complex": "This PDF takes too long to read.",
     "no_text": "No text was found. Scanned letters are not supported yet.",
+}
+
+MODEL_ERRORS: dict[ModelErrorCode, tuple[int, str]] = {
+    "not_configured": (503, "No AI model is configured."),
+    "rate_limited": (503, "The AI service's limit was reached. Try again later."),
+    "letter_too_long": (422, "This letter is too long for the AI model."),
+    "unavailable": (502, "The AI service could not be reached or refused the request."),
+    "invalid_answer": (502, "The AI model did not give a usable answer."),
+}
+
+PDF_REQUEST = {
+    "requestBody": {
+        "required": True,
+        "content": {
+            "application/pdf": {"schema": {"type": "string", "format": "binary"}}
+        },
+    }
 }
 
 router = APIRouter()
@@ -54,28 +75,54 @@ async def read_body(request: Request) -> bytes:
     return bytes(body)
 
 
-@router.post(
-    "/letters",
-    openapi_extra={
-        "requestBody": {
-            "required": True,
-            "content": {
-                "application/pdf": {"schema": {"type": "string", "format": "binary"}}
-            },
-        }
-    },
-)
-async def upload_letter(request: Request, response: Response) -> LetterText:
-    """Read a PDF letter and return its text. Nothing is stored."""
+async def read_letter(request: Request) -> LetterText:
     data = await read_body(request)
     media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
     if media_type != "application/pdf":
         raise error(415, "unsupported_type", "Only PDF files are supported.")
 
     try:
-        letter = await run_in_threadpool(read_pdf_isolated, data)
+        return await run_in_threadpool(read_pdf_isolated, data)
     except PdfError as exc:
         raise error(422, exc.code, PDF_MESSAGES[exc.code]) from None
 
+
+@router.post("/letters", openapi_extra=PDF_REQUEST)
+async def upload_letter(request: Request, response: Response) -> LetterText:
+    """Read a PDF letter and return its text. Nothing is stored or sent to an AI."""
+    letter = await read_letter(request)
     response.headers["Cache-Control"] = "no-store"
     return letter
+
+
+class AnalysisResponse(LetterAnalysis):
+    page_count: int
+    pages_without_text: list[int]
+
+
+@router.post("/letters/analysis", openapi_extra=PDF_REQUEST)
+async def analyze_letter(
+    request: Request,
+    response: Response,
+    model: Annotated[LetterModel | None, Depends(get_model)],
+) -> AnalysisResponse:
+    """Send a PDF letter's text to the configured AI and return checked results."""
+    letter = await read_letter(request)
+    try:
+        if model is None:
+            raise ModelError("not_configured")
+        extraction = await model.extract(letter.text)
+    except ModelError as exc:
+        status_code, message = MODEL_ERRORS[exc.code]
+        raise error(status_code, exc.code, message) from None
+
+    analysis = analyze(extraction, letter.text)
+    response.headers["Cache-Control"] = "no-store"
+    return AnalysisResponse(
+        extraction=analysis.extraction,
+        deadline_results=analysis.deadline_results,
+        unverified=analysis.unverified,
+        addresses_ai=analysis.addresses_ai,
+        page_count=letter.page_count,
+        pages_without_text=letter.pages_without_text,
+    )

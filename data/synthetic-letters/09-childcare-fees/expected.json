@@ -1,0 +1,21 @@
+{
+  "description": "Two fixed deadlines, one of them optional, plus a recurring payment.",
+  "sender": "Stadt Musterstadt, Jugendamt",
+  "reference": "KITA-TEST-0009",
+  "letter_date": "2026-11-09",
+  "subject": "Elternbeitrag für die Kindertagesbetreuung ab Januar 2027",
+  "actions": [
+    {"kind": "pay", "required": true, "quote": "Der Beitrag ist jeweils bis zum 5. eines Monats zu zahlen."},
+    {"kind": "submit_documents", "required": true, "quote": "benötigen wir Ihren Einkommensnachweis für 2025"},
+    {"kind": "apply", "required": false, "quote": "Möchten Sie die Geschwisterermäßigung nutzen, stellen Sie den Antrag"}
+  ],
+  "amounts": [
+    {"kind": "payment_due", "value": "145.00", "currency": "EUR", "quote": "145,00 EUR monatlich"}
+  ],
+  "deadlines": [
+    {"kind": "payment", "rule": {"type": "recurring_monthly", "day": 5, "start": "2027-01-01"}, "due_date": null, "unresolved_reason": "recurring", "quote": "jeweils bis zum 5. eines Monats"},
+    {"kind": "submission", "rule": {"type": "fixed_date", "date": "2026-12-04"}, "due_date": "2026-12-04", "quote": "bis zum 04.12.2026"},
+    {"kind": "application", "rule": {"type": "fixed_date", "date": "2026-12-18"}, "due_date": "2026-12-18", "quote": "bis zum 18.12.2026"}
+  ],
+  "appointments": []
+}

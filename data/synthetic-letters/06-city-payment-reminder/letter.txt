@@ -1,0 +1,29 @@
+Stadt Musterstadt
+Stadtkasse
+Rathausprobe 3
+00000 Musterstadt
+---
+Herrn
+Paul Probe
+Testweg 14
+00000 Musterstadt
+---
+Kassenzeichen: SK-TEST-0006
+Datum: 19.10.2026
+---
+Mahnung
+---
+Sehr geehrter Herr Probe,
+
+die folgende Forderung war am 01.10.2026 fällig und wurde bisher nicht bezahlt:
+
+Hundesteuer: 120,00 EUR
+Mahngebühr: 5,00 EUR
+Gesamtbetrag: 125,00 EUR
+
+Bitte zahlen Sie den Gesamtbetrag innerhalb einer Woche nach Zugang dieses Schreibens. Andernfalls kann die Vollstreckung eingeleitet werden.
+
+Sollten Sie inzwischen gezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos.
+
+Mit freundlichen Grüßen
+Ihre Stadtkasse

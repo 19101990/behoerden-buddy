@@ -1,0 +1,27 @@
+Finanzamt Musterstadt
+Beispielallee 1
+00000 Musterstadt
+---
+Frau
+Erika Beispiel
+Testweg 5
+00000 Musterstadt
+---
+Steuernummer: 000/0000/0001
+Datum: 10.09.2026
+---
+Bescheid für 2025 über Einkommensteuer
+---
+Sehr geehrte Frau Beispiel,
+
+die Einkommensteuer für das Jahr 2025 wird auf 4.812,00 EUR festgesetzt. Durch Steuerabzug vom Lohn wurden bereits 4.350,00 EUR entrichtet.
+
+Bitte zahlen Sie den verbleibenden Betrag von 462,00 EUR spätestens bis zum 16.10.2026 unter Angabe Ihrer Steuernummer.
+
+Rechtsbehelfsbelehrung
+
+Gegen diesen Bescheid kann Einspruch eingelegt werden. Die Frist für die Einlegung des Einspruchs beträgt einen Monat. Sie beginnt mit Ablauf des Tages, an dem Ihnen dieser Bescheid bekannt gegeben worden ist. Bei Zusendung durch einfachen Brief gilt die Bekanntgabe mit dem vierten Tag nach Aufgabe zur Post als bewirkt, es sei denn, dass der Bescheid zu einem späteren Zeitpunkt zugegangen ist.
+
+Der Einspruch ist beim Finanzamt Musterstadt schriftlich oder elektronisch einzureichen oder dort zur Niederschrift zu erklären. Auch bei einem Einspruch bleibt der Betrag zunächst fällig.
+
+Dieser Bescheid ist maschinell erstellt und ohne Unterschrift gültig.

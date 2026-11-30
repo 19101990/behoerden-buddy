@@ -1,0 +1,21 @@
+{
+  "description": "Two deadlines with different rules: a fixed payment date and an objection period that starts with deemed delivery.",
+  "sender": "Finanzamt Musterstadt",
+  "reference": "000/0000/0001",
+  "letter_date": "2026-09-10",
+  "subject": "Bescheid für 2025 über Einkommensteuer",
+  "actions": [
+    {"kind": "pay", "required": true, "quote": "Bitte zahlen Sie den verbleibenden Betrag von 462,00 EUR"},
+    {"kind": "object", "required": false, "quote": "Gegen diesen Bescheid kann Einspruch eingelegt werden."}
+  ],
+  "amounts": [
+    {"kind": "information", "value": "4812.00", "currency": "EUR", "quote": "auf 4.812,00 EUR festgesetzt"},
+    {"kind": "information", "value": "4350.00", "currency": "EUR", "quote": "bereits 4.350,00 EUR entrichtet"},
+    {"kind": "payment_due", "value": "462.00", "currency": "EUR", "quote": "den verbleibenden Betrag von 462,00 EUR"}
+  ],
+  "deadlines": [
+    {"kind": "payment", "rule": {"type": "fixed_date", "date": "2026-10-16"}, "due_date": "2026-10-16", "quote": "spätestens bis zum 16.10.2026"},
+    {"kind": "objection", "rule": {"type": "after_deemed_delivery", "delivery_days": 4, "amount": 1, "unit": "month"}, "due_date": "2026-10-14", "quote": "Die Frist für die Einlegung des Einspruchs beträgt einen Monat."}
+  ],
+  "appointments": []
+}

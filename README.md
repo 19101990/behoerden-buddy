@@ -17,3 +17,43 @@ Early development. The first milestone is uploading a letter and displaying its 
 - Use synthetic letters only for development, testing, and demos.
 - Never commit secrets; keep them in a local `.env` file.
 - Require explicit user approval before saving drafts or creating calendar entries.
+
+## Local development
+
+Requirements: [uv](https://docs.astral.sh/uv/), Python 3.13 and Node.js 24 with npm 11.
+
+On Windows with Smart App Control, install Python from [python.org](https://www.python.org/downloads/). The unsigned builds that uv downloads may be blocked.
+
+To change settings, copy `.env.example` to `.env` in the repository root.
+
+Start the backend:
+
+```sh
+cd backend
+uv sync --locked
+uv run python -m uvicorn app.main:app --reload
+```
+
+In a second terminal, start the frontend:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. The page should show "Backend connected".
+
+Run the checks:
+
+```sh
+# In backend/
+uv run python -m pytest
+uv run python -m ruff check .
+uv run python -m ruff format --check .
+
+# In frontend/
+npm run build
+```
+
+Dependency safety: versions are pinned in lockfiles, releases younger than seven days are skipped, npm install scripts are disabled, and Python packages are installed from prebuilt wheels only.

@@ -1,0 +1,32 @@
+[project]
+name = "behoerden-buddy-backend"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+]
+
+[tool.uv]
+package = false
+# Supply-chain precautions: skip releases younger than a week and never run
+# package build code (prebuilt wheels only).
+exclude-newer = "7 days"
+no-build = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]

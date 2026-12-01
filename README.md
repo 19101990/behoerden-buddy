@@ -28,7 +28,22 @@ Copy `.env.example` to `.env` in the repository root. To analyse letters, set `A
 
 The letter's text is sent to the configured AI service, so use synthetic letters only.
 
-Start the backend:
+Install the website packages once, and again when they change:
+
+```sh
+cd frontend
+npm ci
+```
+
+Then start the backend and website together from the repository root. Press Ctrl+C to stop both.
+
+```sh
+node dev.mjs
+```
+
+The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`.
+
+To start them separately instead, start the backend:
 
 ```sh
 cd backend
@@ -46,11 +61,8 @@ In a second terminal, start the frontend:
 
 ```sh
 cd frontend
-npm ci
 npm run dev
 ```
-
-Open http://localhost:5173 and choose a letter from `data/synthetic-letters/`.
 
 Run the checks:
 

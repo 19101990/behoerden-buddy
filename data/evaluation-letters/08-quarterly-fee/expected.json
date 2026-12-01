@@ -1,0 +1,22 @@
+{
+  "description": "A vague recurring payment that no rule describes, so it must be reported as unclear.",
+  "extraction": {
+    "sender": {"value": "Zweckverband Wasser Musterland", "quote": "Zweckverband Wasser Musterland"},
+    "reference": {"value": "ZW-TEST-2008", "quote": "Kundennummer: ZW-TEST-2008"},
+    "letter_date": {"value": "2026-12-07", "quote": "Datum: 07.12.2026"},
+    "subject": {"value": "Abschläge für das Jahr 2027", "quote": "Abschläge für das Jahr 2027"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Der Abschlag ist jeweils zur Mitte eines Quartals zu zahlen."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "88.00", "currency": "EUR", "quote": "auf 88,00 EUR festgesetzt"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "unclear"}, "quote": "jeweils zur Mitte eines Quartals"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "unresolved", "reason": "rule_unclear"}
+  ]
+}

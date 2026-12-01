@@ -1,0 +1,33 @@
+{
+  "description": "Four instalments on fixed dates, plus totals that are not due at once.",
+  "extraction": {
+    "sender": {"value": "Gemeinde Probedorf, Steueramt", "quote": "Gemeinde Probedorf Steueramt"},
+    "reference": {"value": "GS-TEST-2012", "quote": "Objektnummer: GS-TEST-2012"},
+    "letter_date": {"value": "2027-01-04", "quote": "Datum: 04.01.2027"},
+    "subject": {"value": "Grundsteuerbescheid 2027", "quote": "Grundsteuerbescheid 2027"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Der Betrag ist in folgenden Teilbeträgen zu zahlen"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "242.00", "currency": "EUR", "quote": "beträgt 242,00 EUR"},
+      {"kind": "information", "value": "230.00", "currency": "EUR", "quote": "betrug sie 230,00 EUR"},
+      {"kind": "payment_due", "value": "60.50", "currency": "EUR", "quote": "60,50 EUR am 15.02.2027"},
+      {"kind": "payment_due", "value": "60.50", "currency": "EUR", "quote": "60,50 EUR am 15.05.2027"},
+      {"kind": "payment_due", "value": "60.50", "currency": "EUR", "quote": "60,50 EUR am 15.08.2027"},
+      {"kind": "payment_due", "value": "60.50", "currency": "EUR", "quote": "60,50 EUR am 15.11.2027"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-02-15"}, "quote": "60,50 EUR am 15.02.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-05-15"}, "quote": "60,50 EUR am 15.05.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-08-15"}, "quote": "60,50 EUR am 15.08.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-11-15"}, "quote": "60,50 EUR am 15.11.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-02-15"},
+    {"status": "calculated", "due_date": "2027-05-15"},
+    {"status": "calculated", "due_date": "2027-08-15"},
+    {"status": "calculated", "due_date": "2027-11-15"}
+  ]
+}

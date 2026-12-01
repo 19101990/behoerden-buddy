@@ -10,6 +10,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# Saved AI answers
+evaluation-results/
+
 # Node
 node_modules/
 dist/

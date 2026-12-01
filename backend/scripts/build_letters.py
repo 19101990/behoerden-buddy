@@ -11,7 +11,13 @@ from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
-LETTERS_DIR = Path(__file__).resolve().parents[2] / "data" / "synthetic-letters"
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+LETTERS_DIR = DATA_DIR / "synthetic-letters"
+LETTER_SETS = {
+    "development": LETTERS_DIR,
+    # Only for measuring. Do not adjust the prompt to these letters.
+    "evaluation": DATA_DIR / "evaluation-letters",
+}
 MARKER = "SYNTHETISCHER TESTBRIEF - FREI ERFUNDEN - KEIN AMTLICHES SCHREIBEN"
 
 BODY = ParagraphStyle("body", fontName="Helvetica", fontSize=10.5, leading=14)
@@ -69,10 +75,11 @@ def render_letter(source: str) -> bytes:
 
 
 def main() -> None:
-    for source in sorted(LETTERS_DIR.glob("*/letter.txt")):
-        pdf = render_letter(source.read_text(encoding="utf-8"))
-        source.with_suffix(".pdf").write_bytes(pdf)
-        print(f"Built {source.parent.name}")
+    for folder in LETTER_SETS.values():
+        for source in sorted(folder.glob("*/letter.txt")):
+            pdf = render_letter(source.read_text(encoding="utf-8"))
+            source.with_suffix(".pdf").write_bytes(pdf)
+            print(f"Built {folder.name}/{source.parent.name}")
 
 
 if __name__ == "__main__":

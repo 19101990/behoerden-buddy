@@ -1,0 +1,27 @@
+{
+  "description": "One period from formal service for either paying or objecting. The service date is unknown.",
+  "extraction": {
+    "sender": {"value": "Amtsgericht Beispielhausen, Zentrales Mahngericht", "quote": "Amtsgericht Beispielhausen Zentrales Mahngericht"},
+    "reference": {"value": "MB-TEST-2005", "quote": "Geschäftsnummer: MB-TEST-2005"},
+    "letter_date": {"value": "2026-11-02", "quote": "Datum: 02.11.2026"},
+    "subject": {"value": "Mahnbescheid", "quote": "Mahnbescheid"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "die Summe zu bezahlen"},
+      {"kind": "object", "required": false, "quote": "dem Gericht mitzuteilen, dass Sie dem Anspruch widersprechen"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "640.00", "currency": "EUR", "quote": "Hauptforderung: 640,00 EUR"},
+      {"kind": "information", "value": "74.50", "currency": "EUR", "quote": "Verfahrenskosten: 74,50 EUR"},
+      {"kind": "payment_due", "value": "714.50", "currency": "EUR", "quote": "Summe: 714,50 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "after_formal_service", "amount": 2, "unit": "week"}, "quote": "innerhalb von zwei Wochen seit der Zustellung dieses Bescheids"},
+      {"kind": "objection", "rule": {"type": "after_formal_service", "amount": 2, "unit": "week"}, "quote": "innerhalb von zwei Wochen seit der Zustellung dieses Bescheids"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "unresolved", "reason": "service_date_unknown"},
+    {"status": "unresolved", "reason": "service_date_unknown"}
+  ]
+}

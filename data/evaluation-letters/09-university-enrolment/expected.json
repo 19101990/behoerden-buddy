@@ -1,0 +1,22 @@
+{
+  "description": "The deadline is the end of a date range, surrounded by other future dates.",
+  "extraction": {
+    "sender": {"value": "Hochschule Musterland, Studierendensekretariat", "quote": "Hochschule Musterland Studierendensekretariat"},
+    "reference": {"value": "0002009", "quote": "Matrikelnummer: 0002009"},
+    "letter_date": {"value": "2026-11-23", "quote": "Datum: 23.11.2026"},
+    "subject": {"value": "Rückmeldung zum Sommersemester 2027", "quote": "Rückmeldung zum Sommersemester 2027"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Sie erfolgt durch Überweisung des Semesterbeitrags von 312,50 EUR."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "312.50", "currency": "EUR", "quote": "Semesterbeitrags von 312,50 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-02-12"}, "quote": "bis zum 12.02.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-02-12"}
+  ]
+}

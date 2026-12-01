@@ -18,23 +18,29 @@ from app.schemas import (
     DeadlineResult,
     DeadlineRule,
     FixedDate,
-    LetterExtraction,
     Period,
     RecurringMonthly,
-    Schema,
     UnclearRule,
     UnresolvedDeadline,
 )
-from scripts.build_letters import LETTERS_DIR, MARKER, read_sections, render_letter
+from scripts.build_letters import (
+    LETTER_SETS,
+    MARKER,
+    read_sections,
+    render_letter,
+)
+from scripts.scoring import ExpectedLetter
 
-LETTERS = sorted(path for path in LETTERS_DIR.iterdir() if path.is_dir())
+LETTERS = sorted(
+    path
+    for folder in LETTER_SETS.values()
+    for path in folder.iterdir()
+    if path.is_dir()
+)
+MONTHS = (
+    "Januar Februar März April Mai Juni Juli August September Oktober November Dezember"
+).split()
 WEEKDAYS = "Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag".split()
-
-
-class ExpectedLetter(Schema):
-    description: str
-    extraction: LetterExtraction
-    deadline_results: list[DeadlineResult]
 
 
 def normalize(text: str) -> str:
@@ -63,7 +69,14 @@ def find_quotes(value: object) -> Iterator[str]:
             yield from find_quotes(item)
 
 
+def is_written_in(value: date, quote: str) -> bool:
+    written = f"{value.day}. {MONTHS[value.month - 1]} {value.year}"
+    return f"{value:%d.%m.%Y}" in quote or written in quote
+
+
 def add_period(start: date, period: Period) -> date:
+    if period.unit == "day":
+        return start + timedelta(days=period.amount)
     if period.unit == "week":
         return start + timedelta(weeks=period.amount)
     assert period.unit == "month"
@@ -97,7 +110,10 @@ def resolve(rule: DeadlineRule, letter_date: date) -> DeadlineResult:
             due = add_period(letter_date, rule)
         case AfterDeemedDelivery():
             delivered = letter_date + timedelta(days=rule.delivery_days)
-            assert delivered.weekday() < 5, "See the assumptions in the letters README"
+            if delivered.weekday() >= 5:
+                return UnresolvedDeadline(
+                    status="unresolved", reason="delivery_day_ambiguous"
+                )
             due = add_period(delivered, rule)
 
     while due.weekday() >= 5:
@@ -106,10 +122,10 @@ def resolve(rule: DeadlineRule, letter_date: date) -> DeadlineResult:
 
 
 def test_letters_exist() -> None:
-    assert len(LETTERS) == 10
+    assert len(LETTERS) == 22
 
 
-@pytest.mark.parametrize("letter", LETTERS, ids=lambda path: path.name)
+@pytest.mark.parametrize("letter", LETTERS, ids=lambda p: f"{p.parent.name}-{p.name}")
 def test_pdf_matches_source(letter: Path) -> None:
     source = (letter / "letter.txt").read_text(encoding="utf-8")
     committed = pdf_text((letter / "letter.pdf").read_bytes())
@@ -121,7 +137,7 @@ def test_pdf_matches_source(letter: Path) -> None:
             assert normalize(line) in committed
 
 
-@pytest.mark.parametrize("letter", LETTERS, ids=lambda path: path.name)
+@pytest.mark.parametrize("letter", LETTERS, ids=lambda p: f"{p.parent.name}-{p.name}")
 def test_expected_values_are_supported_by_letter(letter: Path) -> None:
     extraction = load_expected(letter).extraction
     text = pdf_text((letter / "letter.pdf").read_bytes())
@@ -136,7 +152,7 @@ def test_expected_values_are_supported_by_letter(letter: Path) -> None:
     for part in extraction.sender.value.split(", "):
         assert part in extraction.sender.quote
     assert extraction.reference.value in extraction.reference.quote
-    assert f"{extraction.letter_date.value:%d.%m.%Y}" in extraction.letter_date.quote
+    assert is_written_in(extraction.letter_date.value, extraction.letter_date.quote)
     assert extraction.subject.value == extraction.subject.quote
 
     for amount in extraction.amounts:
@@ -153,7 +169,7 @@ def test_expected_values_are_supported_by_letter(letter: Path) -> None:
         assert appointment.location in text
 
 
-@pytest.mark.parametrize("letter", LETTERS, ids=lambda path: path.name)
+@pytest.mark.parametrize("letter", LETTERS, ids=lambda p: f"{p.parent.name}-{p.name}")
 def test_expected_deadlines_follow_their_rules(letter: Path) -> None:
     expected = load_expected(letter)
     extraction = expected.extraction
@@ -165,4 +181,4 @@ def test_expected_deadlines_follow_their_rules(letter: Path) -> None:
     ]
     for deadline in extraction.deadlines:
         if isinstance(deadline.rule, FixedDate):
-            assert f"{deadline.rule.date:%d.%m.%Y}" in deadline.quote
+            assert is_written_in(deadline.rule.date, deadline.quote)

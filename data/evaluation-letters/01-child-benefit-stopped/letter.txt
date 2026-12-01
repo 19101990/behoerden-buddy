@@ -1,0 +1,23 @@
+Familienkasse Musterland
+Vorlagenring 12
+00000 Musterstadt
+---
+Herrn
+Jonas Beispiel
+Testweg 21
+00000 Musterstadt
+---
+Kindergeldnummer: 000FK000001
+Musterstadt, den 15. September 2026
+---
+Aufhebung der Festsetzung des Kindergeldes
+---
+Sehr geehrter Herr Beispiel,
+
+die Festsetzung des Kindergeldes für Ihr Kind Lea wird ab Oktober 2026 aufgehoben, weil die Ausbildung am 31.08.2026 beendet wurde. Bis dahin wurden monatlich 259,00 EUR gezahlt.
+
+Sie können diesen Bescheid mit dem Einspruch anfechten. Er ist innerhalb eines Monats nach Bekanntgabe bei der Familienkasse Musterland einzulegen. Bei Übermittlung durch die Post gilt der Bescheid am vierten Tag nach der Aufgabe zur Post als bekannt gegeben, außer er ist später zugegangen.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Entwurf

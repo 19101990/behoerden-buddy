@@ -1,6 +1,25 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { checkFile, daysUntil, describeDaysLeft, formatAmount, formatDate } from './format.ts'
+import {
+  checkFile,
+  daysUntil,
+  describeDaysLeft,
+  formatAmount,
+  formatDate,
+  formatSize,
+  getDateParts,
+} from './format.ts'
+
+test('calendar tiles show the right day', () => {
+  assert.deepEqual(getDateParts('2027-01-04'), { day: '4', month: 'Jan' })
+  assert.deepEqual(getDateParts('2026-12-31'), { day: '31', month: 'Dec' })
+})
+
+test('file sizes are readable', () => {
+  assert.equal(formatSize(10), '1 KB')
+  assert.equal(formatSize(2900), '3 KB')
+  assert.equal(formatSize(3 * 1024 * 1024), '3.0 MB')
+})
 
 test('dates do not shift between time zones', () => {
   // Whether there is a comma depends on the language data of the Node version.

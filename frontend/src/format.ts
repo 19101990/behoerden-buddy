@@ -1,0 +1,90 @@
+import type { Action, Amount, Deadline, UnresolvedReason } from './types'
+
+export const MAX_UPLOAD_MB = 5
+
+export const deadlineLabels: Record<Deadline['kind'], string> = {
+  payment: 'Payment',
+  objection: 'Objection',
+  submission: 'Documents to submit',
+  response: 'Response',
+  application: 'Application',
+  other: 'Other deadline',
+}
+
+export const actionLabels: Record<Action['kind'], string> = {
+  pay: 'Pay',
+  object: 'File an objection',
+  submit_documents: 'Submit documents',
+  bring_documents: 'Bring documents',
+  attend: 'Attend an appointment',
+  respond: 'Respond',
+  apply: 'Apply',
+  other: 'Other',
+}
+
+export const amountLabels: Record<Amount['kind'], string> = {
+  payment_due: 'To pay',
+  refund: 'Refund',
+  information: 'For information',
+}
+
+export const reasonTexts: Record<UnresolvedReason, string> = {
+  letter_date_unknown: 'The date of the letter could not be confirmed.',
+  receipt_date_unknown: 'It counts from the day the letter arrived, which is not in the letter.',
+  service_date_unknown: 'It counts from formal delivery (Zustellung). Check the date on the envelope.',
+  finality_date_unknown:
+    'It counts from when the decision becomes final (Rechtskraft), which is not in the letter.',
+  recurring: 'This repeats every month. See the quote for the day.',
+  rule_unclear: 'The letter does not clearly say how this deadline is set.',
+  delivery_day_ambiguous:
+    'The assumed delivery day falls on a weekend, so the start of the period is uncertain.',
+  quote_not_found: 'No reliable evidence for this was found in the letter. This deadline may be wrong.',
+  date_not_in_quote: 'The AI’s answer does not match the quoted text. Read the quote carefully.',
+  date_implausible: 'The date does not fit the date of the letter. This deadline may be wrong.',
+  period_not_in_quote: 'The AI’s answer does not match the quoted text. Read the quote carefully.',
+  delivery_rule_not_found: 'The rule for when the letter counts as delivered was not found in it.',
+}
+
+const DAY = 24 * 60 * 60 * 1000
+
+function toUtc(isoDate: string): number {
+  return Date.parse(`${isoDate}T00:00:00Z`)
+}
+
+export function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(toUtc(isoDate))
+}
+
+/** Whole calendar days until a date, in the viewer's own time zone. */
+export function daysUntil(isoDate: string, now: Date): number {
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
+  return Math.round((toUtc(isoDate) - today) / DAY)
+}
+
+export function describeDaysLeft(days: number): string {
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Tomorrow'
+  if (days === -1) return 'Passed yesterday'
+  return days > 0 ? `In ${days} days` : `Passed ${-days} days ago`
+}
+
+export function formatAmount(value: string, currency: string): string {
+  return new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(Number(value))
+}
+
+export function checkFile(file: { name: string; type: string; size: number }): string | null {
+  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+    return 'Please choose a PDF file.'
+  }
+  if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+    return `This file is larger than ${MAX_UPLOAD_MB} MB.`
+  }
+  if (file.size === 0) return 'This file is empty.'
+  return null
+}

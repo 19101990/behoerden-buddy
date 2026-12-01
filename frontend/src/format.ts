@@ -61,6 +61,17 @@ export function formatDate(isoDate: string): string {
   }).format(toUtc(isoDate))
 }
 
+/** Short day and month for a calendar tile. */
+export function getDateParts(isoDate: string): { day: string; month: string } {
+  const month = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' })
+  return { day: String(Number(isoDate.slice(8, 10))), month: month.format(toUtc(isoDate)) }
+}
+
+export function formatSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
 /** Whole calendar days until a date, in the viewer's own time zone. */
 export function daysUntil(isoDate: string, now: Date): number {
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())

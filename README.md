@@ -36,7 +36,7 @@ uv sync --locked
 uv run --env-file ../.env python -m uvicorn app.main:app --reload
 ```
 
-To analyse a synthetic letter, run in `backend/` while the backend is running (in PowerShell, use `curl.exe`):
+To analyse a synthetic letter without the website, run in `backend/` while the backend is running (in PowerShell, use `curl.exe`):
 
 ```sh
 curl -H "Content-Type: application/pdf" --data-binary "@../data/synthetic-letters/02-jobcenter-documents/letter.pdf" http://127.0.0.1:8000/letters/analysis
@@ -50,7 +50,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173. The page should show "Backend connected".
+Open http://localhost:5173 and choose a letter from `data/synthetic-letters/`.
 
 Run the checks:
 
@@ -61,6 +61,7 @@ uv run python -m ruff check .
 uv run python -m ruff format --check .
 
 # In frontend/
+npm test
 npm run build
 ```
 

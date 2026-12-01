@@ -110,6 +110,14 @@ export function Results({ analysis }: { analysis: Analysis }) {
         </div>
       )}
 
+      {analysis.several_dates.length > 0 && (
+        <div className="warning" role="alert">
+          <strong>Check the dates.</strong> The letter gives several dates for:{' '}
+          {analysis.several_dates.map((kind) => deadlineLabels[kind].toLowerCase()).join(', ')}. They may be
+          instalments, or one of them may be wrong.
+        </div>
+      )}
+
       <Section title="Deadlines" empty="No deadlines were found. Please check the letter yourself.">
         {extraction.deadlines.map((deadline, index) => (
           <DeadlineCard

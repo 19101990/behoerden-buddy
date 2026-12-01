@@ -1,0 +1,20 @@
+{
+  "description": "A deadline in a separate sentence from the request.",
+  "extraction": {
+    "sender": {"value": "Kreis Beispielland, Unterhaltsvorschusskasse", "quote": "Kreis Beispielland Unterhaltsvorschusskasse"},
+    "reference": {"value": "UV-TEST-3006", "quote": "Unser Zeichen: UV-TEST-3006"},
+    "letter_date": {"value": "2026-12-09", "quote": "Datum: 09.12.2026"},
+    "subject": {"value": "Rückfrage zu Ihrem Antrag", "quote": "Rückfrage zu Ihrem Antrag"},
+    "actions": [
+      {"kind": "respond", "required": true, "quote": "Bitte teilen Sie uns dies schriftlich mit."}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "response", "rule": {"type": "fixed_date", "date": "2027-01-20"}, "quote": "Die Frist hierfür endet am 20.01.2027."}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-20"}
+  ]
+}

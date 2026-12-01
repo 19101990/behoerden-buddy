@@ -1,0 +1,22 @@
+{
+  "description": "A period from the letter date and a past date.",
+  "extraction": {
+    "sender": {"value": "Stadt Musterstadt, Gewerbeamt", "quote": "Stadt Musterstadt Gewerbeamt"},
+    "reference": {"value": "GA-TEST-3008", "quote": "Rechnungsnummer: GA-TEST-3008"},
+    "letter_date": {"value": "2026-12-07", "quote": "Datum: 07.12.2026"},
+    "subject": {"value": "Gebühr für Ihre Gewerbeanmeldung", "quote": "Gebühr für Ihre Gewerbeanmeldung"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Die Gebühr ist innerhalb von drei Wochen ab Briefdatum zu zahlen."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "45.00", "currency": "EUR", "quote": "eine Gebühr von 45,00 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "after_letter_date", "amount": 3, "unit": "week"}, "quote": "innerhalb von drei Wochen ab Briefdatum"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2026-12-28"}
+  ]
+}

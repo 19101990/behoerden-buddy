@@ -1,6 +1,14 @@
 # Accuracy
 
-First measurement, 1 December 2026: `@cf/openai/gpt-oss-120b` on Cloudflare Workers AI, 12 [evaluation letters](../data/evaluation-letters/README.md), three runs each. All 36 answers were usable. Each took 12.6 seconds (median) and at most 52.1 seconds.
+## Changes since the first measurement
+
+A printed date is now shown as definite only if its sentence asks the reader to act by then. Several dates for one kind of deadline produce a warning, the guard against instructions for programs knows more wording, and the prompt is more precise.
+
+With only the new checks applied to the saved answers of the first measurement, wrong dates shown as definite fell from 3 to 0, correct deadlines stayed at 42, missed stayed at 6, and extra uncertain ones rose from 2 to 5. This is not a fair test, because the checks were designed after seeing those answers. The new prompt and the ten new [evaluation letters](../data/evaluation-letters/README.md) have **not been measured yet**.
+
+## First measurement
+
+First measurement, 1 December 2026: `@cf/openai/gpt-oss-120b` on Cloudflare Workers AI, 12 evaluation letters (now [development letters](../data/synthetic-letters/README.md) 11 to 22, with ten added to the numbers below), three runs each. All 36 answers were usable. Each took 12.6 seconds (median) and at most 52.1 seconds.
 
 **The goal was not met.** Every deadline should be either correct or shown as uncertain, but three wrong dates were shown as definite.
 

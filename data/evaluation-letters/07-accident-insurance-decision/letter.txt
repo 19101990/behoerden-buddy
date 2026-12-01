@@ -1,0 +1,23 @@
+Unfallkasse Musterland
+Beispielring 70
+00000 Musterstadt
+---
+Herrn
+Jonas Beispiel
+Testweg 21
+00000 Musterstadt
+---
+Aktenzeichen: UK-TEST-3007
+Datum: 30.11.2026
+---
+Ablehnung eines Arbeitsunfalls
+---
+Sehr geehrter Herr Beispiel,
+
+das Ereignis vom 14.08.2026 erkennen wir nicht als Arbeitsunfall an.
+
+Gegen diesen Bescheid können Sie Widerspruch erheben. Dies muss innerhalb eines Monats nach der Zustellung dieses Bescheides bei der Unfallkasse Musterland geschehen.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Vorlage

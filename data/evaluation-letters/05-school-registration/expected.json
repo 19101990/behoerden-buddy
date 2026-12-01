@@ -1,0 +1,20 @@
+{
+  "description": "The end of a range, and the start of the school year, which is not a deadline.",
+  "extraction": {
+    "sender": {"value": "Stadt Beispielhausen, Schulamt", "quote": "Stadt Beispielhausen Schulamt"},
+    "reference": {"value": "SA-TEST-3005", "quote": "Aktenzeichen: SA-TEST-3005"},
+    "letter_date": {"value": "2026-12-07", "quote": "Datum: 07.12.2026"},
+    "subject": {"value": "Anmeldung an weiterführenden Schulen", "quote": "Anmeldung an weiterführenden Schulen"},
+    "actions": [
+      {"kind": "apply", "required": true, "quote": "Sie müssen es dort vom 11.01.2027 bis zum 22.01.2027 anmelden."}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "application", "rule": {"type": "fixed_date", "date": "2027-01-22"}, "quote": "bis zum 22.01.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-22"}
+  ]
+}

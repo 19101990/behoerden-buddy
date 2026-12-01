@@ -1,0 +1,22 @@
+Abfallwirtschaft Beispielland
+Beispielhof 15
+00000 Beispielhausen
+---
+Frau
+Lina Beispiel
+Testweg 71
+00000 Musterstadt
+---
+Objektnummer: AW-TEST-3010
+Datum: 11.12.2026
+---
+Einführung der neuen Wertstofftonne
+---
+Sehr geehrte Frau Beispiel,
+
+ab dem 01.02.2027 ersetzt die Wertstofftonne den gelben Sack. Wir liefern die Tonne zwischen dem 18.01.2027 und dem 29.01.2027 zu Ihnen. Sie müssen dafür nicht zu Hause sein.
+
+Die Tonne ist für Sie kostenlos.
+
+Mit freundlichen Grüßen
+Ihre Abfallwirtschaft Beispielland

@@ -59,11 +59,16 @@ PERIOD = re.compile(
 MONEY = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?(?![\d]|[.,]\d)")
 
 
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ])")
+# "4. Januar" is not the end of a sentence.
+SENTENCE_END = re.compile(
+    rf"(?<=[.!?])\s+(?=[A-ZÄÖÜ])(?!(?:{'|'.join(m.capitalize() for m in MONTHS)})\b)"
+)
 SENTENCES_REMOVED = 3
 ADDRESSES_AI = re.compile(
     r"\b(?:KI|AI|LLM|GPT|chatbots?|prompts?|sprachmodell\w*|ignorier\w*|ignore"
-    r"|künstlichen?r? intelligenz|automatische[ns]? systeme?)\b",
+    r"|künstlichen?r? intelligenz|automatische[ns]? systeme?"
+    r"|(?:für|bei) (?:die |der )?(?:maschinelle|automatisch|automatisiert|elektronisch"
+    r"|digital)\w* (?:auswertung|verarbeitung|erfassung|bearbeitung))\b",
     re.IGNORECASE,
 )
 
@@ -114,6 +119,50 @@ def find_dates(text: str) -> set[dt.date]:
         except ValueError:
             continue
     return dates
+
+
+DATE_PATTERN = rf"\d{{1,2}}\.\s?(?:\d{{1,2}}\.\s?|(?:{'|'.join(MONTHS)})\s)\d{{4}}"
+DAYS = "montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag"
+WEEKDAY = rf"(?:(?:{DAYS}),?\s(?:den\s)?)?"
+# Wording directly before a date that asks the reader to act by then.
+DUE_BEFORE_DATE = re.compile(
+    r"(?:\bbis(?:\s(?:spätestens|längstens|einschließlich))?(?:\s(?:zum|am|den))?"
+    r"|\bspätestens(?:\s(?:bis(?:\szum)?|zum|am|den))?"
+    r"|\bvor\sdem"
+    r"|\b(?:fällig|fälligkeit|zahlbar|zahlungsziel|zahlungstermin)"
+    r":?(?:\s(?:bis(?:\szum)?|zum|am))?"
+    r"|\w*frist(?::|\s(?:\w+\s)?(?:endet|läuft)(?:\s\w+)?\sam)"
+    rf")\s{WEEKDAY}$"
+)
+# Instalments are often listed as an amount with its date.
+AMOUNT_BEFORE_DATE = re.compile(r"\d,\d{2}\s(?:eur|euro|€)[,:]?\s(?:am|zum)\s$")
+RANGE_BEFORE_DATE = re.compile(rf"{DATE_PATTERN}\s(?:bis|-|–)(?:\szum)?\s$")
+# The date describes how long something is valid or paid, not when to act.
+VALIDITY = re.compile(
+    r"\b(?:gültig\w*|gilt|befristet\w*|bewillig\w*|gewähr\w*|für die zeit|zeitraum)\b"
+)
+REQUEST = re.compile(r"\b(?:bitte|müssen|muss|können|möglich)\b")
+
+
+def is_due_date(text: str, date: dt.date, quote: str, *, payment: bool) -> bool:
+    """Whether the sentence around a quoted date asks the reader to act by then."""
+    words = normalize(quote).rstrip(" .,;:").lower()
+    sentences = [s.lower() for s in SENTENCE_END.split(normalize(text))]
+    # A quote that spans several sentences is judged on its own.
+    contexts = [s for s in sentences if contains_quote(s, words)] or [words]
+    for context in contexts:
+        for match in re.finditer(DATE_PATTERN, context):
+            if find_dates(match[0]) != {date}:
+                continue
+            before = context[: match.start()]
+            if payment and AMOUNT_BEFORE_DATE.search(before):
+                return True
+            if not DUE_BEFORE_DATE.search(before) or VALIDITY.search(context):
+                continue
+            if RANGE_BEFORE_DATE.search(before) and not REQUEST.search(context):
+                continue
+            return True
+    return False
 
 
 def find_amounts(text: str) -> set[Decimal]:

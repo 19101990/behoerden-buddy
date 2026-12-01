@@ -1,0 +1,24 @@
+Stadt Musterstadt
+Gewerbeamt
+Rathausprobe 3
+00000 Musterstadt
+---
+Frau
+Petra Muster
+Testweg 101
+00000 Musterstadt
+---
+Rechnungsnummer: GA-TEST-3008
+Datum: 07.12.2026
+---
+Gebühr für Ihre Gewerbeanmeldung
+---
+Sehr geehrte Frau Muster,
+
+Ihr Gewerbe ist seit dem 01.12.2026 angemeldet. Dafür erheben wir eine Gebühr von 45,00 EUR.
+
+Die Gebühr ist innerhalb von drei Wochen ab Briefdatum zu zahlen.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

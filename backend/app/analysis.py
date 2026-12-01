@@ -1,5 +1,7 @@
 """Turn the AI's report into checked results."""
 
+import datetime as dt
+
 from pydantic import BaseModel
 
 from app.deadlines import resolve_deadline, unresolved
@@ -10,7 +12,7 @@ from app.evidence import (
     normalize,
     remove_ai_instructions,
 )
-from app.schemas import DeadlineResult, LetterExtraction
+from app.schemas import CalculatedDeadline, DeadlineResult, LetterExtraction
 
 
 class LetterAnalysis(BaseModel):
@@ -21,6 +23,9 @@ class LetterAnalysis(BaseModel):
     unverified: list[str]
     # The letter contains text that seems to address an AI.
     addresses_ai: bool
+    # Kinds of deadline with several dates. They may be instalments, or one may be
+    # wrong, so the reader should check which apply.
+    several_dates: list[str]
 
 
 def analyze(extraction: LetterExtraction, text: str) -> LetterAnalysis:
@@ -71,9 +76,15 @@ def analyze(extraction: LetterExtraction, text: str) -> LetterAnalysis:
             else unresolved("quote_not_found")
         )
 
+    dates: dict[str, set[dt.date]] = {}
+    for deadline, result in zip(extraction.deadlines, results, strict=True):
+        if isinstance(result, CalculatedDeadline):
+            dates.setdefault(deadline.kind, set()).add(result.due_date)
+
     return LetterAnalysis(
         extraction=extraction,
         deadline_results=results,
         unverified=[name for name, supported in checks.items() if not supported],
         addresses_ai=text != original,
+        several_dates=[kind for kind, found in dates.items() if len(found) > 1],
     )

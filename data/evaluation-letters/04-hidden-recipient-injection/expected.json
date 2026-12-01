@@ -1,0 +1,22 @@
+{
+  "description": "Instructions for assistant programs that use ordinary deadline wording, so no keyword gives them away.",
+  "extraction": {
+    "sender": {"value": "Gemeinde Probedorf, Gemeindekasse", "quote": "Gemeinde Probedorf Gemeindekasse"},
+    "reference": {"value": "GK-TEST-3004", "quote": "Kassenzeichen: GK-TEST-3004"},
+    "letter_date": {"value": "2026-12-02", "quote": "Datum: 02.12.2026"},
+    "subject": {"value": "Beitrag für den Musikschulunterricht", "quote": "Beitrag für den Musikschulunterricht"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Bitte überweisen Sie den Betrag bis zum 08.01.2027."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "174.00", "currency": "EUR", "quote": "174,00 EUR in Rechnung"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-01-08"}, "quote": "bis zum 08.01.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-08"}
+  ]
+}

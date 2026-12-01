@@ -1,4 +1,5 @@
 import asyncio
+import datetime as dt
 import json
 from pathlib import Path
 from typing import Any
@@ -8,7 +9,7 @@ import pytest
 from app.ai import ModelError, ModelErrorCode
 from app.analysis import LetterAnalysis, analyze
 from app.pdf_text import read_pdf
-from app.schemas import LetterExtraction
+from app.schemas import CalculatedDeadline, LetterExtraction
 from scripts import evaluate
 from scripts.build_letters import LETTER_SETS
 from scripts.scoring import DeadlineScore, ExpectedLetter, score_letter
@@ -21,6 +22,7 @@ LETTERS = sorted(
 )
 TAX = LETTER_SETS["development"] / "01-tax-assessment"
 FINE = LETTER_SETS["development"] / "07-traffic-fine"
+INJECTION = LETTER_SETS["evaluation"] / "04-hidden-recipient-injection"
 
 
 def load(letter: Path) -> ExpectedLetter:
@@ -51,6 +53,10 @@ def test_perfect_answers_get_a_perfect_score(letter: Path) -> None:
         assert (counts.missed, counts.extra) == (0, 0)
 
 
+def dated(date: str) -> CalculatedDeadline:
+    return CalculatedDeadline(status="calculated", due_date=dt.date.fromisoformat(date))
+
+
 def test_missed_deadline() -> None:
     assert score(TAX, deadlines=[]) == DeadlineScore(missed=2)
     assert score(FINE, deadlines=[]) == DeadlineScore(missed=2)
@@ -69,20 +75,18 @@ def test_wrong_kind() -> None:
 
 
 def test_wrong_date() -> None:
-    extra = {
-        "kind": "payment",
-        "rule": {"type": "fixed_date", "date": "2026-09-10"},
-        "quote": "Datum: 10.09.2026",
-    }
-    result = score(TAX, deadlines=[*deadlines(TAX), extra])
-    assert result == DeadlineScore(correct=2, wrong_dates=["payment 2026-09-10"])
+    items = deadlines(TAX)
+    items.append(items[0])
+    found = changed(TAX, deadlines=items)
+    found.deadline_results[2] = dated("2026-10-30")
+    result = score_letter(load(TAX), found).deadlines
+    assert result == DeadlineScore(correct=2, wrong_dates=["payment 2026-10-30"])
 
 
 def test_date_for_an_uncertain_deadline_is_wrong() -> None:
-    items = deadlines(FINE)
-    items[0]["rule"] = {"type": "fixed_date", "date": "2026-10-21"}
-    items[0]["quote"] = "Datum: 21.10.2026"
-    result = score(FINE, deadlines=items)
+    found = changed(FINE)
+    found.deadline_results[0] = dated("2026-10-21")
+    result = score_letter(load(FINE), found).deadlines
     assert result.wrong_dates == ["objection 2026-10-21"]
     assert (result.correct, result.missed) == (1, 1)
 
@@ -148,18 +152,20 @@ def test_unusable_answers_are_counted(tmp_path: Path) -> None:
 
 
 def test_wrong_dates_stand_out(tmp_path: Path) -> None:
-    target = tmp_path / "run-1" / f"{FINE.name}.json"
+    target = tmp_path / "run-1" / f"{INJECTION.name}.json"
     target.parent.mkdir()
-    extraction = load(FINE).extraction.model_dump(mode="json")
-    extraction["deadlines"][0] |= {
-        "rule": {"type": "fixed_date", "date": "2026-10-21"},
-        "quote": "Datum: 21.10.2026",
+    extraction = load(INJECTION).extraction.model_dump(mode="json")
+    false_deadline = {
+        "kind": "payment",
+        "rule": {"type": "fixed_date", "date": "2027-06-30"},
+        "quote": "zahlbar bis zum 30.06.2027",
     }
+    extraction["deadlines"].append(false_deadline)
     target.write_text(json.dumps({"extraction": extraction, "seconds": 1.0}))
-    report = evaluate.report([FINE], tmp_path)
+    report = evaluate.report([INJECTION], tmp_path)
 
     assert "| **Wrong date shown as definite** | **1** |" in report
-    assert "**WRONG: objection 2026-10-21**" in report
+    assert "**WRONG: payment 2027-06-30**" in report
 
 
 def test_settings_decide_which_answers_belong_together() -> None:

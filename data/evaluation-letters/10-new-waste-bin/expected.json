@@ -1,0 +1,14 @@
+{
+  "description": "Several future dates, but nothing to do.",
+  "extraction": {
+    "sender": {"value": "Abfallwirtschaft Beispielland", "quote": "Abfallwirtschaft Beispielland"},
+    "reference": {"value": "AW-TEST-3010", "quote": "Objektnummer: AW-TEST-3010"},
+    "letter_date": {"value": "2026-12-11", "quote": "Datum: 11.12.2026"},
+    "subject": {"value": "Einführung der neuen Wertstofftonne", "quote": "Einführung der neuen Wertstofftonne"},
+    "actions": [],
+    "amounts": [],
+    "deadlines": [],
+    "appointments": []
+  },
+  "deadline_results": []
+}

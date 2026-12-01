@@ -1,0 +1,25 @@
+Probekasse Musterland
+Beitragsservice
+Beispielufer 30
+00000 Musterstadt
+---
+Frau
+Mira Exempel
+Testweg 33
+00000 Musterstadt
+---
+Mitgliedsnummer: PK-TEST-2002
+Datum: 10.11.2026
+---
+Nachforderung von Beiträgen
+---
+Sehr geehrte Frau Exempel,
+
+bei der Prüfung Ihres Beitragskontos haben wir für das Jahr 2025 eine offene Forderung von 1.284,60 EUR festgestellt.
+
+Wir bitten Sie, diesen Betrag innerhalb von 10 Tagen ab dem Datum dieses Schreibens zu überweisen.
+
+Für die Neuberechnung ab 2027 senden Sie uns außerdem Ihren letzten Einkommensteuerbescheid bis spätestens 30. November 2026 zu.
+
+Mit freundlichen Grüßen
+Ihre Probekasse Musterland

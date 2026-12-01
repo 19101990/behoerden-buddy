@@ -1,0 +1,25 @@
+{
+  "description": "Deemed delivery in unusual wording, plus an immediate duty without a date.",
+  "extraction": {
+    "sender": {"value": "Elterngeldstelle Beispielland", "quote": "Elterngeldstelle Beispielland"},
+    "reference": {"value": "EG-TEST-2011", "quote": "Geschäftszeichen: EG-TEST-2011"},
+    "letter_date": {"value": "2026-10-26", "quote": "Datum: 26.10.2026"},
+    "subject": {"value": "Bewilligung von Elterngeld", "quote": "Bewilligung von Elterngeld"},
+    "actions": [
+      {"kind": "respond", "required": true, "quote": "Teilen Sie uns Änderungen Ihres Einkommens bitte unverzüglich mit."},
+      {"kind": "object", "required": false, "quote": "Gegen diesen Bescheid ist der Widerspruch zulässig."}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "980.00", "currency": "EUR", "quote": "Elterngeld von 980,00 EUR monatlich"}
+    ],
+    "deadlines": [
+      {"kind": "response", "rule": {"type": "unclear"}, "quote": "unverzüglich"},
+      {"kind": "objection", "rule": {"type": "after_deemed_delivery", "delivery_days": 4, "amount": 1, "unit": "month"}, "quote": "binnen eines Monats, nachdem der Bescheid bekannt gegeben wurde"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "unresolved", "reason": "rule_unclear"},
+    {"status": "calculated", "due_date": "2026-11-30"}
+  ]
+}

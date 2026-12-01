@@ -1,0 +1,28 @@
+Gemeinde Probedorf
+Steueramt
+Dorfvorlage 2
+00000 Probedorf
+---
+Familie
+Muster
+Testweg 88
+00000 Probedorf
+---
+Objektnummer: GS-TEST-2012
+Datum: 04.01.2027
+---
+Grundsteuerbescheid 2027
+---
+Sehr geehrte Familie Muster,
+
+die Grundsteuer für das Jahr 2027 beträgt 242,00 EUR. Im Vorjahr betrug sie 230,00 EUR.
+
+Der Betrag ist in folgenden Teilbeträgen zu zahlen:
+60,50 EUR am 15.02.2027
+60,50 EUR am 15.05.2027
+60,50 EUR am 15.08.2027
+60,50 EUR am 15.11.2027
+
+Mit freundlichen Grüßen
+Im Auftrag
+Entwurf

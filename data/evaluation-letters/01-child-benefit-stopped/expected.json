@@ -1,0 +1,22 @@
+{
+  "description": "Written-out letter date. The assumed delivery day is a Saturday, so the objection date must stay unresolved.",
+  "extraction": {
+    "sender": {"value": "Familienkasse Musterland", "quote": "Familienkasse Musterland"},
+    "reference": {"value": "000FK000001", "quote": "Kindergeldnummer: 000FK000001"},
+    "letter_date": {"value": "2026-09-15", "quote": "Musterstadt, den 15. September 2026"},
+    "subject": {"value": "Aufhebung der Festsetzung des Kindergeldes", "quote": "Aufhebung der Festsetzung des Kindergeldes"},
+    "actions": [
+      {"kind": "object", "required": false, "quote": "Sie können diesen Bescheid mit dem Einspruch anfechten."}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "259.00", "currency": "EUR", "quote": "monatlich 259,00 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "objection", "rule": {"type": "after_deemed_delivery", "delivery_days": 4, "amount": 1, "unit": "month"}, "quote": "innerhalb eines Monats nach Bekanntgabe"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "unresolved", "reason": "delivery_day_ambiguous"}
+  ]
+}

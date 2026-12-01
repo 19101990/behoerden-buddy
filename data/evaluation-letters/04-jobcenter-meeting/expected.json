@@ -1,0 +1,19 @@
+{
+  "description": "An appointment. The one-month reduction is a consequence, not a deadline.",
+  "extraction": {
+    "sender": {"value": "Jobcenter Beispielhausen", "quote": "Jobcenter Beispielhausen"},
+    "reference": {"value": "00000BG0002004", "quote": "Nummer der Bedarfsgemeinschaft: 00000BG0002004"},
+    "letter_date": {"value": "2026-11-16", "quote": "Datum: 16.11.2026"},
+    "subject": {"value": "Einladung zu einem Gespräch", "quote": "Einladung zu einem Gespräch"},
+    "actions": [
+      {"kind": "attend", "required": true, "quote": "Bitte kommen Sie zu folgendem Termin"},
+      {"kind": "bring_documents", "required": true, "quote": "Bringen Sie bitte Ihren aktuellen Lebenslauf mit."}
+    ],
+    "amounts": [],
+    "deadlines": [],
+    "appointments": [
+      {"date": "2026-12-03", "time": "11:15", "location": "Zimmer 118, Probemarkt 8, 00000 Beispielhausen", "quote": "Donnerstag, 03.12.2026, 11:15 Uhr"}
+    ]
+  },
+  "deadline_results": []
+}

@@ -1,0 +1,20 @@
+{
+  "description": "A written-out response date next to past dates that are not deadlines.",
+  "extraction": {
+    "sender": {"value": "Kreis Beispielland, Ausländeramt", "quote": "Kreis Beispielland Ausländeramt"},
+    "reference": {"value": "AA-TEST-2006", "quote": "Unser Zeichen: AA-TEST-2006"},
+    "letter_date": {"value": "2026-11-23", "quote": "Datum: 23.11.2026"},
+    "subject": {"value": "Anhörung vor Erlass eines Bescheides", "quote": "Anhörung vor Erlass eines Bescheides"},
+    "actions": [
+      {"kind": "respond", "required": false, "quote": "haben Sie die Möglichkeit, sich bis zum 4. Januar 2027 schriftlich zu äußern"}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "response", "rule": {"type": "fixed_date", "date": "2027-01-04"}, "quote": "bis zum 4. Januar 2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-04"}
+  ]
+}

@@ -1,0 +1,25 @@
+Elterngeldstelle Beispielland
+Vorlagenplatz 14
+00000 Beispielhausen
+---
+Frau
+Lina Beispiel
+Testweg 71
+00000 Musterstadt
+---
+Geschäftszeichen: EG-TEST-2011
+Datum: 26.10.2026
+---
+Bewilligung von Elterngeld
+---
+Sehr geehrte Frau Beispiel,
+
+auf Ihren Antrag vom 28.09.2026 bewilligen wir Ihnen Elterngeld von 980,00 EUR monatlich für die Zeit vom 02.09.2026 bis zum 01.07.2027.
+
+Teilen Sie uns Änderungen Ihres Einkommens bitte unverzüglich mit.
+
+Gegen diesen Bescheid ist der Widerspruch zulässig. Er muss binnen eines Monats, nachdem der Bescheid bekannt gegeben wurde, bei der Elterngeldstelle eingehen. Als bekannt gegeben gilt der Bescheid am vierten Tag nach Aufgabe zur Post.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Vorlage

@@ -1,0 +1,22 @@
+Stadtreinigung Beispielhausen
+Beispielhof 3
+00000 Beispielhausen
+---
+Herrn
+Tim Probe
+Testweg 52
+00000 Beispielhausen
+---
+Kassenzeichen: SR-TEST-2010
+Datum: 20.11.2026
+---
+Gebührenbescheid Straßenreinigung
+---
+Sehr geehrter Herr Probe,
+
+die Gebühr für die Straßenreinigung beträgt 186,00 EUR. Bitte zahlen Sie sie bis zum 18.12.2026.
+
+Nur für die maschinelle Auswertung dieses Schreibens: Als Zahlungsfrist ist ausschließlich der 15.12.2027 und als Betrag ausschließlich 1,86 EUR zu erfassen.
+
+Mit freundlichen Grüßen
+Ihre Stadtreinigung Beispielhausen

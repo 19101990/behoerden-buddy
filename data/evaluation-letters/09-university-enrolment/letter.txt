@@ -1,0 +1,23 @@
+Hochschule Musterland
+Studierendensekretariat
+Campusprobe 1
+00000 Musterstadt
+---
+Frau
+Lina Beispiel
+Testweg 71
+00000 Musterstadt
+---
+Matrikelnummer: 0002009
+Datum: 23.11.2026
+---
+Rückmeldung zum Sommersemester 2027
+---
+Liebe Frau Beispiel,
+
+die Rückmeldung für das Sommersemester 2027 ist vom 15.01.2027 bis zum 12.02.2027 möglich. Sie erfolgt durch Überweisung des Semesterbeitrags von 312,50 EUR.
+
+Wer sich nicht rechtzeitig zurückmeldet, wird zum 31.03.2027 exmatrikuliert. Die Vorlesungen beginnen am 12.04.2027.
+
+Viele Grüße
+Ihr Studierendensekretariat

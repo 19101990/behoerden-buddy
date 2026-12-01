@@ -1,0 +1,24 @@
+Stadt Beispielhausen
+Bauamt
+Probemarkt 1
+00000 Beispielhausen
+---
+Frau
+Nora Muster
+Testweg 40
+00000 Beispielhausen
+---
+Vorgangsnummer: BA-TEST-2003
+Datum: 12.10.2026
+---
+Eingangsbestätigung Ihres Antrags
+---
+Sehr geehrte Frau Muster,
+
+Ihr Antrag vom 05.10.2026 ist am 07.10.2026 bei uns eingegangen. Die Unterlagen sind vollständig.
+
+Die Bearbeitung dauert derzeit etwa sechs Wochen. Sie erhalten danach unaufgefordert einen Bescheid.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Vorlage

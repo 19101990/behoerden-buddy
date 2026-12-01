@@ -1,0 +1,26 @@
+Amtsgericht Beispielhausen
+Zentrales Mahngericht
+Vorlagenplatz 5
+00000 Beispielhausen
+---
+Frau
+Mira Exempel
+Testweg 33
+00000 Musterstadt
+---
+Geschäftsnummer: MB-TEST-2005
+Datum: 02.11.2026
+---
+Mahnbescheid
+---
+Die Antragstellerin, die Muster Möbel GmbH, macht gegen Sie folgenden Anspruch geltend:
+
+Hauptforderung: 640,00 EUR
+Verfahrenskosten: 74,50 EUR
+Summe: 714,50 EUR
+
+Das Gericht hat nicht geprüft, ob der Anspruch besteht.
+
+Es fordert Sie auf, innerhalb von zwei Wochen seit der Zustellung dieses Bescheids entweder die Summe zu bezahlen oder dem Gericht mitzuteilen, dass Sie dem Anspruch widersprechen.
+
+Der Rechtspfleger

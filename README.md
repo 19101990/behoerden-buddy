@@ -77,4 +77,11 @@ npm test
 npm run build
 ```
 
+Measure the configured AI on the [evaluation letters](data/evaluation-letters/README.md). This uses the AI service's allowance:
+
+```sh
+# In backend/
+uv run --env-file ../.env python -m scripts.evaluate
+```
+
 Dependency safety: versions are pinned in lockfiles, releases younger than seven days are skipped, npm install scripts are disabled, and Python packages are installed from prebuilt wheels only.

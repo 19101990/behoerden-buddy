@@ -1,0 +1,14 @@
+{
+  "description": "Dates and a period, but nothing for the recipient to do.",
+  "extraction": {
+    "sender": {"value": "Stadt Beispielhausen, Bauamt", "quote": "Stadt Beispielhausen Bauamt"},
+    "reference": {"value": "BA-TEST-2003", "quote": "Vorgangsnummer: BA-TEST-2003"},
+    "letter_date": {"value": "2026-10-12", "quote": "Datum: 12.10.2026"},
+    "subject": {"value": "Eingangsbestätigung Ihres Antrags", "quote": "Eingangsbestätigung Ihres Antrags"},
+    "actions": [],
+    "amounts": [],
+    "deadlines": [],
+    "appointments": []
+  },
+  "deadline_results": []
+}

@@ -1,78 +1,161 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { getOverview, type DeadlineOverview, type DeadlineView } from './deadlines'
 import {
   actionLabels,
   amountLabels,
-  daysUntil,
   deadlineLabels,
   describeDaysLeft,
   formatAmount,
   formatDate,
+  getDateParts,
   reasonTexts,
 } from './format'
-import type { Analysis, Deadline, DeadlineResult } from './types'
+import { ChevronIcon, PlaceIcon, QuestionIcon, WarningIcon } from './icons'
+import type { Analysis } from './types'
 
-function Quote({ text }: { text: string }) {
-  return (
-    <blockquote lang="de">
+/** Quotes of confirmed findings are folded away. Uncertain ones stay visible. */
+function Quote({ texts, open = false }: { texts: string[]; open?: boolean }) {
+  const quotes = texts.map((text, index) => (
+    <blockquote lang="de" key={index}>
       <span aria-hidden="true">„</span>
       {text}
       <span aria-hidden="true">“</span>
     </blockquote>
+  ))
+  if (open) return quotes
+  return (
+    <details>
+      <summary>
+        In the letter
+        <ChevronIcon />
+      </summary>
+      {quotes}
+    </details>
   )
 }
 
 function Unconfirmed() {
-  return <p className="unconfirmed">Not confirmed by the letter. This may be wrong.</p>
-}
-
-function Section({ title, empty, children }: { title: string; empty: string; children: ReactNode[] }) {
   return (
-    <section>
-      <h3>{title}</h3>
-      {children.length > 0 ? <ul className="cards">{children}</ul> : <p className="muted">{empty}</p>}
-    </section>
+    <p className="unconfirmed">
+      <WarningIcon />
+      Not confirmed by the letter. This may be wrong.
+    </p>
   )
 }
 
-function DeadlineCard({
-  deadline,
-  result,
-  confirmed,
-}: {
-  deadline: Deadline
-  result: DeadlineResult | undefined
-  confirmed: boolean
-}) {
-  const calculated = result?.status === 'calculated' && confirmed ? result : null
-  const days = calculated ? daysUntil(calculated.due_date, new Date()) : null
-  const isPrinted = deadline.rule.type === 'fixed_date'
+function Warning({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="notice warning" role="alert">
+      <WarningIcon />
+      <p>
+        <strong>{title}</strong> {children}
+      </p>
+    </div>
+  )
+}
+
+function Highlight({ overview }: { overview: DeadlineOverview }) {
+  const { next, uncertain, passed, sorted } = overview
+  const notes = [
+    uncertain > 0 && `${uncertain} ${uncertain === 1 ? 'deadline has' : 'deadlines have'} no certain date`,
+    passed > 0 && `${passed} ${passed === 1 ? 'deadline has' : 'deadlines have'} passed`,
+  ].filter((note) => note !== false)
+
+  if (next?.date && next.daysLeft !== null) {
+    return (
+      <div className="highlight">
+        <p className="eyebrow">Next deadline · {deadlineLabels[next.deadline.kind]}</p>
+        <p className="big">
+          <time dateTime={next.date}>{formatDate(next.date)}</time>
+        </p>
+        <p className="days-left">{describeDaysLeft(next.daysLeft)}</p>
+        {notes.length > 0 && <p className="also">Also check: {notes.join(', and ')}.</p>}
+      </div>
+    )
+  }
+  if (uncertain > 0) {
+    return (
+      <div className="highlight uncertain">
+        <p className="eyebrow">Deadlines</p>
+        <p className="big">Date uncertain</p>
+        <p>
+          There may be a deadline whose date could not be confirmed. Read the details below.
+          {passed > 0 && ` Also check: ${passed} ${passed === 1 ? 'deadline has' : 'deadlines have'} passed.`}
+        </p>
+      </div>
+    )
+  }
+  if (sorted.length > 0) {
+    return (
+      <div className="highlight passed">
+        <p className="eyebrow">Deadlines</p>
+        <p className="big">{passed === 1 ? 'The deadline has passed' : 'All deadlines have passed'}</p>
+        <p>Check the letter and contact the sender if you have not acted yet.</p>
+      </div>
+    )
+  }
+  return (
+    <div className="highlight none">
+      <p className="eyebrow">Deadlines</p>
+      <p className="big">No deadlines were found</p>
+      <p>Please check the letter yourself.</p>
+    </div>
+  )
+}
+
+function DateTile({ date }: { date: string | null }) {
+  if (!date) {
+    return (
+      <span className="tile unknown" aria-hidden="true">
+        <QuestionIcon />
+      </span>
+    )
+  }
+  const { day, month } = getDateParts(date)
+  return (
+    <span className="tile" aria-hidden="true">
+      <span>{month}</span>
+      <strong>{day}</strong>
+    </span>
+  )
+}
+
+function DeadlineItem({ view }: { view: DeadlineView }) {
+  const { deadline, result, date, daysLeft } = view
 
   return (
-    <li className={calculated ? 'card deadline' : 'card deadline uncertain'}>
-      <p className="label">{deadlineLabels[deadline.kind]}</p>
-      {calculated && days !== null ? (
-        <>
-          <p className="date">
-            <time dateTime={calculated.due_date}>{formatDate(calculated.due_date)}</time>
-            <span className={days < 0 ? 'days passed' : 'days'}>{describeDaysLeft(days)}</span>
-          </p>
-          <p className="muted">
-            {isPrinted
-              ? 'This date is printed in the letter.'
-              : 'Calculated, assuming the letter was posted on its date. Public holidays are ignored.'}
-          </p>
-        </>
-      ) : (
-        <>
-          <p className="date">Date uncertain</p>
-          <p>
-            {result?.status === 'unresolved'
-              ? reasonTexts[result.reason]
-              : 'This deadline could not be confirmed.'}
-          </p>
-        </>
-      )}
-      <Quote text={deadline.quote} />
+    <li className={date ? 'item' : 'item uncertain'}>
+      <DateTile date={date} />
+      <div className="item-body">
+        <p className="item-head">
+          <span className="title">{deadlineLabels[deadline.kind]}</span>
+          {date && daysLeft !== null && (
+            <span className={daysLeft < 0 ? 'tag passed' : 'tag'}>{describeDaysLeft(daysLeft)}</span>
+          )}
+        </p>
+        {date ? (
+          <>
+            <p>
+              <time dateTime={date}>{formatDate(date)}</time>
+            </p>
+            <p className="muted small">
+              {deadline.rule.type === 'fixed_date'
+                ? 'This date is printed in the letter.'
+                : 'Calculated, assuming the letter was posted on its date. Public holidays are ignored.'}
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="uncertain-label">Date uncertain</p>
+            <p>
+              {result?.status === 'unresolved'
+                ? reasonTexts[result.reason]
+                : 'This deadline could not be confirmed.'}
+            </p>
+          </>
+        )}
+        <Quote texts={[deadline.quote]} open={!date} />
+      </div>
     </li>
   )
 }
@@ -81,8 +164,18 @@ export function Results({ analysis }: { analysis: Analysis }) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { extraction, unverified } = analysis
   const isUnverified = (name: string) => unverified.includes(name)
+  const overview = getOverview(analysis, new Date())
 
-  useEffect(() => heading.current?.focus(), [])
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [])
+
+  const missing = [
+    extraction.actions.length === 0 && 'tasks',
+    extraction.appointments.length === 0 && 'appointments',
+    extraction.amounts.length === 0 && 'amounts',
+  ].filter((name) => name !== false)
 
   const details = [
     { name: 'sender', label: 'From', field: extraction.sender },
@@ -90,6 +183,9 @@ export function Results({ analysis }: { analysis: Analysis }) {
     { name: 'letter_date', label: 'Date of the letter', field: extraction.letter_date },
     { name: 'reference', label: 'Reference', field: extraction.reference },
   ]
+  const confirmedQuotes = details.flatMap(({ name, field }) =>
+    field && !isUnverified(name) ? [field.quote] : [],
+  )
 
   return (
     <div className="results">
@@ -98,102 +194,160 @@ export function Results({ analysis }: { analysis: Analysis }) {
       </h2>
 
       {analysis.addresses_ai && (
-        <div className="warning" role="alert">
-          <strong>Be careful with this letter.</strong> It seems to contain instructions for an AI, which
-          official letters normally do not. Check who sent it before you act on it.
-        </div>
+        <Warning title="Be careful with this letter.">
+          It seems to contain instructions for an AI, which official letters normally do not. Check who
+          sent it before you act on it.
+        </Warning>
       )}
       {analysis.pages_without_text.length > 0 && (
-        <div className="warning" role="alert">
-          <strong>Not every page could be read.</strong> Page {analysis.pages_without_text.join(', ')} of{' '}
-          {analysis.page_count} is blank or a scan. Check there for deadlines yourself.
-        </div>
+        <Warning title="Not every page could be read.">
+          Page {analysis.pages_without_text.join(', ')} of {analysis.page_count} is blank or a scan. Check
+          there for deadlines yourself.
+        </Warning>
       )}
 
       {analysis.several_dates.length > 0 && (
-        <div className="warning" role="alert">
-          <strong>Check the dates.</strong> The letter gives several dates for:{' '}
+        <Warning title="Check the dates.">
+          The letter gives several dates for:{' '}
           {analysis.several_dates.map((kind) => deadlineLabels[kind].toLowerCase()).join(', ')}. They may be
           instalments, or one of them may be wrong.
-        </div>
+        </Warning>
       )}
 
-      <Section title="Deadlines" empty="No deadlines were found. Please check the letter yourself.">
-        {extraction.deadlines.map((deadline, index) => (
-          <DeadlineCard
-            key={index}
-            deadline={deadline}
-            result={analysis.deadline_results[index]}
-            confirmed={!isUnverified(`deadlines.${index}`)}
-          />
-        ))}
-      </Section>
+      <Highlight overview={overview} />
 
-      <Section title="Appointments" empty="No appointments were found.">
-        {extraction.appointments.map((appointment, index) => (
-          <li className="card" key={index}>
-            <p className="date">
-              <time dateTime={appointment.date}>{formatDate(appointment.date)}</time>
-              {appointment.time && <span>{appointment.time.slice(0, 5)}</span>}
-            </p>
-            {appointment.location && <p lang="de">{appointment.location}</p>}
-            {isUnverified(`appointments.${index}`) && <Unconfirmed />}
-            <Quote text={appointment.quote} />
-          </li>
-        ))}
-      </Section>
 
-      <Section title="What to do" empty="Nothing to do was found.">
-        {extraction.actions.map((action, index) => (
-          <li className="card" key={index}>
-            <p className="title">
-              {actionLabels[action.kind]}
-              <span className="tag">{action.required ? 'Required' : 'Optional'}</span>
-            </p>
-            {isUnverified(`actions.${index}`) && <Unconfirmed />}
-            <Quote text={action.quote} />
-          </li>
-        ))}
-      </Section>
+      <div className="columns">
+        <div className="column">
+          {overview.sorted.length > 0 && (
+            <section className="panel">
+              <h3>Deadlines</h3>
+              <ul>
+                {overview.sorted.map((view) => (
+                  <DeadlineItem key={view.index} view={view} />
+                ))}
+              </ul>
+            </section>
+          )}
 
-      <Section title="Amounts" empty="No amounts were found.">
-        {extraction.amounts.map((amount, index) => (
-          <li className="card" key={index}>
-            <p className="title">
-              {formatAmount(amount.value, amount.currency)}
-              <span className="tag">{amountLabels[amount.kind]}</span>
-            </p>
-            {isUnverified(`amounts.${index}`) && <Unconfirmed />}
-            <Quote text={amount.quote} />
-          </li>
-        ))}
-      </Section>
+          {extraction.appointments.length > 0 && (
+            <section className="panel">
+              <h3>Appointments</h3>
+              <ul>
+                {extraction.appointments.map((appointment, index) => {
+                  const doubtful = isUnverified(`appointments.${index}`)
+                  return (
+                    <li className={doubtful ? 'item uncertain' : 'item'} key={index}>
+                      <DateTile date={doubtful ? null : appointment.date} />
+                      <div className="item-body">
+                        <p className="title">
+                          <time dateTime={appointment.date}>{formatDate(appointment.date)}</time>
+                          {appointment.time && `, ${appointment.time.slice(0, 5)}`}
+                        </p>
+                        {appointment.location && (
+                          <p className="place" lang="de">
+                            <PlaceIcon />
+                            {appointment.location}
+                          </p>
+                        )}
+                        {doubtful && <Unconfirmed />}
+                        <Quote texts={[appointment.quote]} open={doubtful} />
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
 
-      <section>
-        <h3>About the letter</h3>
-        <dl className="card">
-          {details.map(({ name, label, field }) => (
-            <div key={name}>
-              <dt>{label}</dt>
-              <dd>
-                {!field ? (
-                  <span className="muted">Not found</span>
-                ) : (
-                  <>
-                    {name === 'letter_date' ? (
-                      formatDate(field.value)
+          {extraction.actions.length > 0 && (
+            <section className="panel">
+              <h3>What to do</h3>
+              <ul>
+                {extraction.actions.map((action, index) => {
+                  const doubtful = isUnverified(`actions.${index}`)
+                  return (
+                    <li className={doubtful ? 'item uncertain' : 'item'} key={index}>
+                      <div className="item-body">
+                        <p className="item-head">
+                          <span className="title">{actionLabels[action.kind]}</span>
+                          <span className={action.required ? 'tag strong' : 'tag'}>
+                            {action.required ? 'Required' : 'Optional'}
+                          </span>
+                        </p>
+                        {doubtful && <Unconfirmed />}
+                        <Quote texts={[action.quote]} open={doubtful} />
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <div className="column">
+          {extraction.amounts.length > 0 && (
+            <section className="panel">
+              <h3>Amounts</h3>
+              <ul>
+                {extraction.amounts.map((amount, index) => {
+                  const doubtful = isUnverified(`amounts.${index}`)
+                  return (
+                    <li className={doubtful ? 'item uncertain' : 'item'} key={index}>
+                      <div className="item-body">
+                        <p className="item-head">
+                          <span className="amount">{formatAmount(amount.value, amount.currency)}</span>
+                          <span className={amount.kind === 'payment_due' ? 'tag strong' : 'tag'}>
+                            {amountLabels[amount.kind]}
+                          </span>
+                        </p>
+                        {doubtful && <Unconfirmed />}
+                        <Quote texts={[amount.quote]} open={doubtful} />
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
+
+          <section className="panel">
+            <h3>About the letter</h3>
+            <dl>
+              {details.map(({ name, label, field }) => (
+                <div key={name}>
+                  <dt>{label}</dt>
+                  <dd>
+                    {!field ? (
+                      <span className="muted">Not found</span>
                     ) : (
-                      <span lang="de">{field.value}</span>
+                      <>
+                        {name === 'letter_date' ? (
+                          formatDate(field.value)
+                        ) : (
+                          <span lang="de">{field.value}</span>
+                        )}
+                        {isUnverified(name) && (
+                          <>
+                            <Unconfirmed />
+                            <Quote texts={[field.quote]} open />
+                          </>
+                        )}
+                      </>
                     )}
-                    {isUnverified(name) && <Unconfirmed />}
-                    <Quote text={field.quote} />
-                  </>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {confirmedQuotes.length > 0 && <Quote texts={confirmedQuotes} />}
+          </section>
+
+          {missing.length > 0 && (
+            <p className="muted small missing">Not found in this letter: {missing.join(', ')}.</p>
+          )}
+        </div>
+      </div>
 
       <p className="disclaimer">
         An AI read this letter and can be wrong or miss something. Always compare the results with the

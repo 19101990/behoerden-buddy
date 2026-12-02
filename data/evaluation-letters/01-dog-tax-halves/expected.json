@@ -1,0 +1,24 @@
+{
+  "description": "Two real payment dates without their own amounts. Both are true deadlines.",
+  "extraction": {
+    "sender": {"value": "Stadt Beispielhausen, Steueramt", "quote": "Stadt Beispielhausen Steueramt"},
+    "reference": {"value": "HS-TEST-4001", "quote": "Steuernummer: HS-TEST-4001"},
+    "letter_date": {"value": "2026-12-07", "quote": "Datum: 07.12.2026"},
+    "subject": {"value": "Bescheid über Hundesteuer 2027", "quote": "Bescheid über Hundesteuer 2027"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Bitte zahlen Sie die erste Hälfte bis zum 15.02.2027 und die zweite Hälfte bis zum 16.08.2027."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "120.00", "currency": "EUR", "quote": "auf 120,00 EUR festgesetzt"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-02-15"}, "quote": "bis zum 15.02.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-08-16"}, "quote": "bis zum 16.08.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-02-15"},
+    {"status": "calculated", "due_date": "2027-08-16"}
+  ]
+}

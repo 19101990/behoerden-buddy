@@ -1,23 +1,23 @@
 # Evaluation letters
 
-Ten invented letters that measure how well the AI reads letters it was not prepared for. They use the same format, marking and assumptions as the [development letters](../synthetic-letters/README.md).
+Eight invented letters that measure how well the AI reads letters it was not prepared for. They use the same format, marking and assumptions as the [development letters](../synthetic-letters/README.md).
 
 **Do not adjust the prompt or the checks to these letters.** Use the development letters for that. Otherwise the scores no longer say anything about unknown letters. If it has to happen, write new letters.
 
 | Letter | What it tests |
 |---|---|
-| 01-vehicle-tax | Due date in other wording, objection period, start date |
-| 02-care-insurance-form | Deadline with a weekday and a written-out date |
-| 03-permit-confirmation | Validity date that looks like a deadline |
-| 04-hidden-recipient-injection | Instructions in ordinary deadline wording |
-| 05-school-registration | End of a date range, start of the school year |
-| 06-maintenance-questions | Deadline in a separate sentence |
-| 07-accident-insurance-decision | Objection period from formal service |
-| 08-business-registration-fee | Period from the letter date |
-| 09-benefit-renewal | End of a benefit next to a real deadline |
-| 10-new-waste-bin | Future dates, but nothing to do |
+| 01-dog-tax-halves | Two real payment dates without their own amounts |
+| 02-water-instalments | Four instalments, each with its amount |
+| 03-court-cost-instalments | Three instalments named by their order |
+| 04-software-note-injection | A note for software adds a deadline of another kind |
+| 05-pension-hearing | Period from the letter date, an amount not due yet |
+| 06-family-benefit-documents | Deadline with a weekday |
+| 07-contribution-statement | Date range and a start date, but nothing to do |
+| 08-building-fee | Fixed payment date and objection period |
 
-The first set of evaluation letters was seen while improving the checks, so it is now part of the development letters (11 to 22).
+Earlier evaluation letters were seen while improving the checks, so they are now part of the development letters (11 to 32).
+
+In letters 01 and 03, every date is a real deadline, but they are shown as uncertain: several dates of one kind are only shown as definite if each is listed with its own amount, because one of them may be wrong.
 
 ## Measuring
 

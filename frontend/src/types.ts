@@ -51,6 +51,7 @@ export type UnresolvedReason =
   | 'date_not_in_quote'
   | 'date_implausible'
   | 'date_not_a_deadline'
+  | 'several_dates'
   | 'period_not_in_quote'
   | 'delivery_rule_not_found'
 

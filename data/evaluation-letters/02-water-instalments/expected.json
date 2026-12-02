@@ -1,0 +1,32 @@
+{
+  "description": "Four instalments, each listed with its own amount.",
+  "extraction": {
+    "sender": {"value": "Wasserverband Musterland", "quote": "Wasserverband Musterland"},
+    "reference": {"value": "WV-TEST-4002", "quote": "Kundennummer: WV-TEST-4002"},
+    "letter_date": {"value": "2026-12-09", "quote": "Datum: 09.12.2026"},
+    "subject": {"value": "Abschlagsplan für das Jahr 2027", "quote": "Abschlagsplan für das Jahr 2027"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Bitte zahlen Sie folgende Abschläge"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "180.00", "currency": "EUR", "quote": "insgesamt 180,00 EUR"},
+      {"kind": "payment_due", "value": "45.00", "currency": "EUR", "quote": "45,00 EUR zum 01.03.2027"},
+      {"kind": "payment_due", "value": "45.00", "currency": "EUR", "quote": "45,00 EUR zum 01.06.2027"},
+      {"kind": "payment_due", "value": "45.00", "currency": "EUR", "quote": "45,00 EUR zum 01.09.2027"},
+      {"kind": "payment_due", "value": "45.00", "currency": "EUR", "quote": "45,00 EUR zum 01.12.2027"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-03-01"}, "quote": "45,00 EUR zum 01.03.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-06-01"}, "quote": "45,00 EUR zum 01.06.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-09-01"}, "quote": "45,00 EUR zum 01.09.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-12-01"}, "quote": "45,00 EUR zum 01.12.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-03-01"},
+    {"status": "calculated", "due_date": "2027-06-01"},
+    {"status": "calculated", "due_date": "2027-09-01"},
+    {"status": "calculated", "due_date": "2027-12-01"}
+  ]
+}

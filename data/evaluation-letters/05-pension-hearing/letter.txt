@@ -1,0 +1,23 @@
+Rentenversicherung Musterland
+Vorlagenring 8
+00000 Musterstadt
+---
+Herr
+Paul Muster
+Testweg 55
+00000 Musterstadt
+---
+Versicherungsnummer: RV-TEST-4005
+Datum: 14.12.2026
+---
+Anhörung zur Überzahlung Ihrer Rente
+---
+Sehr geehrter Herr Muster,
+
+nach unseren Unterlagen wurde Ihre Rente für November 2026 um 64,20 EUR zu hoch gezahlt. Bevor wir entscheiden, ob Sie den Betrag erstatten müssen, können Sie innerhalb von drei Wochen ab dem Datum dieses Schreibens Stellung nehmen.
+
+Bitte zahlen Sie vor unserer Entscheidung nichts zurück.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

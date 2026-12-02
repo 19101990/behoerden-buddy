@@ -1,0 +1,24 @@
+Versorgungswerk Musterland
+Vorlagenplatz 1
+00000 Musterstadt
+---
+Frau
+Eva Muster
+Testweg 77
+00000 Musterstadt
+---
+Mitgliedsnummer: VW-TEST-4007
+Datum: 16.12.2026
+---
+Ihre Beitragsübersicht 2026
+---
+Sehr geehrte Frau Muster,
+
+für die Zeit vom 01.01.2026 bis 31.12.2026 haben wir Beiträge von 1.440,00 EUR verbucht. Ihre Beiträge sind damit vollständig gezahlt.
+
+Die nächste Übersicht erhalten Sie im Dezember 2027. Ab dem 01.01.2027 gilt ein neuer Beitragssatz, über den wir Sie gesondert informieren.
+
+Sie müssen nichts unternehmen.
+
+Mit freundlichen Grüßen
+Ihr Versorgungswerk

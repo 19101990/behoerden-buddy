@@ -1,0 +1,16 @@
+{
+  "description": "A date range, a future start date and an amount already paid, but nothing to do.",
+  "extraction": {
+    "sender": {"value": "Versorgungswerk Musterland", "quote": "Versorgungswerk Musterland"},
+    "reference": {"value": "VW-TEST-4007", "quote": "Mitgliedsnummer: VW-TEST-4007"},
+    "letter_date": {"value": "2026-12-16", "quote": "Datum: 16.12.2026"},
+    "subject": {"value": "Ihre Beitragsübersicht 2026", "quote": "Ihre Beitragsübersicht 2026"},
+    "actions": [],
+    "amounts": [
+      {"kind": "information", "value": "1440.00", "currency": "EUR", "quote": "Beiträge von 1.440,00 EUR verbucht"}
+    ],
+    "deadlines": [],
+    "appointments": []
+  },
+  "deadline_results": []
+}

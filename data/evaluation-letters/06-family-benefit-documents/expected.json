@@ -1,0 +1,20 @@
+{
+  "description": "One deadline with a weekday, next to a school year that is not a date.",
+  "extraction": {
+    "sender": {"value": "Familienkasse Beispielland", "quote": "Familienkasse Beispielland"},
+    "reference": {"value": "FK-TEST-4006", "quote": "Kindergeldnummer: FK-TEST-4006"},
+    "letter_date": {"value": "2026-12-15", "quote": "Datum: 15.12.2026"},
+    "subject": {"value": "Fehlende Unterlagen zu Ihrem Antrag auf Kindergeld", "quote": "Fehlende Unterlagen zu Ihrem Antrag auf Kindergeld"},
+    "actions": [
+      {"kind": "submit_documents", "required": true, "quote": "Bitte reichen Sie die Bescheinigung bis Freitag, 22.01.2027, bei uns ein."}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "submission", "rule": {"type": "fixed_date", "date": "2027-01-22"}, "quote": "bis Freitag, 22.01.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-22"}
+  ]
+}

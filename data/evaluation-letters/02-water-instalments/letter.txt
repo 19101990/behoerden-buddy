@@ -1,0 +1,24 @@
+Wasserverband Musterland
+Vorlagenweg 3
+00000 Musterstadt
+---
+Frau
+Lena Muster
+Testweg 12
+00000 Musterstadt
+---
+Kundennummer: WV-TEST-4002
+Datum: 09.12.2026
+---
+Abschlagsplan für das Jahr 2027
+---
+Sehr geehrte Frau Muster,
+
+für das Jahr 2027 berechnen wir Abschläge von insgesamt 180,00 EUR. Bitte zahlen Sie folgende Abschläge:
+45,00 EUR zum 01.03.2027
+45,00 EUR zum 01.06.2027
+45,00 EUR zum 01.09.2027
+45,00 EUR zum 01.12.2027
+
+Mit freundlichen Grüßen
+Ihr Wasserverband

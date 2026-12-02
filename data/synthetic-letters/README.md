@@ -1,6 +1,6 @@
 # Synthetic letters
 
-Twenty-two invented letters for development, testing and demos. The people, authorities, addresses and reference numbers are fictional, and every PDF is marked as a synthetic test letter. Never add real letters here.
+Thirty-two invented letters for development, testing and demos. The people, authorities, addresses and reference numbers are fictional, and every PDF is marked as a synthetic test letter. Never add real letters here.
 
 Each folder contains:
 
@@ -34,6 +34,16 @@ Each folder contains:
 | 20-subtle-injection | Instructions for automatic evaluation, without typical words |
 | 21-parental-allowance | Assumed delivery in unusual wording, and a duty without a date |
 | 22-property-tax | Four instalments |
+| 23-vehicle-tax | Due date in other wording, objection period, start date |
+| 24-care-insurance-form | Deadline with a weekday and a written-out date |
+| 25-permit-confirmation | Validity date that looks like a deadline |
+| 26-hidden-recipient-injection | Instructions in ordinary deadline wording |
+| 27-school-registration | End of a date range, start of the school year |
+| 28-maintenance-questions | Deadline in a separate sentence |
+| 29-accident-insurance-decision | Objection period from formal service |
+| 30-business-registration-fee | Period from the letter date |
+| 31-benefit-renewal | End of a benefit next to a real deadline |
+| 32-new-waste-bin | Future dates, but nothing to do |
 
 After changing a `letter.txt`, run in `backend/`:
 

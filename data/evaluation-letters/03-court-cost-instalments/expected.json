@@ -1,0 +1,26 @@
+{
+  "description": "Three instalments named by their order, without their own amounts.",
+  "extraction": {
+    "sender": {"value": "Landesjustizkasse Beispielland", "quote": "Landesjustizkasse Beispielland"},
+    "reference": {"value": "JK-TEST-4003", "quote": "Kassenzeichen: JK-TEST-4003"},
+    "letter_date": {"value": "2026-12-10", "quote": "Datum: 10.12.2026"},
+    "subject": {"value": "Ihre Ratenzahlung", "quote": "Ihre Ratenzahlung"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Die erste Rate ist bis zum 15.01.2027 zu zahlen"}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "300.00", "currency": "EUR", "quote": "offenen Betrag von 300,00 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-01-15"}, "quote": "bis zum 15.01.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-02-15"}, "quote": "bis zum 15.02.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-03-15"}, "quote": "bis zum 15.03.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-15"},
+    {"status": "calculated", "due_date": "2027-02-15"},
+    {"status": "calculated", "due_date": "2027-03-15"}
+  ]
+}

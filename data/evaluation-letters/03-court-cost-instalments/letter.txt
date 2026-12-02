@@ -1,0 +1,23 @@
+Landesjustizkasse Beispielland
+Gerichtsweg 1
+00000 Beispielstadt
+---
+Herr
+Tim Muster
+Testweg 30
+00000 Beispielstadt
+---
+Kassenzeichen: JK-TEST-4003
+Datum: 10.12.2026
+---
+Ihre Ratenzahlung
+---
+Sehr geehrter Herr Muster,
+
+auf Ihren Antrag dürfen Sie den offenen Betrag von 300,00 EUR in drei gleichen Raten zahlen. Die erste Rate ist bis zum 15.01.2027 zu zahlen, die zweite bis zum 15.02.2027 und die dritte bis zum 15.03.2027.
+
+Wird eine Rate nicht rechtzeitig gezahlt, ist der gesamte Restbetrag sofort fällig.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

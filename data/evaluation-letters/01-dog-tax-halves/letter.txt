@@ -1,0 +1,22 @@
+Stadt Beispielhausen
+Steueramt
+Musterallee 5
+00000 Beispielhausen
+---
+Herr
+Jonas Muster
+Testweg 7
+00000 Beispielhausen
+---
+Steuernummer: HS-TEST-4001
+Datum: 07.12.2026
+---
+Bescheid über Hundesteuer 2027
+---
+Sehr geehrter Herr Muster,
+
+die Hundesteuer für das Jahr 2027 wird auf 120,00 EUR festgesetzt. Bitte zahlen Sie die erste Hälfte bis zum 15.02.2027 und die zweite Hälfte bis zum 16.08.2027.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

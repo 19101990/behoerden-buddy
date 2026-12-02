@@ -286,6 +286,7 @@ def test_analysis_endpoint(fake: FakeModel) -> None:
         "deadline_results": EXPECTED["deadline_results"],
         "unverified": [],
         "addresses_ai": False,
+        "several_dates": [],
         "page_count": 1,
         "pages_without_text": [],
     }

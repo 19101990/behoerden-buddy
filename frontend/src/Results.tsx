@@ -206,7 +206,16 @@ export function Results({ analysis }: { analysis: Analysis }) {
         </Warning>
       )}
 
+      {analysis.several_dates.length > 0 && (
+        <Warning title="Check the dates.">
+          The letter gives several dates for:{' '}
+          {analysis.several_dates.map((kind) => deadlineLabels[kind].toLowerCase()).join(', ')}. They may be
+          instalments, or one of them may be wrong.
+        </Warning>
+      )}
+
       <Highlight overview={overview} />
+
 
       <div className="columns">
         <div className="column">

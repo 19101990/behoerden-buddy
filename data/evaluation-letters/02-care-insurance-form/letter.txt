@@ -1,0 +1,22 @@
+Pflegekasse Musterland
+Probeweg 6
+00000 Musterstadt
+---
+Herrn
+Karl Beispiel
+Testweg 112
+00000 Musterstadt
+---
+Versichertennummer: X000003002
+Datum: 08.12.2026
+---
+Fragebogen zur Pflegebedürftigkeit
+---
+Sehr geehrter Herr Beispiel,
+
+am 24.11.2026 haben Sie Leistungen der Pflegeversicherung beantragt. Bitte senden Sie uns den ausgefüllten Fragebogen bis Freitag, den 15. Januar 2027 zurück.
+
+Ohne den Fragebogen können wir Ihren Antrag nicht weiter bearbeiten.
+
+Mit freundlichen Grüßen
+Ihre Pflegekasse

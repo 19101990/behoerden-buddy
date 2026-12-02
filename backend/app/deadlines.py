@@ -14,6 +14,7 @@ from app.evidence import (
     contains_monthly_day,
     contains_period,
     find_dates,
+    is_due_date,
 )
 from app.schemas import (
     AfterDeemedDelivery,
@@ -84,6 +85,9 @@ def resolve_deadline(
                 letter_date <= rule.date <= letter_date + MAX_FIXED_DATE_DISTANCE
             ):
                 return unresolved("date_implausible")
+            payment = deadline.kind == "payment"
+            if not is_due_date(text, rule.date, quote, payment=payment):
+                return unresolved("date_not_a_deadline")
             return CalculatedDeadline(status="calculated", due_date=rule.date)
         case AfterReceipt():
             return unresolved("receipt_date_unknown")

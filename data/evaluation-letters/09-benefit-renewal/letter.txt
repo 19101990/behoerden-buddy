@@ -1,0 +1,23 @@
+Sozialamt Beispielhausen
+Probemarkt 12
+00000 Beispielhausen
+---
+Herrn
+Karl Beispiel
+Testweg 112
+00000 Musterstadt
+---
+Geschäftszeichen: SO-TEST-3009
+Datum: 14.12.2026
+---
+Ende Ihres Bewilligungszeitraums
+---
+Sehr geehrter Herr Beispiel,
+
+Ihre Leistungen in Höhe von 412,00 EUR monatlich enden zum 28.02.2027.
+
+Möchten Sie danach weiter Leistungen erhalten, stellen Sie spätestens am 31.01.2027 einen neuen Antrag.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Entwurf

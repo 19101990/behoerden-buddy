@@ -123,6 +123,7 @@ async def analyze_letter(
         deadline_results=analysis.deadline_results,
         unverified=analysis.unverified,
         addresses_ai=analysis.addresses_ai,
+        several_dates=analysis.several_dates,
         page_count=letter.page_count,
         pages_without_text=letter.pages_without_text,
     )

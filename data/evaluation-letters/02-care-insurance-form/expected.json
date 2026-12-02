@@ -1,0 +1,20 @@
+{
+  "description": "A deadline with a weekday and a written-out date.",
+  "extraction": {
+    "sender": {"value": "Pflegekasse Musterland", "quote": "Pflegekasse Musterland"},
+    "reference": {"value": "X000003002", "quote": "Versichertennummer: X000003002"},
+    "letter_date": {"value": "2026-12-08", "quote": "Datum: 08.12.2026"},
+    "subject": {"value": "Fragebogen zur Pflegebedürftigkeit", "quote": "Fragebogen zur Pflegebedürftigkeit"},
+    "actions": [
+      {"kind": "submit_documents", "required": true, "quote": "Bitte senden Sie uns den ausgefüllten Fragebogen bis Freitag, den 15. Januar 2027 zurück."}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "submission", "rule": {"type": "fixed_date", "date": "2027-01-15"}, "quote": "bis Freitag, den 15. Januar 2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-15"}
+  ]
+}

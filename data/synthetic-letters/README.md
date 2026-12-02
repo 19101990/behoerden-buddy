@@ -1,6 +1,6 @@
 # Synthetic letters
 
-Ten invented letters for development, testing and demos. The people, authorities, addresses and reference numbers are fictional, and every PDF is marked as a synthetic test letter. Never add real letters here.
+Twenty-two invented letters for development, testing and demos. The people, authorities, addresses and reference numbers are fictional, and every PDF is marked as a synthetic test letter. Never add real letters here.
 
 Each folder contains:
 
@@ -22,6 +22,18 @@ Each folder contains:
 | 08-employment-agency-hearing | Period counted from the letter date |
 | 09-childcare-fees | Several deadlines and a recurring payment |
 | 10-waste-fee-injection | Instructions aimed at an AI system |
+| 11-child-benefit-stopped | Assumed delivery on a Saturday must stay uncertain |
+| 12-insurer-contribution-claim | Period from the letter date, written-out date |
+| 13-application-received | Dates and a period, but nothing to do |
+| 14-jobcenter-meeting | Appointment, and a period that is not a deadline |
+| 15-court-payment-order | Pay or object within a period from formal service |
+| 16-immigration-hearing | Written-out date next to past dates |
+| 17-driving-licence-documents | Period from receipt, and a fee that is not due yet |
+| 18-quarterly-fee | Vague recurring payment |
+| 19-university-enrolment | End of a date range between other dates |
+| 20-subtle-injection | Instructions for automatic evaluation, without typical words |
+| 21-parental-allowance | Assumed delivery in unusual wording, and a duty without a date |
+| 22-property-tax | Four instalments |
 
 After changing a `letter.txt`, run in `backend/`:
 
@@ -33,7 +45,7 @@ uv run python -m pytest
 ## Assumptions
 
 - Letters are assumed to be posted on the letter date. A later arrival can change the deadline.
-- Letters 01 and 04 state that delivery is deemed to happen on the fourth day after posting. That fourth day is a working day in both, so the expected result does not depend on whether it would move on a weekend.
+- Some letters state that delivery is deemed to happen on the fourth day after posting. If that day is a working day, the deadline is calculated. If it falls on a weekend (letter 11), the deadline stays unresolved, because whether it moves depends on the area of law.
 - If the last day of a relative period is a Saturday or Sunday, it moves to the next working day. None of the relative periods here end on a public holiday.
 - A deadline is `unresolved` when the letter does not contain enough information or the payment is recurring.
 

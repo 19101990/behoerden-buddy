@@ -1,0 +1,23 @@
+Hauptzollamt Musterland
+Vorlagenstraße 20
+00000 Musterstadt
+---
+Frau
+Petra Muster
+Testweg 101
+00000 Musterstadt
+---
+Kraftfahrzeugsteuernummer: KFZ-TEST-3001
+Datum: 03.12.2026
+---
+Bescheid über Kraftfahrzeugsteuer
+---
+Sehr geehrte Frau Muster,
+
+für Ihr Fahrzeug wird die Steuer ab dem 01.12.2026 auf jährlich 96,00 EUR festgesetzt. Der erste Jahresbetrag ist fällig am 11.01.2027.
+
+Gegen diesen Bescheid können Sie Einspruch einlegen. Die Einspruchsfrist beträgt einen Monat ab Bekanntgabe. Der Bescheid gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

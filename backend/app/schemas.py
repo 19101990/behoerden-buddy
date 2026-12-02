@@ -171,6 +171,7 @@ UnresolvedReason = Literal[
     "quote_not_found",
     "date_not_in_quote",
     "date_implausible",
+    "date_not_a_deadline",
     "period_not_in_quote",
     "delivery_rule_not_found",
 ]

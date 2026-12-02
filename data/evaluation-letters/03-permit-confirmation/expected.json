@@ -1,0 +1,14 @@
+{
+  "description": "A validity date that looks like a deadline.",
+  "extraction": {
+    "sender": {"value": "Stadt Musterstadt, Ordnungsamt", "quote": "Stadt Musterstadt Ordnungsamt"},
+    "reference": {"value": "OA-TEST-3003", "quote": "Aktenzeichen: OA-TEST-3003"},
+    "letter_date": {"value": "2026-12-01", "quote": "Datum: 01.12.2026"},
+    "subject": {"value": "Ihr Bewohnerparkausweis", "quote": "Ihr Bewohnerparkausweis"},
+    "actions": [],
+    "amounts": [],
+    "deadlines": [],
+    "appointments": []
+  },
+  "deadline_results": []
+}

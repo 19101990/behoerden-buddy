@@ -41,6 +41,7 @@ export const reasonTexts: Record<UnresolvedReason, string> = {
   quote_not_found: 'No reliable evidence for this was found in the letter. This deadline may be wrong.',
   date_not_in_quote: 'The AI’s answer does not match the quoted text. Read the quote carefully.',
   date_implausible: 'The date does not fit the date of the letter. This deadline may be wrong.',
+  date_not_a_deadline: 'The letter does not clearly ask you to act by this date. Read the quote carefully.',
   period_not_in_quote: 'The AI’s answer does not match the quoted text. Read the quote carefully.',
   delivery_rule_not_found: 'The rule for when the letter counts as delivered was not found in it.',
 }

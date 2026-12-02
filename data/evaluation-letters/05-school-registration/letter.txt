@@ -1,0 +1,24 @@
+Stadt Beispielhausen
+Schulamt
+Probemarkt 1
+00000 Beispielhausen
+---
+Familie
+Probe
+Testweg 120
+00000 Beispielhausen
+---
+Aktenzeichen: SA-TEST-3005
+Datum: 07.12.2026
+---
+Anmeldung an weiterführenden Schulen
+---
+Sehr geehrte Familie Probe,
+
+Ihr Kind wechselt zum Schuljahr 2027/2028 auf eine weiterführende Schule. Sie müssen es dort vom 11.01.2027 bis zum 22.01.2027 anmelden.
+
+Das neue Schuljahr beginnt am 30.08.2027.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Entwurf

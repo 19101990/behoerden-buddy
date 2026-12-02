@@ -1,0 +1,24 @@
+Kreis Beispielland
+Unterhaltsvorschusskasse
+Vorlagenplatz 9
+00000 Beispielhausen
+---
+Frau
+Nora Muster
+Testweg 40
+00000 Beispielhausen
+---
+Unser Zeichen: UV-TEST-3006
+Datum: 09.12.2026
+---
+Rückfrage zu Ihrem Antrag
+---
+Sehr geehrte Frau Muster,
+
+in Ihrem Antrag fehlt die Angabe, seit wann Sie getrennt leben. Bitte teilen Sie uns dies schriftlich mit. Die Frist hierfür endet am 20.01.2027.
+
+Antworten Sie nicht, müssen wir den Antrag ablehnen.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Probe

@@ -50,6 +50,7 @@ export type UnresolvedReason =
   | 'quote_not_found'
   | 'date_not_in_quote'
   | 'date_implausible'
+  | 'date_not_a_deadline'
   | 'period_not_in_quote'
   | 'delivery_rule_not_found'
 
@@ -71,6 +72,7 @@ export interface Analysis {
   deadline_results: DeadlineResult[]
   unverified: string[]
   addresses_ai: boolean
+  several_dates: Deadline['kind'][]
   page_count: number
   pages_without_text: number[]
 }

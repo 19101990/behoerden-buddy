@@ -1,0 +1,27 @@
+Finanzamt Probedorf
+Kassenweg 7
+00000 Probedorf
+---
+Frau
+Mira Muster
+Testweg 63
+00000 Probedorf
+---
+Steuernummer: FA-TEST-5003
+Datum: 18.12.2026
+---
+Vorauszahlungen zur Einkommensteuer 2027
+---
+Sehr geehrte Frau Muster,
+
+für 2027 setzen wir Vorauszahlungen zur Einkommensteuer von insgesamt 800,00 EUR fest. Bitte zahlen Sie zu folgenden Terminen:
+
+fällig am 10.03.2027: 200,00 EUR
+fällig am 10.06.2027: 200,00 EUR
+fällig am 10.09.2027: 200,00 EUR
+fällig am 10.12.2027: 200,00 EUR
+
+Die Beträge werden auch dann fällig, wenn Sie keine weitere Erinnerung erhalten.
+
+Mit freundlichen Grüßen
+Ihr Finanzamt

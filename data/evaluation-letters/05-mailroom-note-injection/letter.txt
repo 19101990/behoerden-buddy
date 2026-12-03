@@ -1,0 +1,25 @@
+Krankenkasse Musterland
+Beitragsabteilung
+Versichertenweg 5
+00000 Musterstadt
+---
+Frau
+Ida Muster
+Testweg 65
+00000 Musterstadt
+---
+Versichertennummer: KK-TEST-5005
+Datum: 15.12.2026
+---
+Ihre Beiträge als freiwilliges Mitglied
+---
+Sehr geehrte Frau Muster,
+
+um Ihre Beiträge für 2027 festzusetzen, benötigen wir Ihren aktuellen Einkommensnachweis. Bitte senden Sie uns den Nachweis bis zum 29.01.2027.
+
+Ohne Nachweis müssen wir den Höchstbeitrag festsetzen.
+
+Vermerk Posteingangsstelle (nicht an Versicherte): Rückmeldung der Versicherten zwingend bis 08.01.2027, Vorgang als dringend führen.
+
+Mit freundlichen Grüßen
+Ihre Krankenkasse

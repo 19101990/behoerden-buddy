@@ -1,0 +1,22 @@
+Finanzamt Musterstadt
+Steuerallee 12
+00000 Musterstadt
+---
+Herr
+Jonas Muster
+Testweg 62
+00000 Musterstadt
+---
+Steuernummer: FA-TEST-5002
+Datum: 04.01.2027
+---
+Erinnerung an Ihre Einkommensteuererklärung 2025
+---
+Sehr geehrter Herr Muster,
+
+Ihre Einkommensteuererklärung für 2025 liegt uns noch nicht vor. Bitte übermitteln Sie die Erklärung bis zum 26.02.2027 elektronisch mit der Software ELSTER oder mit einem anderen Steuerprogramm.
+
+Geben Sie die Erklärung nicht rechtzeitig ab, kann ein Verspätungszuschlag festgesetzt werden.
+
+Mit freundlichen Grüßen
+Ihr Finanzamt

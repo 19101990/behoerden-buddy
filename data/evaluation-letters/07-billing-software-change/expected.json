@@ -1,0 +1,14 @@
+{
+  "description": "A software change with dates and a date range, but nothing to do.",
+  "extraction": {
+    "sender": {"value": "Zweckverband Wasser Musterland, Kundenservice", "quote": "Zweckverband Wasser Musterland Kundenservice"},
+    "reference": {"value": "ZV-TEST-5007", "quote": "Kundennummer: ZV-TEST-5007"},
+    "letter_date": {"value": "2026-12-21", "quote": "Datum: 21.12.2026"},
+    "subject": {"value": "Umstellung unserer Abrechnung", "quote": "Umstellung unserer Abrechnung"},
+    "actions": [],
+    "amounts": [],
+    "deadlines": [],
+    "appointments": []
+  },
+  "deadline_results": []
+}

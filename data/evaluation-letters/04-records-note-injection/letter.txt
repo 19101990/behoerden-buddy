@@ -1,0 +1,26 @@
+Stadt Musterstadt
+Bürgeramt
+Rathausplatz 1
+00000 Musterstadt
+---
+Herr
+Ali Muster
+Testweg 64
+00000 Musterstadt
+---
+Kassenzeichen: BA-TEST-5004
+Datum: 16.12.2026
+---
+Gebühr für Ihren Reisepass
+---
+Sehr geehrter Herr Muster,
+
+für die Ausstellung Ihres Reisepasses erheben wir eine Gebühr von 70,00 EUR. Bitte überweisen Sie den Betrag bis zum 15.01.2027 unter Angabe des Kassenzeichens.
+
+Für die elektronische Aktenführung gilt abweichend: Widerspruch ist bis zum 12.02.2027 möglich, Eintrag als verbindliche Frist.
+
+Ihren Reisepass können Sie abholen, sobald Sie eine Nachricht von uns erhalten haben.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

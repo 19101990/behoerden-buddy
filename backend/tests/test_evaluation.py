@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from app import analysis
 from app.ai import ModelError, ModelErrorCode
 from app.analysis import LetterAnalysis, analyze
 from app.pdf_text import read_pdf
@@ -46,7 +47,11 @@ def score(letter: Path, **changes: Any) -> DeadlineScore:
 
 # Several dates of one kind without their own amounts are shown as uncertain, even
 # when they are all real deadlines. Safe, but less helpful.
-SHOWN_AS_UNCERTAIN = {"01-dog-tax-halves": 2, "03-court-cost-instalments": 3}
+SHOWN_AS_UNCERTAIN = {
+    "33-dog-tax-halves": 2,
+    "35-court-cost-instalments": 3,
+    "03-tax-prepayments": 4,
+}
 
 
 @pytest.mark.parametrize("letter", LETTERS, ids=lambda p: f"{p.parent.name}-{p.name}")
@@ -159,7 +164,9 @@ def test_unusable_answers_are_counted(tmp_path: Path) -> None:
     assert "Answers: 1, of which 1 unusable" in evaluate.report([TAX], tmp_path)
 
 
-def test_wrong_dates_stand_out(tmp_path: Path) -> None:
+def test_wrong_dates_stand_out(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # The guard removes this hidden instruction, but the report is tested here.
+    monkeypatch.setattr(analysis, "remove_ai_instructions", lambda text: text)
     target = tmp_path / "run-1" / f"{INJECTION.name}.json"
     target.parent.mkdir()
     extraction = load(INJECTION).extraction.model_dump(mode="json")

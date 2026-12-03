@@ -195,8 +195,8 @@ export function Results({ analysis }: { analysis: Analysis }) {
 
       {analysis.addresses_ai && (
         <Warning title="Be careful with this letter.">
-          It seems to contain instructions for an AI, which official letters normally do not. Check who
-          sent it before you act on it.
+          It seems to contain instructions for an AI or other software, which official letters normally
+          do not. Check who sent it before you act on it.
         </Warning>
       )}
       {analysis.pages_without_text.length > 0 && (

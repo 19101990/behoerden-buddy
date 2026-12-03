@@ -1,0 +1,24 @@
+Landkreis Beispielkreis
+Wohngeldstelle
+Kreishausplatz 3
+00000 Beispielkreisstadt
+---
+Frau
+Lena Muster
+Testweg 61
+00000 Beispielkreisstadt
+---
+Aktenzeichen: WG-TEST-5001
+Datum: 14.12.2026
+---
+Fehlende Unterlagen zu Ihrem Wohngeldantrag
+---
+Sehr geehrte Frau Muster,
+
+für die Bearbeitung Ihres Wohngeldantrags fehlen noch Ihre Kontoauszüge der letzten drei Monate. Bitte laden Sie diese bis zum 11.01.2027 in unserem Online-Portal hoch oder senden Sie sie per Post. Unser System bestätigt Ihnen den Eingang automatisch per E-Mail.
+
+Reichen Sie die Unterlagen nicht rechtzeitig ein, kann Ihr Antrag abgelehnt werden.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

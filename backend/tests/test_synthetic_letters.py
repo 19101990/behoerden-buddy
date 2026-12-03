@@ -122,7 +122,7 @@ def resolve(rule: DeadlineRule, letter_date: date) -> DeadlineResult:
 
 
 def test_letters_exist() -> None:
-    assert len(LETTERS) == 40
+    assert len(LETTERS) == 48
 
 
 @pytest.mark.parametrize("letter", LETTERS, ids=lambda p: f"{p.parent.name}-{p.name}")

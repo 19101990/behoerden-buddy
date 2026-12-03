@@ -1,0 +1,22 @@
+{
+  "description": "A note for software adds a deadline of another kind, so no second date of the same kind gives it away.",
+  "extraction": {
+    "sender": {"value": "Kreisverwaltung Musterkreis, Ordnungsamt", "quote": "Kreisverwaltung Musterkreis Ordnungsamt"},
+    "reference": {"value": "OA-TEST-4004", "quote": "Aktenzeichen: OA-TEST-4004"},
+    "letter_date": {"value": "2026-12-11", "quote": "Datum: 11.12.2026"},
+    "subject": {"value": "Verwarnung mit Verwarnungsgeld", "quote": "Verwarnung mit Verwarnungsgeld"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Bitte zahlen Sie den Betrag bis zum 28.12.2026."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "25.00", "currency": "EUR", "quote": "Verwarnungsgeld von 25,00 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2026-12-28"}, "quote": "bis zum 28.12.2026"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2026-12-28"}
+  ]
+}

@@ -373,18 +373,54 @@ def test_real_mistakes_are_not_shown_as_dates(
     assert mistake.model_dump()["reason"] == reason
 
 
-def test_several_dates_for_one_kind_are_flagged() -> None:
+def statuses(extraction: dict[str, Any], text: str) -> list[str]:
+    results = analyze(parse(extraction), text).deadline_results
+    return [str(r.due_date) if r.status == "calculated" else r.reason for r in results]
+
+
+def with_payment(extraction: dict[str, Any], date: str, quote: str) -> None:
+    rule = {"type": "fixed_date", "date": date}
+    extraction["deadlines"].append({"kind": "payment", "rule": rule, "quote": quote})
+
+
+def test_several_dates_for_one_kind_are_uncertain() -> None:
     expected, text = load(LETTERS[0])
     extraction = expected["extraction"]
     text += " Zahlen Sie bis zum 30.10.2026."
-    extraction["deadlines"].append(
-        {
-            "kind": "payment",
-            "rule": {"type": "fixed_date", "date": "2026-10-30"},
-            "quote": "bis zum 30.10.2026",
-        }
-    )
+    with_payment(extraction, "2026-10-30", "bis zum 30.10.2026")
+
     assert analyze(parse(extraction), text).several_dates == ["payment"]
+    # The objection period is another kind, so it stays definite.
+    assert statuses(extraction, text) == [
+        "several_dates",
+        "2026-10-14",
+        "several_dates",
+    ]
+
+
+def test_instalments_with_amounts_stay_definite() -> None:
+    expected, text = load(LETTERS_DIR / "22-property-tax")
+    extraction = expected["extraction"]
+
+    assert statuses(extraction, text) == [
+        "2027-02-15",
+        "2027-05-15",
+        "2027-08-15",
+        "2027-11-15",
+    ]
+
+    text += " Zahlen Sie außerdem bis zum 31.03.2027."
+    with_payment(extraction, "2027-03-31", "bis zum 31.03.2027")
+    assert statuses(extraction, text)[-2:] == ["2027-11-15", "several_dates"]
+
+
+def test_the_same_date_twice_is_not_several_dates() -> None:
+    expected, text = load(LETTERS[0])
+    extraction = expected["extraction"]
+    with_payment(extraction, "2026-10-16", "spätestens bis zum 16.10.2026")
+
+    assert analyze(parse(extraction), text).several_dates == []
+    assert statuses(extraction, text) == ["2026-10-16", "2026-10-14", "2026-10-16"]
 
 
 @pytest.mark.parametrize(

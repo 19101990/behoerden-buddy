@@ -6,6 +6,7 @@ and periods must also be found in the quote itself.
 
 import datetime as dt
 import re
+from collections.abc import Iterator
 from decimal import Decimal
 
 from app.schemas import Period
@@ -144,24 +145,36 @@ VALIDITY = re.compile(
 REQUEST = re.compile(r"\b(?:bitte|müssen|muss|können|möglich)\b")
 
 
-def is_due_date(text: str, date: dt.date, quote: str, *, payment: bool) -> bool:
-    """Whether the sentence around a quoted date asks the reader to act by then."""
+def date_contexts(text: str, date: dt.date, quote: str) -> Iterator[tuple[str, str]]:
+    """Each sentence around the quoted date, with the part before the date."""
     words = normalize(quote).rstrip(" .,;:").lower()
     sentences = [s.lower() for s in SENTENCE_END.split(normalize(text))]
     # A quote that spans several sentences is judged on its own.
     contexts = [s for s in sentences if contains_quote(s, words)] or [words]
     for context in contexts:
         for match in re.finditer(DATE_PATTERN, context):
-            if find_dates(match[0]) != {date}:
-                continue
-            before = context[: match.start()]
-            if payment and AMOUNT_BEFORE_DATE.search(before):
-                return True
-            if not DUE_BEFORE_DATE.search(before) or VALIDITY.search(context):
-                continue
-            if RANGE_BEFORE_DATE.search(before) and not REQUEST.search(context):
-                continue
+            if find_dates(match[0]) == {date}:
+                yield context, context[: match.start()]
+
+
+def is_instalment(text: str, date: dt.date, quote: str) -> bool:
+    """Whether the quoted date is listed with its own amount, like an instalment."""
+    return any(
+        AMOUNT_BEFORE_DATE.search(before)
+        for _, before in date_contexts(text, date, quote)
+    )
+
+
+def is_due_date(text: str, date: dt.date, quote: str, *, payment: bool) -> bool:
+    """Whether the sentence around a quoted date asks the reader to act by then."""
+    for context, before in date_contexts(text, date, quote):
+        if payment and AMOUNT_BEFORE_DATE.search(before):
             return True
+        if not DUE_BEFORE_DATE.search(before) or VALIDITY.search(context):
+            continue
+        if RANGE_BEFORE_DATE.search(before) and not REQUEST.search(context):
+            continue
+        return True
     return False
 
 

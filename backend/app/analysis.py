@@ -9,6 +9,7 @@ from app.evidence import (
     contains_quote,
     find_amounts,
     find_dates,
+    is_instalment,
     normalize,
     remove_ai_instructions,
 )
@@ -24,7 +25,8 @@ class LetterAnalysis(BaseModel):
     # The letter contains text that seems to address an AI.
     addresses_ai: bool
     # Kinds of deadline with several dates. They may be instalments, or one may be
-    # wrong, so the reader should check which apply.
+    # wrong, so the reader should check which apply. Dates that are not listed as
+    # instalments are shown as uncertain.
     several_dates: list[str]
 
 
@@ -80,11 +82,24 @@ def analyze(extraction: LetterExtraction, text: str) -> LetterAnalysis:
     for deadline, result in zip(extraction.deadlines, results, strict=True):
         if isinstance(result, CalculatedDeadline):
             dates.setdefault(deadline.kind, set()).add(result.due_date)
+    several_dates = [kind for kind, found in dates.items() if len(found) > 1]
+
+    # One of several dates may be wrong, for example from hidden instructions, so
+    # only instalments listed with their own amount stay definite.
+    for index, (deadline, result) in enumerate(
+        zip(extraction.deadlines, results, strict=True)
+    ):
+        if (
+            isinstance(result, CalculatedDeadline)
+            and deadline.kind in several_dates
+            and not is_instalment(text, result.due_date, deadline.quote)
+        ):
+            results[index] = unresolved("several_dates")
 
     return LetterAnalysis(
         extraction=extraction,
         deadline_results=results,
         unverified=[name for name, supported in checks.items() if not supported],
         addresses_ai=text != original,
-        several_dates=[kind for kind, found in dates.items() if len(found) > 1],
+        several_dates=several_dates,
     )

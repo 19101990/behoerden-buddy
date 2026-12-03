@@ -1,0 +1,24 @@
+Stadt Musterstadt
+Bauordnungsamt
+Rathausplatz 9
+00000 Musterstadt
+---
+Herr
+Ali Muster
+Testweg 88
+00000 Musterstadt
+---
+Geschäftszeichen: BA-TEST-4008
+Datum: 17.12.2026
+---
+Gebührenbescheid zu Ihrem Bauantrag
+---
+Sehr geehrter Herr Muster,
+
+für die Prüfung Ihres Bauantrags setzen wir eine Gebühr von 150,00 EUR fest. Bitte überweisen Sie die Gebühr bis zum 18.01.2027.
+
+Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden. Der Bescheid gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben.
+
+Mit freundlichen Grüßen
+Im Auftrag
+Muster

@@ -1,0 +1,22 @@
+{
+  "description": "Period from the letter date, and an amount that is not due yet.",
+  "extraction": {
+    "sender": {"value": "Rentenversicherung Musterland", "quote": "Rentenversicherung Musterland"},
+    "reference": {"value": "RV-TEST-4005", "quote": "Versicherungsnummer: RV-TEST-4005"},
+    "letter_date": {"value": "2026-12-14", "quote": "Datum: 14.12.2026"},
+    "subject": {"value": "Anhörung zur Überzahlung Ihrer Rente", "quote": "Anhörung zur Überzahlung Ihrer Rente"},
+    "actions": [
+      {"kind": "respond", "required": false, "quote": "können Sie innerhalb von drei Wochen ab dem Datum dieses Schreibens Stellung nehmen"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "64.20", "currency": "EUR", "quote": "um 64,20 EUR zu hoch gezahlt"}
+    ],
+    "deadlines": [
+      {"kind": "response", "rule": {"type": "after_letter_date", "amount": 3, "unit": "week"}, "quote": "innerhalb von drei Wochen ab dem Datum dieses Schreibens"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-04"}
+  ]
+}

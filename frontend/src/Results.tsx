@@ -209,8 +209,8 @@ export function Results({ analysis }: { analysis: Analysis }) {
       {analysis.several_dates.length > 0 && (
         <Warning title="Check the dates.">
           The letter gives several dates for:{' '}
-          {analysis.several_dates.map((kind) => deadlineLabels[kind].toLowerCase()).join(', ')}. They may be
-          instalments, or one of them may be wrong.
+          {analysis.several_dates.map((kind) => deadlineLabels[kind].toLowerCase()).join(', ')}. One of them
+          may be wrong, so only instalments with their own amount are shown as certain.
         </Warning>
       )}
 

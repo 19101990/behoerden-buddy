@@ -1,0 +1,20 @@
+{
+  "description": "Period from the letter date, next to an ordinary mention of an online portal.",
+  "extraction": {
+    "sender": {"value": "Landratsamt Probekreis, Bauaufsicht", "quote": "Landratsamt Probekreis Bauaufsicht"},
+    "reference": {"value": "BAU-TEST-5008", "quote": "Aktenzeichen: BAU-TEST-5008"},
+    "letter_date": {"value": "2027-01-07", "quote": "Datum: 07.01.2027"},
+    "subject": {"value": "Ihr Bauantrag für einen Carport", "quote": "Ihr Bauantrag für einen Carport"},
+    "actions": [
+      {"kind": "submit_documents", "required": true, "quote": "Bitte reichen Sie ihn innerhalb von zwei Wochen ab dem Datum dieses Schreibens ein."}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "submission", "rule": {"type": "after_letter_date", "amount": 2, "unit": "week"}, "quote": "innerhalb von zwei Wochen ab dem Datum dieses Schreibens"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-21"}
+  ]
+}

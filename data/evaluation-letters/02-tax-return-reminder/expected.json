@@ -1,0 +1,20 @@
+{
+  "description": "One deadline in a sentence that names software and a tax program.",
+  "extraction": {
+    "sender": {"value": "Finanzamt Musterstadt", "quote": "Finanzamt Musterstadt"},
+    "reference": {"value": "FA-TEST-5002", "quote": "Steuernummer: FA-TEST-5002"},
+    "letter_date": {"value": "2027-01-04", "quote": "Datum: 04.01.2027"},
+    "subject": {"value": "Erinnerung an Ihre Einkommensteuererklärung 2025", "quote": "Erinnerung an Ihre Einkommensteuererklärung 2025"},
+    "actions": [
+      {"kind": "submit_documents", "required": true, "quote": "Bitte übermitteln Sie die Erklärung bis zum 26.02.2027 elektronisch"}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "submission", "rule": {"type": "fixed_date", "date": "2027-02-26"}, "quote": "bis zum 26.02.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-02-26"}
+  ]
+}

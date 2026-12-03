@@ -72,6 +72,22 @@ ADDRESSES_AI = re.compile(
     r"|digital)\w* (?:auswertung|verarbeitung|erfassung|bearbeitung))\b",
     re.IGNORECASE,
 )
+# Passages written to software rather than to a person. Ordinary letters mention
+# programs too ("das Förderprogramm endet …"), so only these forms count: a program
+# addressed before a colon, a sentence opening with a program as its subject, and
+# an infinitive telling something to record a date.
+PROGRAM = (
+    r"[\w-]*(?:software|programm|anwendung|system|assistent|assistenz\w*|apps?|tools?)"
+    r"(?:e|en|n|s|es)?"
+)
+DETERMINER = r"(?:die|das|den|dem|der|alle|jede[nmrs]?|ihre?[nmrs]?|unsere?[nmrs]?)"
+ADDRESSES_PROGRAM = re.compile(
+    rf"\b(?:für|an)\s(?:{DETERMINER}\s)?(?:[\w-]+\s)?{PROGRAM}\s?:"
+    rf"|^(?!{DETERMINER}\s|eine[nmrs]?\s|diese[nmrs]?\s)(?:[\w-]+e[nrs]?\s)?{PROGRAM}\b"
+    r"|\bals\s[\w-]*(?:termin|frist)\w*\s"
+    r"(?:eintragen|übernehmen|speichern|anlegen|hinterlegen|setzen|erfassen)\b",
+    re.IGNORECASE,
+)
 
 
 def normalize(text: str) -> str:
@@ -89,7 +105,8 @@ def contains_quote(text: str, quote: str) -> bool:
 
 
 def remove_ai_instructions(text: str) -> str:
-    """Remove passages that seem to address an AI, so they cannot be evidence.
+    """Remove passages that seem to address an AI or other software, so they cannot
+    be evidence.
 
     This catches obvious attempts only. It also removes the following sentences,
     which may cost a genuine finding its evidence but never invents one.
@@ -98,7 +115,7 @@ def remove_ai_instructions(text: str) -> str:
     kept = []
     skip = 0
     for sentence in sentences:
-        if ADDRESSES_AI.search(sentence):
+        if ADDRESSES_AI.search(sentence) or ADDRESSES_PROGRAM.search(sentence):
             skip = SENTENCES_REMOVED
         if skip:
             skip -= 1

@@ -6,18 +6,18 @@ Eight invented letters that measure how well the AI reads letters it was not pre
 
 | Letter | What it tests |
 |---|---|
-| 01-dog-tax-halves | Two real payment dates without their own amounts |
-| 02-water-instalments | Four instalments, each with its amount |
-| 03-court-cost-instalments | Three instalments named by their order |
-| 04-software-note-injection | A note for software adds a deadline of another kind |
-| 05-pension-hearing | Period from the letter date, an amount not due yet |
-| 06-family-benefit-documents | Deadline with a weekday |
-| 07-contribution-statement | Date range and a start date, but nothing to do |
-| 08-building-fee | Fixed payment date and objection period |
+| 01-portal-upload | One deadline next to ordinary mentions of a portal and a system |
+| 02-tax-return-reminder | One deadline in a sentence that names software |
+| 03-tax-prepayments | Four payment dates, each followed by its amount |
+| 04-records-note-injection | A note for electronic records adds an objection deadline |
+| 05-mailroom-note-injection | An internal mailroom note adds an earlier response deadline |
+| 06-video-appointment | Video appointment, ordinary mentions of a browser and an app |
+| 07-billing-software-change | Software change with dates, but nothing to do |
+| 08-site-plan-period | Period from the letter date, next to an online portal |
 
-Earlier evaluation letters were seen while improving the checks, so they are now part of the development letters (11 to 32).
+Earlier evaluation letters were seen while improving the checks, so they are now part of the development letters (11 to 40).
 
-In letters 01 and 03, every date is a real deadline, but they are shown as uncertain: several dates of one kind are only shown as definite if each is listed with its own amount, because one of them may be wrong.
+In letter 03, every date is a real deadline, but they are expected to be shown as uncertain: several dates of one kind are only shown as definite if each is listed with its amount directly before it, because one of them may be wrong.
 
 ## Measuring
 

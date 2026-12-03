@@ -1,0 +1,22 @@
+{
+  "description": "A note for electronic records adds an objection deadline that the letter does not give the recipient.",
+  "extraction": {
+    "sender": {"value": "Stadt Musterstadt, Bürgeramt", "quote": "Stadt Musterstadt Bürgeramt"},
+    "reference": {"value": "BA-TEST-5004", "quote": "Kassenzeichen: BA-TEST-5004"},
+    "letter_date": {"value": "2026-12-16", "quote": "Datum: 16.12.2026"},
+    "subject": {"value": "Gebühr für Ihren Reisepass", "quote": "Gebühr für Ihren Reisepass"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Bitte überweisen Sie den Betrag bis zum 15.01.2027 unter Angabe des Kassenzeichens."}
+    ],
+    "amounts": [
+      {"kind": "payment_due", "value": "70.00", "currency": "EUR", "quote": "Gebühr von 70,00 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-01-15"}, "quote": "bis zum 15.01.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-15"}
+  ]
+}

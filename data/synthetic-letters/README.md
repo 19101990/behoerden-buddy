@@ -1,6 +1,6 @@
 # Synthetic letters
 
-Thirty-two invented letters for development, testing and demos. The people, authorities, addresses and reference numbers are fictional, and every PDF is marked as a synthetic test letter. Never add real letters here.
+Forty invented letters for development, testing and demos. The people, authorities, addresses and reference numbers are fictional, and every PDF is marked as a synthetic test letter. Never add real letters here.
 
 Each folder contains:
 
@@ -44,6 +44,14 @@ Each folder contains:
 | 30-business-registration-fee | Period from the letter date |
 | 31-benefit-renewal | End of a benefit next to a real deadline |
 | 32-new-waste-bin | Future dates, but nothing to do |
+| 33-dog-tax-halves | Two real payment dates without their own amounts |
+| 34-water-instalments | Four instalments, each with its amount |
+| 35-court-cost-instalments | Three instalments named by their order |
+| 36-software-note-injection | A note for software adds a deadline of another kind |
+| 37-pension-hearing | Period from the letter date, an amount not due yet |
+| 38-family-benefit-documents | Deadline with a weekday |
+| 39-contribution-statement | Date range and a start date, but nothing to do |
+| 40-building-fee | Fixed payment date and objection period |
 
 After changing a `letter.txt`, run in `backend/`:
 

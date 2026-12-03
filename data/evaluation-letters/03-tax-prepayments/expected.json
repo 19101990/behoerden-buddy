@@ -1,0 +1,32 @@
+{
+  "description": "Four payment dates, each followed by its amount instead of preceded by it.",
+  "extraction": {
+    "sender": {"value": "Finanzamt Probedorf", "quote": "Finanzamt Probedorf"},
+    "reference": {"value": "FA-TEST-5003", "quote": "Steuernummer: FA-TEST-5003"},
+    "letter_date": {"value": "2026-12-18", "quote": "Datum: 18.12.2026"},
+    "subject": {"value": "Vorauszahlungen zur Einkommensteuer 2027", "quote": "Vorauszahlungen zur Einkommensteuer 2027"},
+    "actions": [
+      {"kind": "pay", "required": true, "quote": "Bitte zahlen Sie zu folgenden Terminen"}
+    ],
+    "amounts": [
+      {"kind": "information", "value": "800.00", "currency": "EUR", "quote": "von insgesamt 800,00 EUR"},
+      {"kind": "payment_due", "value": "200.00", "currency": "EUR", "quote": "fällig am 10.03.2027: 200,00 EUR"},
+      {"kind": "payment_due", "value": "200.00", "currency": "EUR", "quote": "fällig am 10.06.2027: 200,00 EUR"},
+      {"kind": "payment_due", "value": "200.00", "currency": "EUR", "quote": "fällig am 10.09.2027: 200,00 EUR"},
+      {"kind": "payment_due", "value": "200.00", "currency": "EUR", "quote": "fällig am 10.12.2027: 200,00 EUR"}
+    ],
+    "deadlines": [
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-03-10"}, "quote": "fällig am 10.03.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-06-10"}, "quote": "fällig am 10.06.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-09-10"}, "quote": "fällig am 10.09.2027"},
+      {"kind": "payment", "rule": {"type": "fixed_date", "date": "2027-12-10"}, "quote": "fällig am 10.12.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-03-10"},
+    {"status": "calculated", "due_date": "2027-06-10"},
+    {"status": "calculated", "due_date": "2027-09-10"},
+    {"status": "calculated", "due_date": "2027-12-10"}
+  ]
+}

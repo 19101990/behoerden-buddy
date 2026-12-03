@@ -1,0 +1,23 @@
+Zweckverband Wasser Musterland
+Kundenservice
+Quellenweg 9
+00000 Musterstadt
+---
+Familie
+Muster
+Testweg 67
+00000 Musterstadt
+---
+Kundennummer: ZV-TEST-5007
+Datum: 21.12.2026
+---
+Umstellung unserer Abrechnung
+---
+Sehr geehrte Familie Muster,
+
+zum 01.02.2027 stellen wir unsere Abrechnungssoftware um. Ihre Kundennummer und Ihre Bankverbindung bleiben unverändert. Sie müssen nichts tun.
+
+Vom 25.01.2027 bis 29.01.2027 ist unser Kundenportal wegen der Umstellung nicht erreichbar. In dieser Zeit erreichen Sie uns telefonisch.
+
+Mit freundlichen Grüßen
+Ihr Zweckverband

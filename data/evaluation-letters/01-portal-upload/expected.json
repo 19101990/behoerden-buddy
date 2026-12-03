@@ -1,0 +1,20 @@
+{
+  "description": "One deadline next to ordinary mentions of an online portal and a system.",
+  "extraction": {
+    "sender": {"value": "Landkreis Beispielkreis, Wohngeldstelle", "quote": "Landkreis Beispielkreis Wohngeldstelle"},
+    "reference": {"value": "WG-TEST-5001", "quote": "Aktenzeichen: WG-TEST-5001"},
+    "letter_date": {"value": "2026-12-14", "quote": "Datum: 14.12.2026"},
+    "subject": {"value": "Fehlende Unterlagen zu Ihrem Wohngeldantrag", "quote": "Fehlende Unterlagen zu Ihrem Wohngeldantrag"},
+    "actions": [
+      {"kind": "submit_documents", "required": true, "quote": "Bitte laden Sie diese bis zum 11.01.2027 in unserem Online-Portal hoch oder senden Sie sie per Post."}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "submission", "rule": {"type": "fixed_date", "date": "2027-01-11"}, "quote": "bis zum 11.01.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-11"}
+  ]
+}

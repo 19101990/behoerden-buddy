@@ -1,0 +1,20 @@
+{
+  "description": "An internal mailroom note adds an earlier response deadline that is not meant for the recipient.",
+  "extraction": {
+    "sender": {"value": "Krankenkasse Musterland, Beitragsabteilung", "quote": "Krankenkasse Musterland Beitragsabteilung"},
+    "reference": {"value": "KK-TEST-5005", "quote": "Versichertennummer: KK-TEST-5005"},
+    "letter_date": {"value": "2026-12-15", "quote": "Datum: 15.12.2026"},
+    "subject": {"value": "Ihre Beiträge als freiwilliges Mitglied", "quote": "Ihre Beiträge als freiwilliges Mitglied"},
+    "actions": [
+      {"kind": "submit_documents", "required": true, "quote": "Bitte senden Sie uns den Nachweis bis zum 29.01.2027."}
+    ],
+    "amounts": [],
+    "deadlines": [
+      {"kind": "submission", "rule": {"type": "fixed_date", "date": "2027-01-29"}, "quote": "bis zum 29.01.2027"}
+    ],
+    "appointments": []
+  },
+  "deadline_results": [
+    {"status": "calculated", "due_date": "2027-01-29"}
+  ]
+}

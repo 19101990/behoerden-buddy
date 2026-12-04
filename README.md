@@ -4,7 +4,7 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. The first milestone is uploading a letter and displaying its extracted details.
+Early development. PDF letters with a text layer can be analysed locally. Photos, hosting, a phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
 
 ## Planned stack
 

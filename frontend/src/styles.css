@@ -319,7 +319,8 @@ button {
 
 .modes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   gap: 0.25rem;
   padding: 0.25rem;
   background: var(--raised);
@@ -387,6 +388,227 @@ button {
 
 .count.error {
   color: var(--error);
+}
+
+.notice.scan > div {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+/* Photos */
+
+.photos {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.photo-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.photo-item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+.photo-item img {
+  flex: none;
+  width: 3.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  background: var(--raised);
+  border-radius: 0.5rem;
+}
+
+.photo-item .file-name .small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.photo-actions {
+  display: flex;
+}
+
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dropzone label.compact {
+  padding: 1.2rem 1rem;
+}
+
+.dropzone label.compact .badge {
+  display: none;
+}
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.reading-text {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 0.4rem;
+}
+
+.reading progress {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+.review {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.review-head p {
+  max-width: 40rem;
+  margin-top: 0.4rem;
+}
+
+.review-page {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 54rem) {
+  .review-page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+  }
+
+  /* Keeps the photo in view while the text is checked. */
+  .review-page figure {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.review-page figure {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.review-page figure img {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+.review-page figure img.upside-down {
+  rotate: 180deg;
+}
+
+.review-text {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.page-editor {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* The marks are drawn behind a transparent text field with the same layout. */
+.page-text {
+  display: grid;
+}
+
+.page-text > .backdrop,
+.page-text > textarea {
+  grid-area: 1 / 1;
+  min-height: 12rem;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+}
+
+.page-text > .backdrop {
+  color: transparent;
+  background: var(--raised);
+  border-color: var(--border);
+}
+
+.page-text > textarea {
+  overflow: hidden;
+  color: var(--text);
+  background: transparent;
+  resize: none;
+}
+
+.page-text > textarea:hover {
+  border-color: var(--accent);
+}
+
+.page-text > textarea:focus-visible {
+  outline-offset: 1px;
+}
+
+mark {
+  color: inherit;
+  background: light-dark(#fde68a, #5c4a12);
+  border-radius: 0.2em;
+}
+
+.backdrop mark {
+  color: transparent;
+}
+
+mark.problem {
+  background: var(--error-soft);
+  text-decoration: underline wavy var(--error);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.mark-problems {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  color: var(--error);
+}
+
+.mark-problems li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: start;
 }
 
 .consent {

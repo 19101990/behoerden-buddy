@@ -26,7 +26,7 @@ PDF_MESSAGES: dict[PdfErrorCode, str] = {
     "too_many_pages": f"This PDF has more than {MAX_PAGES} pages.",
     "too_much_text": f"This PDF has more than {MAX_CHARACTERS:,} characters.",
     "too_complex": "This PDF takes too long to read.",
-    "no_text": "No text was found. Scanned letters are not supported yet.",
+    "no_text": "No text was found. If this is a scan, read it on your device instead.",
 }
 
 TEXT_MESSAGES: dict[TextErrorCode, str] = {

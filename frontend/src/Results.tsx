@@ -160,7 +160,7 @@ function DeadlineItem({ view }: { view: DeadlineView }) {
   )
 }
 
-export function Results({ analysis }: { analysis: Analysis }) {
+export function Results({ analysis, fromPhotos = false }: { analysis: Analysis; fromPhotos?: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { extraction, unverified } = analysis
   const isUnverified = (name: string) => unverified.includes(name)
@@ -197,6 +197,12 @@ export function Results({ analysis }: { analysis: Analysis }) {
         <Warning title="Be careful with this letter.">
           It seems to contain instructions for an AI or other software, which official letters normally
           do not. Check who sent it before you act on it.
+        </Warning>
+      )}
+      {fromPhotos && (
+        <Warning title="This letter was read from images.">
+          Text recognition can misread digits. Before you act, compare each date and amount below with
+          the letter itself.
         </Warning>
       )}
       {analysis.pages_without_text.length > 0 && (

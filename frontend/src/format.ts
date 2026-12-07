@@ -104,6 +104,30 @@ export function checkFile(file: { name: string; type: string; size: number }): s
   return null
 }
 
+export const MAX_PHOTOS = 10
+export const MAX_PHOTO_MB = 25
+export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
+/** Returns a problem with the photos, or null if they can all be added. */
+export function checkPhotos(
+  photos: { name: string; type: string; size: number }[],
+  alreadyAdded: number,
+): string | null {
+  if (alreadyAdded + photos.length > MAX_PHOTOS) {
+    return `A letter can have up to ${MAX_PHOTOS} photos.`
+  }
+  for (const photo of photos) {
+    if (!PHOTO_TYPES.includes(photo.type)) {
+      return `${photo.name} is not a JPEG, PNG or WebP photo.`
+    }
+    if (photo.size > MAX_PHOTO_MB * 1024 * 1024) {
+      return `${photo.name} is larger than ${MAX_PHOTO_MB} MB.`
+    }
+    if (photo.size === 0) return `${photo.name} is empty.`
+  }
+  return null
+}
+
 /** Counts characters as the backend does, so that emoji count once. */
 export function countCharacters(text: string): number {
   return [...text.normalize('NFC').trim()].length

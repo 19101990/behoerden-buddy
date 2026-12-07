@@ -1,30 +1,59 @@
-import { useEffect, useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react'
-import { checkText, countCharacters, formatSize, MAX_CHARACTERS, MAX_UPLOAD_MB } from './format'
-import { CloseIcon, FileIcon, UploadIcon } from './icons'
+import {
+  useEffect,
+  useState,
+  type ChangeEvent,
+  type DragEvent,
+  type FormEvent,
+  type ReactNode,
+} from 'react'
+import {
+  checkText,
+  countCharacters,
+  formatSize,
+  MAX_CHARACTERS,
+  MAX_PHOTOS,
+  MAX_UPLOAD_MB,
+} from './format'
+import { CloseIcon, FileIcon, UploadIcon, WarningIcon } from './icons'
 
-export type Mode = 'pdf' | 'text'
+export type Mode = 'pdf' | 'photos' | 'text'
 
 interface Props {
   mode: Mode
-  file: File | null
-  text: string
   agreed: boolean
   loading: boolean
+  /** Whether there is a letter that can be sent. */
+  ready: boolean
+  /** Whether to show the consent and the send button. */
+  sendable: boolean
+  /** Another confirmation, shown before the consent. */
+  confirmation?: ReactNode
   onMode: (mode: Mode) => void
-  onChoose: (file: File | null) => void
-  onText: (text: string) => void
   onAgree: (agreed: boolean) => void
   onSubmit: () => void
+  /** How the letter is added in this mode. */
+  children: ReactNode
 }
 
 const MODES: { mode: Mode; label: string }[] = [
   { mode: 'pdf', label: 'PDF file' },
+  { mode: 'photos', label: 'Photos' },
   { mode: 'text', label: 'Paste text' },
 ]
 
 export function Upload(props: Props) {
-  const { mode, file, text, agreed, loading, onMode, onAgree, onSubmit } = props
-  const ready = mode === 'pdf' ? file !== null : checkText(text) === null
+  const { mode, agreed, loading, ready, sendable, confirmation, onMode, onAgree, onSubmit } = props
+
+  // A file dropped beside a drop area would otherwise replace the page.
+  useEffect(() => {
+    const prevent = (event: Event) => event.preventDefault()
+    window.addEventListener('dragover', prevent)
+    window.addEventListener('drop', prevent)
+    return () => {
+      window.removeEventListener('dragover', prevent)
+      window.removeEventListener('drop', prevent)
+    }
+  }, [])
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -47,41 +76,43 @@ export function Upload(props: Props) {
         ))}
       </div>
 
-      {mode === 'pdf' ? <FileInput {...props} /> : <TextInput {...props} />}
+      {props.children}
 
-      <label className={ready ? 'consent' : 'consent inactive'}>
-        <input
-          type="checkbox"
-          checked={agreed}
-          disabled={!ready || loading}
-          onChange={(event) => onAgree(event.target.checked)}
-        />
-        <span>
-          This is a <strong>made-up test letter</strong>, and I agree to send its text to the AI service.
-          Do not use real letters.
-        </span>
-      </label>
+      {sendable && (
+        <>
+          {confirmation}
+          <label className={ready ? 'consent' : 'consent inactive'}>
+            <input
+              type="checkbox"
+              checked={agreed}
+              disabled={!ready || loading}
+              onChange={(event) => onAgree(event.target.checked)}
+            />
+            <span>
+              This is a <strong>made-up test letter</strong>, and I agree to send its text to the AI
+              service. Do not use real letters.
+            </span>
+          </label>
 
-      <button type="submit" className="primary" disabled={!ready || !agreed || loading}>
-        Analyse letter
-      </button>
+          <button type="submit" className="primary" disabled={!ready || !agreed || loading}>
+            Analyse letter
+          </button>
+        </>
+      )}
     </form>
   )
 }
 
-function FileInput({ file, loading, onChoose }: Props) {
+export function FileInput({
+  file,
+  loading,
+  onChoose,
+}: {
+  file: File | null
+  loading: boolean
+  onChoose: (file: File | null) => void
+}) {
   const [dragging, setDragging] = useState(false)
-
-  // A file dropped beside the drop area would otherwise replace the page.
-  useEffect(() => {
-    const prevent = (event: Event) => event.preventDefault()
-    window.addEventListener('dragover', prevent)
-    window.addEventListener('drop', prevent)
-    return () => {
-      window.removeEventListener('dragover', prevent)
-      window.removeEventListener('drop', prevent)
-    }
-  }, [])
 
   function choose(event: ChangeEvent<HTMLInputElement>) {
     const chosen = event.target.files?.[0]
@@ -143,7 +174,71 @@ function FileInput({ file, loading, onChoose }: Props) {
   )
 }
 
-function TextInput({ text, loading, onText, onAgree }: Props) {
+/** What the browser found out about the chosen PDF. */
+export type ScanState =
+  | { status: 'checking' }
+  | { status: 'scan'; pageCount: number }
+  | { status: 'preparing' }
+  | null
+
+/** Offers to read a PDF without text on this device, like photos. */
+export function ScanNotice({
+  scan,
+  onRead,
+}: {
+  scan: Exclude<ScanState, null>
+  onRead: () => void
+}) {
+  if (scan.status === 'checking') {
+    return (
+      <p className="muted small" role="status">
+        Checking the PDF…
+      </p>
+    )
+  }
+
+  const tooLong = scan.status === 'scan' && scan.pageCount > MAX_PHOTOS
+  return (
+    <div className="notice warning scan" role="status">
+      <WarningIcon />
+      <div>
+        <p>
+          <strong>This PDF has no text. It is probably a scan.</strong>
+        </p>
+        {tooLong ? (
+          <p>
+            Scans can be read with up to {MAX_PHOTOS} pages. This one has{' '}
+            {scan.status === 'scan' && scan.pageCount}.
+          </p>
+        ) : (
+          <>
+            <p>Its pages can be read on this device, like photos. The scan is never uploaded.</p>
+            <button
+              type="button"
+              className="secondary"
+              disabled={scan.status === 'preparing'}
+              onClick={onRead}
+            >
+              {scan.status === 'preparing' ? 'Preparing the pages…' : 'Read it on this device'}
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function TextInput({
+  text,
+  loading,
+  onText,
+  onAgree,
+}: {
+  text: string
+  loading: boolean
+  onText: (text: string) => void
+  onAgree: (agreed: boolean) => void
+}) {
   const characters = countCharacters(text)
   const tooLong = characters > MAX_CHARACTERS
 

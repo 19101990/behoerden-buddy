@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { analyzeLetter, ApiError } from './api'
-import { checkFile } from './format'
+import { checkFile, checkText } from './format'
 import { FileIcon, Logo, WarningIcon } from './icons'
+import type { OcrPage } from './ocr'
+import { joinPages, makePhotos, PhotoInput, PhotoReview, type Photo } from './Photos'
 import { Results } from './Results'
 import type { Analysis } from './types'
-import { Upload, type Mode } from './Upload'
+import { FileInput, TextInput, Upload, type Mode } from './Upload'
 
 type State =
   | { status: 'idle' }
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'done'; analysis: Analysis }
+  | { status: 'done'; analysis: Analysis; from: Mode }
 
 function Loading({ onCancel }: { onCancel: () => void }) {
   const [seconds, setSeconds] = useState(0)
@@ -42,10 +44,15 @@ function Loading({ onCancel }: { onCancel: () => void }) {
   )
 }
 
+
 export function App() {
   const [mode, setMode] = useState<Mode>('pdf')
   const [file, setFile] = useState<File | null>(null)
   const [text, setText] = useState('')
+  const [photos, setPhotos] = useState<Photo[]>([])
+  // The recognised text of each photo, or null until the photos are read.
+  const [pages, setPages] = useState<OcrPage[] | null>(null)
+  const [compared, setCompared] = useState(false)
   const [agreed, setAgreed] = useState(false)
   const [state, setState] = useState<State>({ status: 'idle' })
   const request = useRef<AbortController | null>(null)
@@ -80,9 +87,54 @@ export function App() {
     if (state.status === 'error') setState({ status: 'idle' })
   }
 
+  /** Any change to the photos means their text must be read and checked again. */
+  function changePhotos(changed: Photo[]) {
+    setPhotos(changed)
+    setPages(null)
+    setCompared(false)
+    setAgreed(false)
+    setState({ status: 'idle' })
+  }
+
+  function addPhotos(files: File[]) {
+    const added = makePhotos(files, photos.length)
+    if (typeof added === 'string') setState({ status: 'error', message: added })
+    else changePhotos([...photos, ...added])
+  }
+
+  function removePhoto(id: string) {
+    const photo = photos.find((item) => item.id === id)
+    if (photo) URL.revokeObjectURL(photo.url)
+    changePhotos(photos.filter((item) => item.id !== id))
+  }
+
+  function movePhoto(id: string, offset: -1 | 1) {
+    const index = photos.findIndex((item) => item.id === id)
+    const moved = [...photos]
+    const [photo] = moved.splice(index, 1)
+    if (!photo) return
+    moved.splice(index + offset, 0, photo)
+    changePhotos(moved)
+  }
+
+  function readPhotos(read: OcrPage[]) {
+    setPages(read)
+    setCompared(false)
+    setAgreed(false)
+    setState({ status: 'idle' })
+  }
+
+  function changePage(index: number, changed: string) {
+    setPages((current) =>
+      current && current.map((page, i) => (i === index ? { ...page, text: changed } : page)),
+    )
+  }
+
   function startAgain() {
     chooseFile(null)
     setText('')
+    for (const photo of photos) URL.revokeObjectURL(photo.url)
+    changePhotos([])
   }
 
   async function analyse(letter: File | string) {
@@ -92,7 +144,7 @@ export function App() {
     setState({ status: 'loading' })
     try {
       const analysis = await analyzeLetter(letter, controller.signal)
-      if (!controller.signal.aborted) setState({ status: 'done', analysis })
+      if (!controller.signal.aborted) setState({ status: 'done', analysis, from: mode })
     } catch (error) {
       if (controller.signal.aborted) return
       const message =
@@ -101,7 +153,81 @@ export function App() {
     }
   }
 
+  function submit() {
+    if (mode === 'pdf' && file) analyse(file)
+    if (mode === 'text') analyse(text)
+    if (mode === 'photos' && pages) analyse(joinPages(pages))
+  }
+
   const loading = state.status === 'loading'
+  const reviewing = mode === 'photos' && pages !== null
+  const photoText = pages ? joinPages(pages) : ''
+  const ready =
+    mode === 'pdf'
+      ? file !== null
+      : mode === 'text'
+        ? checkText(text) === null
+        : reviewing && compared && checkText(photoText) === null
+
+  let input
+  if (mode === 'pdf') {
+    input = <FileInput file={file} loading={loading} onChoose={chooseFile} />
+  } else if (mode === 'text') {
+    input = <TextInput text={text} loading={loading} onText={changeText} onAgree={setAgreed} />
+  } else if (pages) {
+    input = (
+      <PhotoReview
+        photos={photos}
+        pages={pages}
+        loading={loading}
+        onChange={changePage}
+        onBack={() => changePhotos(photos)}
+      />
+    )
+  } else {
+    input = (
+      <PhotoInput
+        photos={photos}
+        loading={loading}
+        onAdd={addPhotos}
+        onRemove={removePhoto}
+        onMove={movePhoto}
+        onRead={readPhotos}
+        onError={(message) => setState({ status: 'error', message })}
+      />
+    )
+  }
+
+  const textProblem = reviewing ? checkText(photoText) : null
+  const confirmation = reviewing && (
+    <>
+      {textProblem && (
+        <p className="notice warning">
+          <WarningIcon />
+          <span>{textProblem}</span>
+        </p>
+      )}
+      <label className="consent">
+        <input
+          type="checkbox"
+          checked={compared}
+          disabled={loading}
+          onChange={(event) => {
+            setCompared(event.target.checked)
+            if (!event.target.checked) setAgreed(false)
+          }}
+        />
+        <span>I have compared the marked dates, amounts and IBANs with the photos.</span>
+      </label>
+    </>
+  )
+
+  const done = state.status === 'done'
+  const sources: Record<Mode, string> = {
+    pdf: file?.name ?? 'PDF file',
+    text: 'Pasted text',
+    photos: `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`,
+  }
 
   return (
     <>
@@ -113,41 +239,41 @@ export function App() {
         </div>
       </header>
 
-      <main className={state.status === 'done' ? 'wide' : undefined}>
+      <main className={done || reviewing ? 'wide' : undefined}>
         {state.status === 'done' ? (
           <>
             <div className="current-file">
               <span className="muted">
                 <FileIcon />
-                <span>{state.analysis.source === 'text' ? 'Pasted text' : file?.name}</span>
+                <span>{sources[state.from]}</span>
               </span>
               <button type="button" className="secondary" onClick={startAgain}>
                 Analyse another letter
               </button>
             </div>
-            <Results analysis={state.analysis} />
+            <Results analysis={state.analysis} fromPhotos={state.from === 'photos'} />
           </>
         ) : (
           <>
-            <div className="intro">
-              <h1>What does this letter want from me?</h1>
-              <p>Find the deadlines and tasks in a German official letter, as a PDF or pasted text.</p>
-            </div>
+            {!reviewing && (
+              <div className="intro">
+                <h1>What does this letter want from me?</h1>
+                <p>Find the deadlines and tasks in a German official letter: a PDF, photos or text.</p>
+              </div>
+            )}
             <Upload
               mode={mode}
-              file={file}
-              text={text}
               agreed={agreed}
               loading={loading}
+              ready={ready}
+              sendable={mode !== 'photos' || reviewing}
+              confirmation={confirmation}
               onMode={chooseMode}
-              onChoose={chooseFile}
-              onText={changeText}
               onAgree={setAgreed}
-              onSubmit={() => {
-                if (mode === 'text') analyse(text)
-                else if (file) analyse(file)
-              }}
-            />
+              onSubmit={submit}
+            >
+              {input}
+            </Upload>
             {loading && <Loading onCancel={cancel} />}
             {state.status === 'error' && (
               <div className="notice error" role="alert">

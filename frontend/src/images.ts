@@ -1,0 +1,25 @@
+// Prepares photos for text recognition, in the browser.
+
+/** Long enough for small print on an A4 page, small enough to read quickly. */
+const MAX_SIDE = 3000
+
+/**
+ * Draws the photo upright, as phones store their rotation separately, and
+ * makes very large photos smaller. This also drops the photo's metadata.
+ */
+export async function preparePhoto(photo: Blob): Promise<Blob> {
+  const bitmap = await createImageBitmap(photo, { imageOrientation: 'from-image' })
+  try {
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height))
+    const canvas = new OffscreenCanvas(
+      Math.round(bitmap.width * scale),
+      Math.round(bitmap.height * scale),
+    )
+    const context = canvas.getContext('2d')
+    if (!context) throw new Error('No canvas')
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    return await canvas.convertToBlob({ type: 'image/png' })
+  } finally {
+    bitmap.close()
+  }
+}

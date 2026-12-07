@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
+  checkPhotos,
   checkText,
   countCharacters,
   MAX_CHARACTERS,
@@ -76,4 +77,17 @@ test('pasted text must not be empty or too long', () => {
   assert.equal(checkText(' \n\t '), 'Paste the text of the letter.')
   assert.equal(checkText('x'.repeat(MAX_CHARACTERS)), null)
   assert.equal(checkText('x'.repeat(MAX_CHARACTERS + 1)), 'This text has more than 100,000 characters.')
+})
+
+test('photos are checked before they are read', () => {
+  const photo = { name: 'page.jpg', type: 'image/jpeg', size: 3_000_000 }
+  assert.equal(checkPhotos([photo, { ...photo, type: 'image/webp' }], 0), null)
+  assert.equal(checkPhotos([photo], 10), 'A letter can have up to 10 photos.')
+  assert.equal(checkPhotos([photo, photo], 9), 'A letter can have up to 10 photos.')
+  assert.equal(
+    checkPhotos([{ ...photo, name: 'page.heic', type: 'image/heic' }], 0),
+    'page.heic is not a JPEG, PNG or WebP photo.',
+  )
+  assert.equal(checkPhotos([{ ...photo, size: 26 * 1024 * 1024 }], 0), 'page.jpg is larger than 25 MB.')
+  assert.equal(checkPhotos([{ ...photo, size: 0 }], 0), 'page.jpg is empty.')
 })

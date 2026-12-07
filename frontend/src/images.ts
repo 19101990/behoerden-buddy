@@ -23,3 +23,19 @@ export async function preparePhoto(photo: Blob): Promise<Blob> {
     bitmap.close()
   }
 }
+
+/** Turns a page upside down, for scans that were fed the wrong way round. */
+export async function turnUpsideDown(image: Blob): Promise<Blob> {
+  const bitmap = await createImageBitmap(image)
+  try {
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
+    const context = canvas.getContext('2d')
+    if (!context) throw new Error('No canvas')
+    context.translate(bitmap.width, bitmap.height)
+    context.rotate(Math.PI)
+    context.drawImage(bitmap, 0, 0)
+    return await canvas.convertToBlob({ type: 'image/png' })
+  } finally {
+    bitmap.close()
+  }
+}

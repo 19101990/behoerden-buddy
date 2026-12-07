@@ -6,8 +6,15 @@ import {
   type FormEvent,
   type ReactNode,
 } from 'react'
-import { checkText, countCharacters, formatSize, MAX_CHARACTERS, MAX_UPLOAD_MB } from './format'
-import { CloseIcon, FileIcon, UploadIcon } from './icons'
+import {
+  checkText,
+  countCharacters,
+  formatSize,
+  MAX_CHARACTERS,
+  MAX_PHOTOS,
+  MAX_UPLOAD_MB,
+} from './format'
+import { CloseIcon, FileIcon, UploadIcon, WarningIcon } from './icons'
 
 export type Mode = 'pdf' | 'photos' | 'text'
 
@@ -163,6 +170,60 @@ export function FileInput({
           </span>
         </label>
       )}
+    </div>
+  )
+}
+
+/** What the browser found out about the chosen PDF. */
+export type ScanState =
+  | { status: 'checking' }
+  | { status: 'scan'; pageCount: number }
+  | { status: 'preparing' }
+  | null
+
+/** Offers to read a PDF without text on this device, like photos. */
+export function ScanNotice({
+  scan,
+  onRead,
+}: {
+  scan: Exclude<ScanState, null>
+  onRead: () => void
+}) {
+  if (scan.status === 'checking') {
+    return (
+      <p className="muted small" role="status">
+        Checking the PDF…
+      </p>
+    )
+  }
+
+  const tooLong = scan.status === 'scan' && scan.pageCount > MAX_PHOTOS
+  return (
+    <div className="notice warning scan" role="status">
+      <WarningIcon />
+      <div>
+        <p>
+          <strong>This PDF has no text. It is probably a scan.</strong>
+        </p>
+        {tooLong ? (
+          <p>
+            Scans can be read with up to {MAX_PHOTOS} pages. This one has{' '}
+            {scan.status === 'scan' && scan.pageCount}.
+          </p>
+        ) : (
+          <>
+            <p>Its pages can be read on this device, like photos. The scan is never uploaded.</p>
+            <button
+              type="button"
+              className="secondary"
+              disabled={scan.status === 'preparing'}
+              onClick={onRead}
+            >
+              {scan.status === 'preparing' ? 'Preparing the pages…' : 'Read it on this device'}
+            </button>
+          </>
+        )}
+      </div>
     </div>
   )
 }

@@ -1,7 +1,8 @@
 // Text recognition in the browser. Photos never leave the device.
 import { createWorker, OEM } from 'tesseract.js'
+import { turnUpsideDown } from './images'
 
-// Served by ocr-files.ts. Without these paths, Tesseract.js loads its files from a CDN.
+// Served by local-files.ts. Without these paths, Tesseract.js loads its files from a CDN.
 const FILES = {
   workerPath: '/ocr/worker.min.js',
   corePath: '/ocr/core',
@@ -22,7 +23,12 @@ export interface OcrPage {
   text: string
   /** Tesseract's mean confidence for the page, 0 to 100. */
   confidence: number
+  /** The page read better turned round, so it was probably upside down. */
+  upsideDown: boolean
 }
+
+/** Below this, the page is read again turned round, which takes as long again. */
+const RETRY_BELOW = 60
 
 /** Reads the pages in order. Stops early, with an AbortError, when the signal is aborted. */
 export async function recognise(
@@ -48,9 +54,19 @@ export async function recognise(
     onProgress({ page: 0, progress: 1 / steps })
     const results: OcrPage[] = []
     for (; page < pages.length; page++) {
-      const { data } = await worker.recognize(pages[page]!)
-      signal.throwIfAborted()
-      results.push({ text: data.text.trim(), confidence: data.confidence })
+      const read = async (image: Blob) => {
+        const { data } = await worker.recognize(image)
+        signal.throwIfAborted()
+        return { text: data.text.trim(), confidence: data.confidence }
+      }
+      const image = pages[page]!
+      let result: OcrPage = { ...(await read(image)), upsideDown: false }
+      if (result.confidence < RETRY_BELOW) {
+        // Tesseract cannot find the orientation itself without its larger engine.
+        const turned = await read(await turnUpsideDown(image))
+        if (turned.confidence > result.confidence) result = { ...turned, upsideDown: true }
+      }
+      results.push(result)
     }
     return results
   } finally {

@@ -301,9 +301,16 @@ export function PhotoReview({ photos, pages, loading, onChange, onBack }: Review
           <section key={photo.id} className="review-page" aria-labelledby={`${id}-title`}>
             <figure>
               <a href={photo.url} target="_blank" rel="noreferrer">
-                <img src={photo.url} alt={`Photo of page ${index + 1}`} />
+                <img
+                  src={photo.url}
+                  alt={`Photo of page ${index + 1}`}
+                  className={page.upsideDown ? 'upside-down' : undefined}
+                />
               </a>
-              <figcaption className="muted small">Open the photo to zoom in.</figcaption>
+              <figcaption className="muted small">
+                {page.upsideDown && 'This page was upside down, so it was turned round. '}
+                Open the photo to zoom in.
+              </figcaption>
             </figure>
             <div className="review-text">
               <h3 id={`${id}-title`}>Page {index + 1}</h3>

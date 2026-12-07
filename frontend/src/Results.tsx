@@ -200,7 +200,7 @@ export function Results({ analysis, fromPhotos = false }: { analysis: Analysis; 
         </Warning>
       )}
       {fromPhotos && (
-        <Warning title="This letter was read from photos.">
+        <Warning title="This letter was read from images.">
           Text recognition can misread digits. Before you act, compare each date and amount below with
           the letter itself.
         </Warning>

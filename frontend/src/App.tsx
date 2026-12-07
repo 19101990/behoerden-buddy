@@ -6,7 +6,7 @@ import type { OcrPage } from './ocr'
 import { joinPages, makePhotos, PhotoInput, PhotoReview, type Photo } from './Photos'
 import { Results } from './Results'
 import type { Analysis } from './types'
-import { FileInput, TextInput, Upload, type Mode } from './Upload'
+import { FileInput, ScanNotice, TextInput, Upload, type Mode, type ScanState } from './Upload'
 
 type State =
   | { status: 'idle' }
@@ -55,6 +55,9 @@ export function App() {
   const [compared, setCompared] = useState(false)
   const [agreed, setAgreed] = useState(false)
   const [state, setState] = useState<State>({ status: 'idle' })
+  const [scan, setScan] = useState<ScanState>(null)
+  // The PDF whose check is still current, so that a late answer is ignored.
+  const checkedFile = useRef<File | null>(null)
   const request = useRef<AbortController | null>(null)
 
   useEffect(() => () => request.current?.abort(), [])
@@ -76,9 +79,52 @@ export function App() {
   function chooseFile(chosen: File | null) {
     request.current?.abort()
     const problem = chosen && checkFile(chosen)
-    setFile(problem ? null : chosen)
+    const accepted = problem ? null : chosen
+    setFile(accepted)
+    checkedFile.current = accepted
+    setScan(accepted ? { status: 'checking' } : null)
+    if (accepted) void checkScan(accepted)
     setAgreed(false)
     setState(problem ? { status: 'error', message: problem } : { status: 'idle' })
+  }
+
+  /** Finds out on this device whether the PDF is a scan without text. */
+  async function checkScan(pdf: File) {
+    let found: ScanState = null
+    try {
+      const { inspectPdf } = await import('./scan')
+      const info = await inspectPdf(pdf)
+      if (info && info.pageCount > 0 && info.pagesWithText === 0) {
+        found = { status: 'scan', pageCount: info.pageCount }
+      }
+    } catch {
+      // Without the check, the PDF is sent as usual and the backend reports a scan.
+    }
+    if (checkedFile.current === pdf) setScan(found)
+  }
+
+  /** Turns the pages of a scan into photos, which are read on this device. */
+  async function readScan() {
+    if (!file || scan?.status !== 'scan') return
+    const pdf = file
+    setScan({ status: 'preparing' })
+    try {
+      const { renderPages } = await import('./scan')
+      const images = await renderPages(pdf)
+      if (checkedFile.current !== pdf) return
+      const added = makePhotos(images, 0)
+      if (typeof added === 'string') throw new Error(added)
+      for (const photo of photos) URL.revokeObjectURL(photo.url)
+      setFile(null)
+      setScan(null)
+      checkedFile.current = null
+      setMode('photos')
+      changePhotos(added)
+    } catch {
+      if (checkedFile.current !== pdf) return
+      setScan(scan)
+      setState({ status: 'error', message: 'The pages of this PDF could not be prepared.' })
+    }
   }
 
   function changeText(changed: string) {
@@ -164,14 +210,20 @@ export function App() {
   const photoText = pages ? joinPages(pages) : ''
   const ready =
     mode === 'pdf'
-      ? file !== null
+      ? // A scan is read on this device instead, and the check takes a moment.
+        file !== null && scan === null
       : mode === 'text'
         ? checkText(text) === null
         : reviewing && compared && checkText(photoText) === null
 
   let input
   if (mode === 'pdf') {
-    input = <FileInput file={file} loading={loading} onChoose={chooseFile} />
+    input = (
+      <>
+        <FileInput file={file} loading={loading} onChoose={chooseFile} />
+        {scan && <ScanNotice scan={scan} onRead={readScan} />}
+      </>
+    )
   } else if (mode === 'text') {
     input = <TextInput text={text} loading={loading} onText={changeText} onAgree={setAgreed} />
   } else if (pages) {
@@ -226,7 +278,8 @@ export function App() {
   const sources: Record<Mode, string> = {
     pdf: file?.name ?? 'PDF file',
     text: 'Pasted text',
-    photos: `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`,
+    // Photos, or the pages of a scan.
+    photos: `${photos.length} ${photos.length === 1 ? 'page' : 'pages'} read on this device`,
   }
 
   return (

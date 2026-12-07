@@ -390,6 +390,12 @@ button {
   color: var(--error);
 }
 
+.notice.scan > div {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
 /* Photos */
 
 .photos {
@@ -517,6 +523,10 @@ button {
   background: var(--raised);
   border: 1px solid var(--border);
   border-radius: 0.9rem;
+}
+
+.review-page figure img.upside-down {
+  rotate: 180deg;
 }
 
 .review-text {

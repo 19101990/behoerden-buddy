@@ -77,7 +77,11 @@ export function findMarks(text: string): Mark[] {
     add(
       'date',
       match,
-      dateProblem(Number(day), Number(month), Number(year)) ?? (misread ? MISREAD_PUNCTUATION : null),
+      dateProblem(Number(day), Number(month), Number(year)) ??
+        (misread ? MISREAD_PUNCTUATION : null) ??
+        // Official letters write the year in full, and text recognition can
+        // lose its end: 28.02.2026 became 28.02.20 in a shadowed photo.
+        (year!.length === 2 ? 'The year has only two digits. Part of it may be missing.' : null),
     )
   }
   for (const match of text.matchAll(WRITTEN_DATE)) {

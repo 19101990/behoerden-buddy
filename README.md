@@ -4,7 +4,7 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. PDF letters with a text layer and pasted letter text can be analysed locally. Photos, hosting, a phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
+Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed locally. Photos and scans are read on the device, and the user checks the text before anything is sent. Hosting, a phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
 
 ## Planned stack
 
@@ -41,7 +41,9 @@ Then start the backend and website together from the repository root. Press Ctrl
 node dev.mjs
 ```
 
-The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`, or switch to "Paste text" and paste a letter's text.
+The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`, switch to "Photos" and add photos of a letter, or switch to "Paste text" and paste a letter's text. Synthetic photos for trying it out are made by the measurement below.
+
+Text recognition (Tesseract.js) and PDF reading (pdf.js) load their files from this website, never from a CDN. `frontend/local-files.ts` serves them from `node_modules` while developing and copies them into the build.
 
 To start them separately instead, start the backend:
 
@@ -88,6 +90,16 @@ Measure the configured AI on the [evaluation letters](data/evaluation-letters/RE
 ```sh
 # In backend/
 uv run --env-file ../.env python -m scripts.evaluate
+```
+
+Measure text recognition on synthetic photos of the letters (see [text recognition accuracy](docs/ocr-accuracy.md)). This runs on your computer and uses no AI service:
+
+```sh
+# In backend/
+uv run python -m scripts.build_photos
+
+# In frontend/
+npm run measure:ocr
 ```
 
 Dependency safety: versions are pinned in lockfiles, releases younger than seven days are skipped, npm install scripts are disabled, and Python packages are installed from prebuilt wheels only.

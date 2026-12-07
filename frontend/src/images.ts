@@ -1,11 +1,13 @@
 // Prepares photos for text recognition, in the browser.
+import { evenOutLighting, fromGrey, toGrey } from './lighting'
 
 /** Long enough for small print on an A4 page, small enough to read quickly. */
 const MAX_SIDE = 3000
 
 /**
- * Draws the photo upright, as phones store their rotation separately, and
- * makes very large photos smaller. This also drops the photo's metadata.
+ * Draws the photo upright, as phones store their rotation separately, makes
+ * very large photos smaller, and evens out shadows. This also drops the
+ * photo's metadata.
  */
 export async function preparePhoto(photo: Blob): Promise<Blob> {
   const bitmap = await createImageBitmap(photo, { imageOrientation: 'from-image' })
@@ -18,6 +20,10 @@ export async function preparePhoto(photo: Blob): Promise<Blob> {
     const context = canvas.getContext('2d')
     if (!context) throw new Error('No canvas')
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height)
+    const even = evenOutLighting(toGrey(pixels.data), canvas.width, canvas.height)
+    fromGrey(even, pixels.data)
+    context.putImageData(pixels, 0, 0)
     return await canvas.convertToBlob({ type: 'image/png' })
   } finally {
     bitmap.close()

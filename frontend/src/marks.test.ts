@@ -11,8 +11,15 @@ function found(text: string): [MarkKind, string, string | null][] {
 test('dates are found in both styles', () => {
   assert.deepEqual(found('Datum: 14.09.2026, Antrag vom 1.9.26 und 3. Oktober 2026.'), [
     ['date', '14.09.2026', null],
-    ['date', '1.9.26', null],
+    ['date', '1.9.26', 'The year has only two digits. Part of it may be missing.'],
     ['date', '3. Oktober 2026', null],
+  ])
+})
+
+test('a year that lost its end is flagged', () => {
+  // As Tesseract read "enden zum 28.02.2026." from a shadowed photo.
+  assert.deepEqual(found('enden zum 28.02.20:'), [
+    ['date', '28.02.20', 'The year has only two digits. Part of it may be missing.'],
   ])
 })
 

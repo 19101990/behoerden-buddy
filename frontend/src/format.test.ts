@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
+  checkText,
+  countCharacters,
+  MAX_CHARACTERS,
   checkFile,
   daysUntil,
   describeDaysLeft,
@@ -60,4 +63,17 @@ test('files are checked before upload', () => {
   assert.match(checkFile({ ...pdf, size: 5 * 1024 * 1024 + 1 }) ?? '', /larger than 5 MB/)
   assert.match(checkFile({ ...pdf, size: 0 }) ?? '', /empty/)
   assert.match(checkFile({ name: 'a.png', type: 'image/png', size: 10 }) ?? '', /PDF/)
+})
+
+test('pasted text is counted like the backend counts it', () => {
+  assert.equal(countCharacters('  Frist\n'), 5)
+  // A decomposed umlaut and an emoji each count once.
+  assert.equal(countCharacters('Gebühr 📄'), 8)
+})
+
+test('pasted text must not be empty or too long', () => {
+  assert.equal(checkText('Sehr geehrte Frau Müller'), null)
+  assert.equal(checkText(' \n\t '), 'Paste the text of the letter.')
+  assert.equal(checkText('x'.repeat(MAX_CHARACTERS)), null)
+  assert.equal(checkText('x'.repeat(MAX_CHARACTERS + 1)), 'This text has more than 100,000 characters.')
 })

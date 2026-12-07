@@ -4,7 +4,7 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. PDF letters with a text layer can be analysed locally. Photos, hosting, a phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
+Early development. PDF letters with a text layer and pasted letter text can be analysed locally. Photos, hosting, a phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
 
 ## Planned stack
 
@@ -41,7 +41,7 @@ Then start the backend and website together from the repository root. Press Ctrl
 node dev.mjs
 ```
 
-The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`.
+The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`, or switch to "Paste text" and paste a letter's text.
 
 To start them separately instead, start the backend:
 
@@ -55,6 +55,12 @@ To analyse a synthetic letter without the website, run in `backend/` while the b
 
 ```sh
 curl -H "Content-Type: application/pdf" --data-binary "@../data/synthetic-letters/02-jobcenter-documents/letter.pdf" http://127.0.0.1:8000/letters/analysis
+```
+
+Plain text works too. Send it as UTF-8 with `Content-Type: text/plain`. The response's `source` is `"text"` instead of `"pdf"`, and `page_count` is `null`:
+
+```sh
+curl -H "Content-Type: text/plain; charset=utf-8" --data-binary "@letter.txt" http://127.0.0.1:8000/letters/analysis
 ```
 
 In a second terminal, start the frontend:

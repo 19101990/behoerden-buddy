@@ -4,7 +4,7 @@ import { checkFile } from './format'
 import { FileIcon, Logo, WarningIcon } from './icons'
 import { Results } from './Results'
 import type { Analysis } from './types'
-import { Upload } from './Upload'
+import { Upload, type Mode } from './Upload'
 
 type State =
   | { status: 'idle' }
@@ -43,7 +43,9 @@ function Loading({ onCancel }: { onCancel: () => void }) {
 }
 
 export function App() {
+  const [mode, setMode] = useState<Mode>('pdf')
   const [file, setFile] = useState<File | null>(null)
+  const [text, setText] = useState('')
   const [agreed, setAgreed] = useState(false)
   const [state, setState] = useState<State>({ status: 'idle' })
   const request = useRef<AbortController | null>(null)
@@ -55,16 +57,35 @@ export function App() {
     setState({ status: 'idle' })
   }
 
+  function chooseMode(chosen: Mode) {
+    if (chosen === mode) return
+    request.current?.abort()
+    setMode(chosen)
+    // Every letter is a separate decision to send it to the AI service.
+    setAgreed(false)
+    setState({ status: 'idle' })
+  }
+
   function chooseFile(chosen: File | null) {
     request.current?.abort()
     const problem = chosen && checkFile(chosen)
     setFile(problem ? null : chosen)
-    // Every letter is a separate decision to send it to the AI service.
     setAgreed(false)
     setState(problem ? { status: 'error', message: problem } : { status: 'idle' })
   }
 
-  async function analyse(letter: File) {
+  function changeText(changed: string) {
+    setText(changed)
+    if (!changed.trim()) setAgreed(false)
+    if (state.status === 'error') setState({ status: 'idle' })
+  }
+
+  function startAgain() {
+    chooseFile(null)
+    setText('')
+  }
+
+  async function analyse(letter: File | string) {
     request.current?.abort()
     const controller = new AbortController()
     request.current = controller
@@ -98,9 +119,9 @@ export function App() {
             <div className="current-file">
               <span className="muted">
                 <FileIcon />
-                <span>{file?.name}</span>
+                <span>{state.analysis.source === 'text' ? 'Pasted text' : file?.name}</span>
               </span>
-              <button type="button" className="secondary" onClick={() => chooseFile(null)}>
+              <button type="button" className="secondary" onClick={startAgain}>
                 Analyse another letter
               </button>
             </div>
@@ -110,15 +131,22 @@ export function App() {
           <>
             <div className="intro">
               <h1>What does this letter want from me?</h1>
-              <p>Find the deadlines and tasks in a German official letter.</p>
+              <p>Find the deadlines and tasks in a German official letter, as a PDF or pasted text.</p>
             </div>
             <Upload
+              mode={mode}
               file={file}
+              text={text}
               agreed={agreed}
               loading={loading}
+              onMode={chooseMode}
               onChoose={chooseFile}
+              onText={changeText}
               onAgree={setAgreed}
-              onSubmit={() => file && analyse(file)}
+              onSubmit={() => {
+                if (mode === 'text') analyse(text)
+                else if (file) analyse(file)
+              }}
             />
             {loading && <Loading onCancel={cancel} />}
             {state.status === 'error' && (

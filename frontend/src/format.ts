@@ -1,6 +1,8 @@
 import type { Action, Amount, Deadline, UnresolvedReason } from './types'
 
 export const MAX_UPLOAD_MB = 5
+/** Matches MAX_CHARACTERS in backend/app/pdf_text.py. */
+export const MAX_CHARACTERS = 100_000
 
 export const deadlineLabels: Record<Deadline['kind'], string> = {
   payment: 'Payment',
@@ -99,5 +101,19 @@ export function checkFile(file: { name: string; type: string; size: number }): s
     return `This file is larger than ${MAX_UPLOAD_MB} MB.`
   }
   if (file.size === 0) return 'This file is empty.'
+  return null
+}
+
+/** Counts characters as the backend does, so that emoji count once. */
+export function countCharacters(text: string): number {
+  return [...text.normalize('NFC').trim()].length
+}
+
+export function checkText(text: string): string | null {
+  const characters = countCharacters(text)
+  if (characters === 0) return 'Paste the text of the letter.'
+  if (characters > MAX_CHARACTERS) {
+    return `This text has more than ${MAX_CHARACTERS.toLocaleString('en-GB')} characters.`
+  }
   return null
 }

@@ -5,13 +5,15 @@ export class ApiError extends Error {}
 
 const UNREACHABLE = 'The backend could not be reached. Is it running?'
 
-export async function analyzeLetter(file: File, signal: AbortSignal): Promise<Analysis> {
+/** Sends a PDF file, or text pasted by the user. */
+export async function analyzeLetter(letter: File | string, signal: AbortSignal): Promise<Analysis> {
+  const contentType = typeof letter === 'string' ? 'text/plain; charset=utf-8' : 'application/pdf'
   let response: Response
   try {
     response = await fetch('/api/letters/analysis', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/pdf' },
-      body: file,
+      headers: { 'Content-Type': contentType },
+      body: letter,
       signal,
     })
   } catch (error) {

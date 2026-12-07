@@ -14,7 +14,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, StreamObject
 from reportlab.pdfgen.canvas import Canvas
 
-from app import letters, pdf_text, pdf_worker
+from app import letters, pdf_text, pdf_worker, plain_text
 from app.main import app
 from scripts.build_letters import LETTERS_DIR, read_sections
 
@@ -89,10 +89,80 @@ def test_content_type_parameters_are_accepted() -> None:
 
 
 @pytest.mark.parametrize(
-    "content_type", ["", "text/plain", "image/png", "multipart/form-data"]
+    "content_type", ["", "text/html", "image/png", "multipart/form-data"]
 )
 def test_other_content_types_are_rejected(content_type: str) -> None:
     assert_error(upload(make_pdf("Text"), content_type), 415, "unsupported_type")
+
+
+def test_pdf_reports_its_source() -> None:
+    assert upload(make_pdf("Text")).json()["source"] == "pdf"
+
+
+@pytest.mark.parametrize(
+    "content_type",
+    ["text/plain", "text/plain; charset=utf-8", 'Text/Plain; Charset="UTF-8"'],
+)
+def test_plain_text_is_read(content_type: str) -> None:
+    response = upload(
+        "Sehr geehrte Frau Müller,\n\nbitte zahlen Sie.".encode(), content_type
+    )
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    assert response.json() == {
+        "source": "text",
+        "text": "Sehr geehrte Frau Müller,\n\nbitte zahlen Sie.",
+        "page_count": None,
+        "pages_without_text": [],
+    }
+
+
+def test_plain_text_is_normalised() -> None:
+    # A byte order mark, Windows line endings, decomposed umlauts and blank edges.
+    data = "﻿\r\n  Frist: 14 Tage\r\nGebühr \n\n".encode()
+
+    assert upload(data, "text/plain").json()["text"] == "Frist: 14 Tage\nGebühr"
+
+
+@pytest.mark.parametrize("data", ["Gebühr".encode("latin-1"), b"Text\x00Text"])
+def test_text_that_is_not_utf8_is_rejected(data: bytes) -> None:
+    assert_error(upload(data, "text/plain"), 422, "not_utf8")
+
+
+def test_other_charsets_are_rejected() -> None:
+    response = upload(b"Text", "text/plain; charset=iso-8859-1")
+
+    assert_error(response, 415, "unsupported_charset")
+
+
+@pytest.mark.parametrize("data", [b"", b" \r\n\t "])
+def test_empty_text_is_rejected(data: bytes) -> None:
+    assert_error(upload(data, "text/plain"), 422, "no_text")
+
+
+def test_text_character_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(plain_text, "MAX_CHARACTERS", 10)
+
+    assert upload(b"0123456789", "text/plain").status_code == 200
+    assert_error(upload(b"0123456789x", "text/plain"), 422, "too_much_text")
+
+
+def test_text_size_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(letters, "MAX_UPLOAD_BYTES", 10)
+
+    assert_error(upload(b"x" * 11, "text/plain"), 413, "too_large")
+
+
+def test_text_contents_are_not_logged(
+    caplog: pytest.LogCaptureFixture, capfd: pytest.CaptureFixture[str]
+) -> None:
+    with caplog.at_level(logging.DEBUG):
+        upload(SECRET.encode(), "text/plain")
+        upload(SECRET.encode("utf-16"), "text/plain")
+
+    captured = capfd.readouterr()
+    assert SECRET not in caplog.text + captured.out + captured.err
 
 
 @pytest.mark.parametrize("data", [b"", b"hello", b"\x89PNG\r\n\x1a\n"])

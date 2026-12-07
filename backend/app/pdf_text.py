@@ -26,8 +26,10 @@ PdfErrorCode = Literal[
 
 
 class LetterText(BaseModel):
+    source: Literal["pdf", "text"]
     text: str
-    page_count: int
+    # None for plain text, which has no pages.
+    page_count: int | None
     # Page numbers from 1. These may be blank, or scans we cannot read yet.
     pages_without_text: list[int]
 
@@ -74,6 +76,7 @@ def _read(data: bytes) -> LetterText:
         raise PdfError("no_text")
 
     return LetterText(
+        source="pdf",
         text="\n\n".join(page for page in pages if page),
         page_count=page_count,
         pages_without_text=[

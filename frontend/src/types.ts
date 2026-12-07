@@ -74,6 +74,8 @@ export interface Analysis {
   unverified: string[]
   addresses_ai: boolean
   several_dates: Deadline['kind'][]
-  page_count: number
+  source: 'pdf' | 'text'
+  /** Null for pasted text, which has no pages. */
+  page_count: number | null
   pages_without_text: number[]
 }

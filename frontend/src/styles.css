@@ -317,6 +317,78 @@ button {
   overflow-wrap: anywhere;
 }
 
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--raised);
+  border-radius: 0.9rem;
+}
+
+.modes button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+}
+
+.modes button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.modes button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.modes button:disabled {
+  cursor: not-allowed;
+}
+
+.text-input {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.text-input textarea {
+  width: 100%;
+  min-height: 12rem;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  resize: vertical;
+}
+
+.text-input textarea:hover {
+  border-color: var(--accent);
+}
+
+.text-input textarea:focus-visible {
+  outline-offset: 1px;
+}
+
+.text-input textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.count {
+  text-align: right;
+}
+
+.count.error {
+  color: var(--error);
+}
+
 .consent {
   display: flex;
   gap: 0.8rem;

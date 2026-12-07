@@ -5,6 +5,7 @@ Each phase is built on its own `feature/<name>` branch.
 ## Done
 
 - Upload a PDF letter and read its text.
+- Paste a letter's text instead of uploading a PDF. The response says which it was.
 - Extract the sender, reference, subject, dates, actions, amounts, deadlines and appointments with an AI, and check every finding against a quote from the letter.
 - Calculate deadlines, and show unclear ones as uncertain.
 - Guard against hidden instructions to AIs and programs.
@@ -14,7 +15,7 @@ Each phase is built on its own `feature/<name>` branch.
 
 | Phase | Branch | What it adds | Status |
 |---|---|---|---|
-| 1 | `feature/letter-text-input` | Analyse text as well as PDFs. This is the base for photos. | Not started |
+| 1 | `feature/letter-text-input` | Analyse text as well as PDFs. This is the base for photos. | Done |
 | 2 | `feature/image-upload` | Photos and scanned PDFs, read on the device | Not started |
 | 3 | `feature/hosting` | A protected online version for testers | Not started |
 | 4 | `feature/pwa` | Install on a phone | Not started |

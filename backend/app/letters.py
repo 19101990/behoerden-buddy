@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
@@ -13,6 +13,7 @@ from app.pdf_text import (
     PdfErrorCode,
 )
 from app.pdf_worker import read_pdf_isolated
+from app.plain_text import TextError, TextErrorCode, read_text
 
 MAX_UPLOAD_MB = 5
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
@@ -28,6 +29,12 @@ PDF_MESSAGES: dict[PdfErrorCode, str] = {
     "no_text": "No text was found. Scanned letters are not supported yet.",
 }
 
+TEXT_MESSAGES: dict[TextErrorCode, str] = {
+    "not_utf8": "This text could not be read. Send it as UTF-8.",
+    "no_text": "The text is empty.",
+    "too_much_text": f"This text has more than {MAX_CHARACTERS:,} characters.",
+}
+
 MODEL_ERRORS: dict[ModelErrorCode, tuple[int, str]] = {
     "not_configured": (503, "No AI model is configured."),
     "rate_limited": (503, "The AI service's limit was reached. Try again later."),
@@ -36,11 +43,12 @@ MODEL_ERRORS: dict[ModelErrorCode, tuple[int, str]] = {
     "invalid_answer": (502, "The AI model did not give a usable answer."),
 }
 
-PDF_REQUEST = {
+LETTER_REQUEST = {
     "requestBody": {
         "required": True,
         "content": {
-            "application/pdf": {"schema": {"type": "string", "format": "binary"}}
+            "application/pdf": {"schema": {"type": "string", "format": "binary"}},
+            "text/plain": {"schema": {"type": "string"}},
         },
     }
 }
@@ -75,38 +83,65 @@ async def read_body(request: Request) -> bytes:
     return bytes(body)
 
 
+def parse_content_type(header: str) -> tuple[str, str | None]:
+    """Return the media type and charset, both in lower case."""
+    media_type, *parameters = header.split(";")
+    charset = None
+    for parameter in parameters:
+        name, _, value = parameter.partition("=")
+        if name.strip().lower() == "charset":
+            charset = value.strip().strip('"').lower()
+    return media_type.strip().lower(), charset
+
+
 async def read_letter(request: Request) -> LetterText:
     data = await read_body(request)
-    media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
-    if media_type != "application/pdf":
-        raise error(415, "unsupported_type", "Only PDF files are supported.")
+    media_type, charset = parse_content_type(request.headers.get("content-type", ""))
 
-    try:
-        return await run_in_threadpool(read_pdf_isolated, data)
-    except PdfError as exc:
-        raise error(422, exc.code, PDF_MESSAGES[exc.code]) from None
+    if media_type == "application/pdf":
+        try:
+            return await run_in_threadpool(read_pdf_isolated, data)
+        except PdfError as exc:
+            raise error(422, exc.code, PDF_MESSAGES[exc.code]) from None
+
+    if media_type == "text/plain":
+        if charset not in (None, "utf-8", "utf8"):
+            raise error(415, "unsupported_charset", "Send the text as UTF-8.")
+        try:
+            return read_text(data)
+        except TextError as exc:
+            raise error(422, exc.code, TEXT_MESSAGES[exc.code]) from None
+
+    raise error(415, "unsupported_type", "Only PDF files and plain text are supported.")
 
 
-@router.post("/letters", openapi_extra=PDF_REQUEST)
+@router.post("/letters", openapi_extra=LETTER_REQUEST)
 async def upload_letter(request: Request, response: Response) -> LetterText:
-    """Read a PDF letter and return its text. Nothing is stored or sent to an AI."""
+    """Read a PDF or plain-text letter and return its text.
+
+    Nothing is stored or sent to an AI.
+    """
     letter = await read_letter(request)
     response.headers["Cache-Control"] = "no-store"
     return letter
 
 
 class AnalysisResponse(LetterAnalysis):
-    page_count: int
+    source: Literal["pdf", "text"]
+    page_count: int | None
     pages_without_text: list[int]
 
 
-@router.post("/letters/analysis", openapi_extra=PDF_REQUEST)
+@router.post("/letters/analysis", openapi_extra=LETTER_REQUEST)
 async def analyze_letter(
     request: Request,
     response: Response,
     model: Annotated[LetterModel | None, Depends(get_model)],
 ) -> AnalysisResponse:
-    """Send a PDF letter's text to the configured AI and return checked results."""
+    """Send a letter's text to the configured AI and return checked results.
+
+    The letter is a PDF with a text layer or plain text.
+    """
     letter = await read_letter(request)
     try:
         if model is None:
@@ -124,6 +159,7 @@ async def analyze_letter(
         unverified=analysis.unverified,
         addresses_ai=analysis.addresses_ai,
         several_dates=analysis.several_dates,
+        source=letter.source,
         page_count=letter.page_count,
         pages_without_text=letter.pages_without_text,
     )

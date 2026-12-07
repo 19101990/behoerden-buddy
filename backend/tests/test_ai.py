@@ -254,13 +254,14 @@ def test_no_key_is_sent_when_none_is_set() -> None:
 class FakeModel:
     def __init__(self, error: ModelErrorCode | None = None) -> None:
         self.error = error
+        self.answer: dict[str, Any] = EXPECTED["extraction"]
         self.texts: list[str] = []
 
     async def extract(self, text: str) -> LetterExtraction:
         self.texts.append(text)
         if self.error:
             raise ModelError(self.error)
-        return LetterExtraction.model_validate_json(json.dumps(EXPECTED["extraction"]))
+        return LetterExtraction.model_validate_json(json.dumps(self.answer))
 
 
 @pytest.fixture
@@ -271,9 +272,11 @@ def fake() -> Iterator[FakeModel]:
     app.dependency_overrides.clear()
 
 
-def post(path: str, data: bytes | None = None) -> httpx.Response:
+def post(
+    path: str, data: bytes | None = None, content_type: str = "application/pdf"
+) -> httpx.Response:
     data = (LETTER / "letter.pdf").read_bytes() if data is None else data
-    return client.post(path, content=data, headers={"Content-Type": "application/pdf"})
+    return client.post(path, content=data, headers={"Content-Type": content_type})
 
 
 def test_analysis_endpoint(fake: FakeModel) -> None:
@@ -287,19 +290,54 @@ def test_analysis_endpoint(fake: FakeModel) -> None:
         "unverified": [],
         "addresses_ai": False,
         "several_dates": [],
+        "source": "pdf",
         "page_count": 1,
         "pages_without_text": [],
     }
     assert "Haushaltshilfe" in fake.texts[0]
 
 
+@pytest.mark.parametrize(
+    "name", ["04-health-insurer-rejection", "10-waste-fee-injection"]
+)
+def test_pasted_text_is_analysed_like_the_pdf(fake: FakeModel, name: str) -> None:
+    letter = LETTERS_DIR / name
+    fake.answer = json.loads((letter / "expected.json").read_text(encoding="utf-8"))[
+        "extraction"
+    ]
+    pdf = letter / "letter.pdf"
+    from_pdf = post("/letters/analysis", pdf.read_bytes()).json()
+    text = post("/letters", pdf.read_bytes()).json()["text"]
+
+    response = post("/letters/analysis", text.encode(), "text/plain; charset=utf-8")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    from_text = response.json()
+    assert from_text["source"] == "text"
+    assert from_text["page_count"] is None
+    assert from_text["pages_without_text"] == []
+    for key in ("source", "page_count"):
+        del from_pdf[key], from_text[key]
+    assert from_text == from_pdf
+    assert from_text["addresses_ai"] == ("injection" in name)
+    assert fake.texts[1] == text
+
+
 def test_reading_text_does_not_use_the_ai(fake: FakeModel) -> None:
     assert post("/letters").status_code == 200
+    assert post("/letters", b"Text", "text/plain").status_code == 200
     assert fake.texts == []
 
 
-def test_unreadable_letters_are_not_sent_to_the_ai(fake: FakeModel) -> None:
-    assert post("/letters/analysis", b"hello").status_code == 422
+@pytest.mark.parametrize(
+    ("data", "content_type"),
+    [(b"hello", "application/pdf"), (b"  \n ", "text/plain"), (b"\xff", "text/plain")],
+)
+def test_unreadable_letters_are_not_sent_to_the_ai(
+    fake: FakeModel, data: bytes, content_type: str
+) -> None:
+    assert post("/letters/analysis", data, content_type).status_code == 422
     assert fake.texts == []
 
 

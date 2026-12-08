@@ -212,7 +212,9 @@ def test_slow_pdf_is_stopped(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_crashed_worker_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Started elsewhere and without a search path, the worker cannot find its code.
     monkeypatch.setattr(pdf_worker, "BACKEND_DIR", LETTERS_DIR)
+    monkeypatch.setattr(pdf_worker, "worker_environment", dict)
 
     assert_error(upload(make_pdf("Text")), 422, "unreadable")
 
@@ -220,7 +222,10 @@ def test_crashed_worker_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_worker_does_not_receive_secrets(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SOME_API_KEY", SECRET)
 
-    assert set(pdf_worker.worker_environment()) <= {"SYSTEMROOT"}
+    environment = pdf_worker.worker_environment()
+
+    assert set(environment) <= {"SYSTEMROOT", "PYTHONPATH"}
+    assert SECRET not in "".join(environment.values())
 
 
 def test_size_limit(monkeypatch: pytest.MonkeyPatch) -> None:

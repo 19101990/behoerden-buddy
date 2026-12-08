@@ -31,7 +31,11 @@ _Result: TypeAdapter[LetterText | PdfFailure] = TypeAdapter(LetterText | PdfFail
 def worker_environment() -> dict[str, str]:
     # The parser handles untrusted files, so it gets none of the server's secrets.
     # Python needs SYSTEMROOT to start on Windows.
-    return {key: os.environ[key] for key in ("SYSTEMROOT",) if key in os.environ}
+    env = {key: os.environ[key] for key in ("SYSTEMROOT",) if key in os.environ}
+    # Hosts such as Vercel may install packages outside the interpreter's own
+    # folders, so the worker looks for them where this process found them.
+    env["PYTHONPATH"] = os.pathsep.join(path for path in sys.path if path)
+    return env
 
 
 def read_pdf_isolated(data: bytes) -> LetterText:

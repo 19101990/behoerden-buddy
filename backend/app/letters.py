@@ -15,7 +15,8 @@ from app.pdf_text import (
 from app.pdf_worker import read_pdf_isolated
 from app.plain_text import TextError, TextErrorCode, read_text
 
-MAX_UPLOAD_MB = 5
+# Vercel refuses request bodies over 4.5 MB before they reach the backend.
+MAX_UPLOAD_MB = 4
 MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 MAX_DISCARD_BYTES = 50 * 1024 * 1024
 

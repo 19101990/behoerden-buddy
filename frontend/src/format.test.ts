@@ -60,8 +60,8 @@ test('files are checked before upload', () => {
   const pdf = { name: 'letter.pdf', type: 'application/pdf', size: 1000 }
   assert.equal(checkFile(pdf), null)
   assert.equal(checkFile({ ...pdf, type: '' }), null)
-  assert.equal(checkFile({ ...pdf, size: 5 * 1024 * 1024 }), null)
-  assert.match(checkFile({ ...pdf, size: 5 * 1024 * 1024 + 1 }) ?? '', /larger than 5 MB/)
+  assert.equal(checkFile({ ...pdf, size: 4 * 1024 * 1024 }), null)
+  assert.match(checkFile({ ...pdf, size: 4 * 1024 * 1024 + 1 }) ?? '', /larger than 4 MB/)
   assert.match(checkFile({ ...pdf, size: 0 }) ?? '', /empty/)
   assert.match(checkFile({ name: 'a.png', type: 'image/png', size: 10 }) ?? '', /PDF/)
 })

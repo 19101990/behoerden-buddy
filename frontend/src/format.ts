@@ -1,6 +1,7 @@
 import type { Action, Amount, Deadline, UnresolvedReason } from './types'
 
-export const MAX_UPLOAD_MB = 5
+/** Matches MAX_UPLOAD_MB in backend/app/letters.py. */
+export const MAX_UPLOAD_MB = 4
 /** Matches MAX_CHARACTERS in backend/app/pdf_text.py. */
 export const MAX_CHARACTERS = 100_000
 

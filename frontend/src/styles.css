@@ -77,6 +77,16 @@ strong {
   font-weight: 650;
 }
 
+a {
+  font-weight: 600;
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
 .muted {
   color: var(--muted);
 }
@@ -701,6 +711,42 @@ mark.problem {
   color: var(--warning);
   background: var(--warning-soft);
   border-color: var(--warning-border);
+}
+
+/* Demo */
+
+.samples {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.samples h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.samples ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+@media (max-width: 36rem) {
+  .samples ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.secondary.sample {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 /* Results */

@@ -1,12 +1,16 @@
 // Serves the files that text recognition and PDF reading load at run time
-// from our own site instead of a CDN: while developing, and copied into the build.
+// from our own site instead of a CDN, and the sample letters: while developing,
+// and copied into the build.
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, extname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
+import { samplePath, SAMPLES } from './src/samples.ts'
 
 const require = createRequire(import.meta.url)
+const LETTERS_DIR = fileURLToPath(new URL('../data/synthetic-letters', import.meta.url))
 
 function packageDir(name: string, from = require): string {
   return dirname(from.resolve(`${name}/package.json`))
@@ -40,6 +44,9 @@ export function localFiles(): Record<string, string> {
     const name = `tesseract-core${variant}-lstm.wasm.js`
     files[`ocr/core/${name}`] = join(core, name)
   }
+  for (const sample of SAMPLES) {
+    files[samplePath(sample).slice(1)] = join(LETTERS_DIR, sample.folder, 'letter.pdf')
+  }
   return files
 }
 
@@ -47,6 +54,7 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript',
   '.mjs': 'text/javascript',
   '.wasm': 'application/wasm',
+  '.pdf': 'application/pdf',
 }
 
 export function localFilesPlugin(): Plugin {

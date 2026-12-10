@@ -5,6 +5,7 @@ import { FileIcon, Logo, WarningIcon } from './icons'
 import type { OcrPage } from './ocr'
 import { joinPages, makePhotos, PhotoInput, PhotoReview, type Photo } from './Photos'
 import { Results } from './Results'
+import { samplePath, SAMPLES, type Sample } from './samples'
 import type { Analysis } from './types'
 import { FileInput, ScanNotice, TextInput, Upload, type Mode, type ScanState } from './Upload'
 
@@ -44,6 +45,39 @@ function Loading({ onCancel }: { onCancel: () => void }) {
   )
 }
 
+/** What happens to a letter, for visitors of the public demo. */
+function DemoNotice() {
+  return (
+    <div className="notice warning demo" role="note">
+      <WarningIcon />
+      <p>
+        <strong>This is a demo. Use made-up letters only, never real ones.</strong> The text of
+        the letter is sent to an external AI service to be analysed. Photos and scanned PDFs are
+        read on your device, and only their text is sent. Behörden Buddy does not store letters.
+      </p>
+    </div>
+  )
+}
+
+function SamplePicker({ onTry }: { onTry: (sample: Sample) => void }) {
+  return (
+    <section className="samples" aria-labelledby="samples-title">
+      <h2 id="samples-title" className="small">
+        No letter at hand? Try a made-up one:
+      </h2>
+      <ul>
+        {SAMPLES.map((sample) => (
+          <li key={sample.id}>
+            <button type="button" className="secondary sample" onClick={() => onTry(sample)}>
+              <strong>{sample.label}</strong>
+              <span className="muted small">{sample.shows}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 export function App() {
   const [mode, setMode] = useState<Mode>('pdf')
@@ -56,6 +90,8 @@ export function App() {
   const [agreed, setAgreed] = useState(false)
   const [state, setState] = useState<State>({ status: 'idle' })
   const [scan, setScan] = useState<ScanState>(null)
+  // The sample letter in `file`, if it is one.
+  const [sample, setSample] = useState<Sample | null>(null)
   // The PDF whose check is still current, so that a late answer is ignored.
   const checkedFile = useRef<File | null>(null)
   const request = useRef<AbortController | null>(null)
@@ -81,6 +117,7 @@ export function App() {
     const problem = chosen && checkFile(chosen)
     const accepted = problem ? null : chosen
     setFile(accepted)
+    setSample(null)
     checkedFile.current = accepted
     setScan(accepted ? { status: 'checking' } : null)
     if (accepted) void checkScan(accepted)
@@ -183,14 +220,41 @@ export function App() {
     changePhotos([])
   }
 
-  async function analyse(letter: File | string) {
+  /** Loads a sample letter as if it had been chosen, and analyses it right away. */
+  async function trySample(chosen: Sample) {
+    request.current?.abort()
+    const controller = new AbortController()
+    request.current = controller
+    setState({ status: 'loading' })
+    let pdf: File
+    try {
+      const response = await fetch(samplePath(chosen), { signal: controller.signal })
+      if (!response.ok) throw new Error(`Sample not found: ${response.status}`)
+      pdf = new File([await response.blob()], `${chosen.id}.pdf`, { type: 'application/pdf' })
+    } catch {
+      if (controller.signal.aborted) return
+      setState({ status: 'error', message: 'The sample letter could not be loaded.' })
+      return
+    }
+    if (controller.signal.aborted) return
+    setMode('pdf')
+    setFile(pdf)
+    setSample(chosen)
+    setScan(null)
+    checkedFile.current = pdf
+    // Choosing a made-up sample to analyse is the agreement to send it.
+    setAgreed(true)
+    await analyse(pdf, 'pdf')
+  }
+
+  async function analyse(letter: File | string, from: Mode = mode) {
     request.current?.abort()
     const controller = new AbortController()
     request.current = controller
     setState({ status: 'loading' })
     try {
       const analysis = await analyzeLetter(letter, controller.signal)
-      if (!controller.signal.aborted) setState({ status: 'done', analysis, from: mode })
+      if (!controller.signal.aborted) setState({ status: 'done', analysis, from })
     } catch (error) {
       if (controller.signal.aborted) return
       const message =
@@ -298,7 +362,16 @@ export function App() {
             <div className="current-file">
               <span className="muted">
                 <FileIcon />
-                <span>{sources[state.from]}</span>
+                {sample && state.from === 'pdf' ? (
+                  <span>
+                    Sample letter: {sample.label} ·{' '}
+                    <a href={samplePath(sample)} target="_blank" rel="noopener">
+                      Open the letter
+                    </a>
+                  </span>
+                ) : (
+                  <span>{sources[state.from]}</span>
+                )}
               </span>
               <button type="button" className="secondary" onClick={startAgain}>
                 Analyse another letter
@@ -314,6 +387,8 @@ export function App() {
                 <p>Find the deadlines and tasks in a German official letter: a PDF, photos or text.</p>
               </div>
             )}
+            {!reviewing && <DemoNotice />}
+            {!reviewing && !loading && <SamplePicker onTry={trySample} />}
             <Upload
               mode={mode}
               agreed={agreed}

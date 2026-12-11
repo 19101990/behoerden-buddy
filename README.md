@@ -4,7 +4,9 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed locally. Photos and scans are read on the device, and the user checks the text before anything is sent. Hosting, a phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
+Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. A phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
+
+Try the public demo at https://behoerden-buddy.vercel.app/ with one of its sample letters, or with your own made-up letter. Never use real letters: their text is sent to an AI service.
 
 ## Planned stack
 
@@ -103,3 +105,22 @@ npm run measure:ocr
 ```
 
 Dependency safety: versions are pinned in lockfiles, releases younger than seven days are skipped, npm install scripts are disabled, and Python packages are installed from prebuilt wheels only.
+
+## Hosting
+
+The demo runs on Vercel as one project with two parts, set up in [`vercel.json`](vercel.json):
+
+- The website is built from `frontend/` and serves everything except `/api`.
+- The backend runs from `backend/` in Frankfurt (`fra1`) and answers `/api/...`. Vercel passes the full path on, so [`app/hosted.py`](backend/app/hosted.py) serves the backend under `/api`. Locally, the Vite dev server removes `/api` instead.
+
+Every push to `main` is deployed to production, and every other branch gets a preview. Previews need a Vercel login (Vercel's default deployment protection). Production is public.
+
+What the demo relies on:
+
+- **AI settings.** `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY` and `AI_ANSWER_FORMAT` are set in the Vercel project, not in a file. Use a token that can only use Workers AI. Changes take effect after a redeploy.
+- **No costs.** The Cloudflare account is on the free Workers plan without a payment method. When the daily allowance is used up, analysis stops until the next day and the website says so.
+- **Sample letters.** The website build copies three letters from `data/synthetic-letters/` to `/samples/` (listed in [`frontend/src/samples.ts`](frontend/src/samples.ts)).
+- **Upload size.** Vercel refuses requests over 4.5 MB, so PDFs are limited to 4 MB.
+- **No letters in logs.** The backend writes no letter text to the logs, and Vercel's request logs show only the method, path and status.
+
+Vercel installs the backend's packages with uv from `uv.lock`. Whether it also keeps to prebuilt wheels only is not documented. All current packages are available as wheels.

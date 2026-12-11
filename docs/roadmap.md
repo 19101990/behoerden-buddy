@@ -11,6 +11,7 @@ Each phase is built on its own `feature/<name>` branch.
 - Calculate deadlines, and show unclear ones as uncertain.
 - Guard against hidden instructions to AIs and programs.
 - Results page, and measurements on evaluation letters (see [accuracy](accuracy.md)).
+- A public demo on Vercel, with sample letters to try and a notice to use made-up letters only.
 
 ## Planned
 
@@ -18,7 +19,7 @@ Each phase is built on its own `feature/<name>` branch.
 |---|---|---|---|
 | 1 | `feature/letter-text-input` | Analyse text as well as PDFs. This is the base for photos. | Done |
 | 2 | `feature/image-upload` | Photos and scanned PDFs, read on the device | Done |
-| 3 | `feature/hosting` | A protected online version for testers | Not started |
+| 3 | `feature/hosting` | A public demo online | Done |
 | 4 | `feature/pwa` | Install on a phone | Not started |
 | 5 | `feature/camera-capture` | Take photos with the phone camera | Not started |
 | 6 | `feature/calendar-export` | Add deadlines and appointments to a calendar | Not started |
@@ -38,11 +39,19 @@ The backend also accepts plain text at `POST /letters/analysis`, and the respons
 
 ### 3. Hosting
 
-- Testers need an invite code, and each code can be revoked.
-- Daily limits per code and in total keep costs below the AI service's allowance.
+The demo is public, so that anyone who finds the project can see how it works. The first plan, invite codes and daily limits per code, was dropped for this.
+
+- Hosted on Vercel, with the backend in Frankfurt. A test deploy confirmed that the PDF worker and its time limit work there (see the [README](../README.md#hosting)).
+- No costs can arise: the AI account is on a free plan without a payment method. When its daily allowance is used up, analysis stops until the next day.
 - A notice says to use made-up letters only and explains what is sent where.
-- Letter text is never logged.
-- The host is chosen after a test deploy. A host in the EU is preferred.
+- Three sample letters can be analysed with one click.
+- Letter text is never logged, which was checked in Vercel's logs.
+- PDFs are limited to 4 MB, because Vercel refuses larger requests.
+
+Possible later:
+
+- A limit per visitor in Vercel's Firewall, if one visitor uses up the daily allowance.
+- Samples dated shortly before the visit, so that their deadlines have not passed.
 
 ### 4. Installable app
 
@@ -64,7 +73,7 @@ A "Take photo" button that adds one page at a time. A live camera view with edge
 
 ### 7. Before real letters
 
-Real letters may only be used once all of these are in place:
+Real letters may only be used once all of these are in place. Until then, the public demo asks for made-up letters only.
 
 - An AI service that does not train on letters and keeps them briefly or not at all, preferably in the EU.
 - Optional hiding of names, addresses, IBANs and tax numbers before sending.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { analyzeLetter, ApiError } from './api'
 import { checkFile, checkText } from './format'
 import { FileIcon, Logo, WarningIcon } from './icons'
@@ -6,7 +6,9 @@ import type { OcrPage } from './ocr'
 import { joinPages, makePhotos, PhotoInput, PhotoReview, type Photo } from './Photos'
 import { Results } from './Results'
 import { samplePath, SAMPLES, type Sample } from './samples'
+import { receiveShared, sortShared } from './share'
 import type { Analysis } from './types'
+import { applyUpdate, isUpdateReady, subscribeToUpdates } from './updates'
 import { FileInput, ScanNotice, TextInput, Upload, type Mode, type ScanState } from './Upload'
 
 type State =
@@ -59,6 +61,21 @@ function DemoNotice() {
   )
 }
 
+function UpdateNotice() {
+  const ready = useSyncExternalStore(subscribeToUpdates, isUpdateReady)
+  if (!ready) return null
+  return (
+    <div className="update" role="status">
+      <p>
+        <strong>A new version is available.</strong> Reloading clears the current letter.
+      </p>
+      <button type="button" className="secondary" onClick={applyUpdate}>
+        Reload
+      </button>
+    </div>
+  )
+}
+
 function SamplePicker({ onTry }: { onTry: (sample: Sample) => void }) {
   return (
     <section className="samples" aria-labelledby="samples-title">
@@ -97,6 +114,26 @@ export function App() {
   const request = useRef<AbortController | null>(null)
 
   useEffect(() => () => request.current?.abort(), [])
+
+  // Files shared to the installed app from another app.
+  useEffect(() => {
+    void receiveShared().then((files) => {
+      const shared = sortShared(files)
+      if (!shared) return
+      if (shared.kind === 'problem') {
+        setState({ status: 'error', message: shared.message })
+      } else if (shared.kind === 'pdf') {
+        setMode('pdf')
+        chooseFile(shared.file)
+      } else {
+        setMode('photos')
+        // The page has just opened, so there are no photos yet.
+        const added = makePhotos(shared.files, 0)
+        if (typeof added === 'string') setState({ status: 'error', message: added })
+        else changePhotos(added)
+      }
+    })
+  }, [])
 
   function cancel() {
     request.current?.abort()
@@ -357,6 +394,7 @@ export function App() {
       </header>
 
       <main className={done || reviewing ? 'wide' : undefined}>
+        <UpdateNotice />
         {state.status === 'done' ? (
           <>
             <div className="current-file">

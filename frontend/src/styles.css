@@ -713,6 +713,23 @@ mark.problem {
   border-color: var(--warning-border);
 }
 
+/* App updates */
+
+.update {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem 0.8rem 1.2rem;
+  background: var(--accent-soft);
+  border-radius: 1rem;
+}
+
+.update p {
+  margin: 0;
+}
+
 /* Demo */
 
 .samples {

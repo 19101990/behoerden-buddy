@@ -94,10 +94,12 @@ export function formatAmount(value: string, currency: string): string {
   return new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(Number(value))
 }
 
+export function isPdf(file: { name: string; type: string }): boolean {
+  return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+}
+
 export function checkFile(file: { name: string; type: string; size: number }): string | null {
-  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-    return 'Please choose a PDF file.'
-  }
+  if (!isPdf(file)) return 'Please choose a PDF file.'
   if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
     return `This file is larger than ${MAX_UPLOAD_MB} MB.`
   }

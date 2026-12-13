@@ -4,7 +4,7 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. A phone app and calendar export are planned. See the [roadmap](docs/roadmap.md).
+Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. The app can be installed on a phone. Camera capture and calendar export are planned. See the [roadmap](docs/roadmap.md).
 
 Try the public demo at https://behoerden-buddy.vercel.app/ with one of its sample letters, or with your own made-up letter. Never use real letters: their text is sent to an AI service.
 
@@ -46,6 +46,15 @@ node dev.mjs
 The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`, switch to "Photos" and add photos of a letter, or switch to "Paste text" and paste a letter's text. Synthetic photos for trying it out are made by the measurement below.
 
 Text recognition (Tesseract.js) and PDF reading (pdf.js) load their files from this website, never from a CDN. `frontend/local-files.ts` serves them from `node_modules` while developing and copies them into the build.
+
+The app can be installed on a phone. Its service worker ([`frontend/sw/sw.ts`](frontend/sw/sw.ts)) runs only in the build, not with `npm run dev`. To try it, run `npm run build` and `npm run preview` in `frontend/`. The service worker:
+
+- keeps the app's own files when a new version is installed, and the text-recognition and PDF files the first time they are used, so that the app opens without a connection;
+- never keeps letters, analyses or the sample letters;
+- waits with a new version until the user chooses "Reload";
+- passes PDFs and photos shared from other apps (Android only) to the page without storing them.
+
+After changing the logo, draw the app icons again with `npm run make:icons` in `frontend/`.
 
 To start them separately instead, start the backend:
 

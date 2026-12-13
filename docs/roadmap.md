@@ -20,7 +20,7 @@ Each phase is built on its own `feature/<name>` branch.
 | 1 | `feature/letter-text-input` | Analyse text as well as PDFs. This is the base for photos. | Done |
 | 2 | `feature/image-upload` | Photos and scanned PDFs, read on the device | Done |
 | 3 | `feature/hosting` | A public demo online | Done |
-| 4 | `feature/pwa` | Install on a phone | Not started |
+| 4 | `feature/pwa` | Install on a phone | Built, to check on a phone |
 | 5 | `feature/camera-capture` | Take photos with the phone camera | Not started |
 | 6 | `feature/calendar-export` | Add deadlines and appointments to a calendar | Not started |
 | 7 | — | Requirements before using real letters | Not started |
@@ -56,9 +56,12 @@ Possible later:
 ### 4. Installable app
 
 - A manifest and icons.
-- A service worker caches the app and the text-recognition files, but never letters or analyses.
-- An "update available" prompt.
-- On Android, PDFs and photos can be shared to the app from other apps.
+- A service worker caches the app and the text-recognition files, but never letters or analyses. The app's own files are cached on install. The text-recognition and PDF files (about 5 MB) are cached the first time they are used, so installing does not download them.
+- An "update available" prompt. A new version starts only when the user reloads, because reloading clears the current letter.
+- On Android, PDFs and photos can be shared to the app from other apps. The files are handed to the page and never stored.
+- No new packages: the service worker is written by hand and built by `frontend/service-worker.ts`.
+
+Still to check on a real phone: installing, sharing from the Files app and the gallery, and opening without a connection.
 
 ### 5. Camera
 

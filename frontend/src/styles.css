@@ -454,6 +454,33 @@ button {
   cursor: not-allowed;
 }
 
+.camera {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.camera label {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+.camera:has(input:focus-visible) label {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media not (pointer: coarse) {
+  .camera {
+    display: none;
+  }
+}
+
 .dropzone label.compact {
   padding: 1.2rem 1rem;
 }

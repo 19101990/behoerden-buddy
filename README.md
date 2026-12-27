@@ -4,7 +4,7 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. The app can be installed on a phone. Camera capture and calendar export are planned. See the [roadmap](docs/roadmap.md).
+Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. The app can be installed on a phone, and photos can be taken with its camera. Calendar export is planned. See the [roadmap](docs/roadmap.md).
 
 Try the public demo at https://behoerden-buddy.vercel.app/ with one of its sample letters, or with your own made-up letter. Never use real letters: their text is sent to an AI service.
 

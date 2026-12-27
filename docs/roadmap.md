@@ -21,7 +21,7 @@ Each phase is built on its own `feature/<name>` branch.
 | 2 | `feature/image-upload` | Photos and scanned PDFs, read on the device | Done |
 | 3 | `feature/hosting` | A public demo online | Done |
 | 4 | `feature/pwa` | Install on a phone | Built, to check on a phone |
-| 5 | `feature/camera-capture` | Take photos with the phone camera | Not started |
+| 5 | `feature/camera-capture` | Take photos with the phone camera | Built, to check on a phone |
 | 6 | `feature/calendar-export` | Add deadlines and appointments to a calendar | Not started |
 | 7 | — | Requirements before using real letters | Not started |
 
@@ -66,6 +66,12 @@ Still to check on a real phone: installing, sharing from the Files app and the g
 ### 5. Camera
 
 A "Take photo" button that adds one page at a time. A live camera view with edge detection follows only if plain photos are read badly.
+
+- The button opens the phone's own camera app, through a file input with `capture="environment"`. No new packages and no camera permission are needed.
+- Each photo is added as the next page, and then goes through the same checks, ordering and on-device reading as chosen photos.
+- The button is shown only on touch screens, because on a computer it would only open a second file picker.
+
+Still to check on a real phone: that the back camera opens, that several pages can be taken one after another, and that the page keeps its photos when the camera app returns. A phone that is short of memory may close the page while the camera is open.
 
 ### 6. Calendar
 

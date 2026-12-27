@@ -23,6 +23,13 @@ export const UploadIcon = () => (
   </Icon>
 )
 
+export const CameraIcon = () => (
+  <Icon>
+    <path d="M4.5 8.5a2 2 0 0 1 2-2h1.8l1.4-2h4.6l1.4 2h1.8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-9Z" />
+    <circle cx="12" cy="13" r="3.3" />
+  </Icon>
+)
+
 export const FileIcon = () => (
   <Icon>
     <path d="M13.5 3.5h-6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-10l-5-5Zm0 0v5h5M9 13h6m-6 3.5h4" />

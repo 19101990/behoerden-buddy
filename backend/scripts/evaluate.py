@@ -17,6 +17,7 @@ from pathlib import Path
 from app.ai import SYSTEM_PROMPT, LetterModel, ModelError, get_model
 from app.analysis import analyze
 from app.pdf_text import read_pdf
+from app.personal_data import hide_personal_data, restore_extraction
 from app.schemas import LetterExtraction
 from scripts.build_letters import LETTER_SETS
 from scripts.scoring import (
@@ -38,13 +39,20 @@ def settings_id(model: str, answer_format: str) -> str:
     return hashlib.sha256(content.encode()).hexdigest()[:12]
 
 
-async def ask(model: LetterModel, letter: Path, target: Path) -> str:
+async def ask(
+    model: LetterModel, letter: Path, target: Path, hide: bool = False
+) -> str:
     """Save the model's answer, and return an error code or an empty string."""
     started = time.monotonic()
+    text = read_pdf((letter / "letter.pdf").read_bytes()).text
     try:
-        extraction = await model.extract(
-            read_pdf((letter / "letter.pdf").read_bytes()).text
-        )
+        if hide:
+            # As the website does: the answer is saved with the details put back.
+            hidden = hide_personal_data(text)
+            extraction = await model.extract(hidden.text)
+            extraction = restore_extraction(extraction, hidden)
+        else:
+            extraction = await model.extract(text)
         result: dict[str, object] = {"extraction": extraction.model_dump(mode="json")}
         error = ""
     except ModelError as exc:
@@ -61,7 +69,11 @@ async def ask(model: LetterModel, letter: Path, target: Path) -> str:
 
 
 async def collect(
-    model: LetterModel, letters: list[Path], folder: Path, runs: int
+    model: LetterModel,
+    letters: list[Path],
+    folder: Path,
+    runs: int,
+    hide: bool = False,
 ) -> None:
     # Finish each run before the next, so a full set exists as early as possible.
     for run in range(1, runs + 1):
@@ -69,7 +81,7 @@ async def collect(
             target = folder / f"run-{run}" / f"{letter.name}.json"
             if target.exists():
                 continue
-            error = await ask(model, letter, target)
+            error = await ask(model, letter, target, hide)
             print(f"run {run} {letter.name}: {error or 'answered'}", flush=True)
             if error == "rate_limited":
                 print("The limit was reached. Run the same command again later.")
@@ -167,6 +179,11 @@ def main() -> None:
     parser.add_argument(
         "--report-only", action="store_true", help="score saved answers only"
     )
+    parser.add_argument(
+        "--hide-personal-data",
+        action="store_true",
+        help="hide personal details from the AI, as the website does by default",
+    )
     options = parser.parse_args()
 
     model = get_model()
@@ -174,12 +191,16 @@ def main() -> None:
         sys.exit("No AI model is configured. See README.md.")
     name = os.environ["AI_MODEL"].strip()
     answer_format = os.environ.get("AI_ANSWER_FORMAT", "").strip() or "json_schema"
+    hide = options.hide_personal_data
     folder = RESULTS_DIR / settings_id(name, answer_format) / options.set
+    if hide:
+        folder = folder.with_name(f"{options.set}-hidden")
     letters = sorted(p for p in LETTER_SETS[options.set].iterdir() if p.is_dir())
 
     if not options.report_only:
-        asyncio.run(collect(model, letters, folder, options.runs))
-    text = f"# {name}, {answer_format}, {options.set} letters\n\n"
+        asyncio.run(collect(model, letters, folder, options.runs, hide))
+    hidden = ", personal data hidden" if hide else ""
+    text = f"# {name}, {answer_format}, {options.set} letters{hidden}\n\n"
     text += report(letters, folder)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "report.md").write_text(text, encoding="utf-8", newline="\n")

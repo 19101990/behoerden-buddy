@@ -76,6 +76,8 @@ Plain text works too. Send it as UTF-8 with `Content-Type: text/plain`. The resp
 curl -H "Content-Type: text/plain; charset=utf-8" --data-binary "@letter.txt" http://127.0.0.1:8000/letters/analysis
 ```
 
+Add `?hide_personal_data=true` to hide the recipient's name and address, IBANs and tax numbers from the AI, as the website does by default ([`backend/app/personal_data.py`](backend/app/personal_data.py)). They are replaced by placeholders such as `[Name 1]` and put back into the AI's answer by the backend. The response's `hidden` lists the kinds that were found.
+
 In a second terminal, start the frontend:
 
 ```sh
@@ -102,6 +104,8 @@ Measure the configured AI on the [evaluation letters](data/evaluation-letters/RE
 # In backend/
 uv run --env-file ../.env python -m scripts.evaluate
 ```
+
+Add `--hide-personal-data` to measure with personal details hidden, as the website sends letters by default. Its answers are saved separately.
 
 Measure text recognition on synthetic photos of the letters (see [text recognition accuracy](docs/ocr-accuracy.md)). This runs on your computer and uses no AI service:
 

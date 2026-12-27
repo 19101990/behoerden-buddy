@@ -127,17 +127,19 @@ class FakeModel:
     def __init__(self, *errors: ModelErrorCode | None) -> None:
         self.errors = list(errors)
         self.calls = 0
+        self.texts: list[str] = []
 
     async def extract(self, text: str) -> LetterExtraction:
         self.calls += 1
+        self.texts.append(text)
         error = self.errors.pop(0) if self.errors else None
         if error:
             raise ModelError(error)
         return load(TAX).extraction
 
 
-def collect(model: FakeModel, folder: Path, runs: int = 2) -> None:
-    asyncio.run(evaluate.collect(model, [TAX], folder, runs))
+def collect(model: FakeModel, folder: Path, runs: int = 2, hide: bool = False) -> None:
+    asyncio.run(evaluate.collect(model, [TAX], folder, runs, hide))
 
 
 def test_saved_answers_are_not_asked_for_again(tmp_path: Path) -> None:
@@ -149,6 +151,16 @@ def test_saved_answers_are_not_asked_for_again(tmp_path: Path) -> None:
     report = evaluate.report([TAX], tmp_path)
     assert "Answers: 2, of which 0 unusable" in report
     assert "| Correct | 4 |" in report
+
+
+def test_personal_data_can_be_hidden(tmp_path: Path) -> None:
+    model = FakeModel()
+    collect(model, tmp_path, runs=1, hide=True)
+
+    assert "Erika" not in model.texts[0]
+    assert "[Name 1]" in model.texts[0]
+    # Saved with the details put back, so it is scored like any answer.
+    assert "| Correct | 2 |" in evaluate.report([TAX], tmp_path)
 
 
 def test_limit_stops_and_can_be_continued(tmp_path: Path) -> None:

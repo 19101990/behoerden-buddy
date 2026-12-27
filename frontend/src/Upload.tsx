@@ -21,6 +21,8 @@ export type Mode = 'pdf' | 'photos' | 'text'
 interface Props {
   mode: Mode
   agreed: boolean
+  /** Whether personal details are hidden from the AI. */
+  hide: boolean
   loading: boolean
   /** Whether there is a letter that can be sent. */
   ready: boolean
@@ -30,6 +32,7 @@ interface Props {
   confirmation?: ReactNode
   onMode: (mode: Mode) => void
   onAgree: (agreed: boolean) => void
+  onHide: (hide: boolean) => void
   onSubmit: () => void
   /** How the letter is added in this mode. */
   children: ReactNode
@@ -42,7 +45,8 @@ const MODES: { mode: Mode; label: string }[] = [
 ]
 
 export function Upload(props: Props) {
-  const { mode, agreed, loading, ready, sendable, confirmation, onMode, onAgree, onSubmit } = props
+  const { mode, agreed, hide, loading, ready, sendable, confirmation } = props
+  const { onMode, onAgree, onHide, onSubmit } = props
 
   // A file dropped beside a drop area would otherwise replace the page.
   useEffect(() => {
@@ -81,6 +85,22 @@ export function Upload(props: Props) {
       {sendable && (
         <>
           {confirmation}
+          <label className="consent">
+            <input
+              type="checkbox"
+              checked={hide}
+              disabled={loading}
+              aria-describedby="hide-note"
+              onChange={(event) => onHide(event.target.checked)}
+            />
+            <span>
+              Hide names, addresses, IBANs and tax numbers from the AI
+              <span id="hide-note" className="muted small hide-note">
+                Our server replaces them before the text goes to the AI. A name is only found after
+                “Frau” or “Herr”.
+              </span>
+            </span>
+          </label>
           <label className={ready ? 'consent' : 'consent inactive'}>
             <input
               type="checkbox"

@@ -1,6 +1,6 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
 from app.ai import LetterModel, ModelError, ModelErrorCode, get_model
@@ -13,6 +13,7 @@ from app.pdf_text import (
     PdfErrorCode,
 )
 from app.pdf_worker import read_pdf_isolated
+from app.personal_data import Kind, hide_personal_data, restore_extraction
 from app.plain_text import TextError, TextErrorCode, read_text
 
 # Vercel refuses request bodies over 4.5 MB before they reach the backend.
@@ -131,6 +132,8 @@ class AnalysisResponse(LetterAnalysis):
     source: Literal["pdf", "text"]
     page_count: int | None
     pages_without_text: list[int]
+    # The kinds of personal details hidden from the AI, if hiding was asked for.
+    hidden: list[Kind]
 
 
 @router.post("/letters/analysis", openapi_extra=LETTER_REQUEST)
@@ -138,19 +141,26 @@ async def analyze_letter(
     request: Request,
     response: Response,
     model: Annotated[LetterModel | None, Depends(get_model)],
+    hide_personal_data_: Annotated[bool, Query(alias="hide_personal_data")] = False,
 ) -> AnalysisResponse:
     """Send a letter's text to the configured AI and return checked results.
 
-    The letter is a PDF with a text layer or plain text.
+    The letter is a PDF with a text layer or plain text. With hide_personal_data,
+    the recipient's name and address, IBANs and tax numbers are replaced before
+    the text goes to the AI, and put back into its answer here.
     """
     letter = await read_letter(request)
+    hidden = hide_personal_data(letter.text) if hide_personal_data_ else None
     try:
         if model is None:
             raise ModelError("not_configured")
-        extraction = await model.extract(letter.text)
+        extraction = await model.extract(hidden.text if hidden else letter.text)
     except ModelError as exc:
         status_code, message = MODEL_ERRORS[exc.code]
         raise error(status_code, exc.code, message) from None
+    if hidden:
+        # The quotes are then checked against the letter itself.
+        extraction = restore_extraction(extraction, hidden)
 
     analysis = analyze(extraction, letter.text)
     response.headers["Cache-Control"] = "no-store"
@@ -163,4 +173,5 @@ async def analyze_letter(
         source=letter.source,
         page_count=letter.page_count,
         pages_without_text=letter.pages_without_text,
+        hidden=hidden.kinds if hidden else [],
     )

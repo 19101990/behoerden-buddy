@@ -78,4 +78,8 @@ export interface Analysis {
   /** Null for pasted text, which has no pages. */
   page_count: number | null
   pages_without_text: number[]
+  /** The kinds of personal details hidden from the AI. */
+  hidden: HiddenKind[]
 }
+
+export type HiddenKind = 'name' | 'address' | 'iban' | 'tax_number'

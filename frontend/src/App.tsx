@@ -16,7 +16,8 @@ type State =
   | { status: 'idle' }
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'done'; analysis: Analysis; from: Mode }
+  // hidden: whether personal details were to be hidden from the AI.
+  | { status: 'done'; analysis: Analysis; from: Mode; hidden: boolean }
 
 function Loading({ onCancel }: { onCancel: () => void }) {
   const [seconds, setSeconds] = useState(0)
@@ -56,7 +57,9 @@ function DemoNotice() {
       <p>
         <strong>This is a demo. Use made-up letters only, never real ones.</strong> The text of
         the letter is sent to an external AI service to be analysed. Photos and scanned PDFs are
-        read on your device, and only their text is sent. Behörden Buddy does not store letters.
+        read on your device, and only their text is sent. Names, addresses, IBANs and tax numbers
+        are hidden from the AI unless you turn that off, but hiding can miss some. Behörden Buddy
+        does not store letters.
       </p>
     </div>
   )
@@ -122,6 +125,7 @@ export function App() {
   const [pages, setPages] = useState<OcrPage[] | null>(null)
   const [compared, setCompared] = useState(false)
   const [agreed, setAgreed] = useState(false)
+  const [hide, setHide] = useState(true)
   const [state, setState] = useState<State>({ status: 'idle' })
   const [scan, setScan] = useState<ScanState>(null)
   // The sample letter in `file`, if it is one.
@@ -309,8 +313,8 @@ export function App() {
     request.current = controller
     setState({ status: 'loading' })
     try {
-      const analysis = await analyzeLetter(letter, controller.signal)
-      if (!controller.signal.aborted) setState({ status: 'done', analysis, from })
+      const analysis = await analyzeLetter(letter, controller.signal, { hidePersonalData: hide })
+      if (!controller.signal.aborted) setState({ status: 'done', analysis, from, hidden: hide })
     } catch (error) {
       if (controller.signal.aborted) return
       const message =
@@ -437,7 +441,11 @@ export function App() {
                 Analyse another letter
               </button>
             </div>
-            <Results analysis={state.analysis} fromPhotos={state.from === 'photos'} />
+            <Results
+              analysis={state.analysis}
+              fromPhotos={state.from === 'photos'}
+              hidden={state.hidden}
+            />
           </>
         ) : (
           <>
@@ -452,12 +460,14 @@ export function App() {
             <Upload
               mode={mode}
               agreed={agreed}
+              hide={hide}
               loading={loading}
               ready={ready}
               sendable={mode !== 'photos' || reviewing}
               confirmation={confirmation}
               onMode={chooseMode}
               onAgree={setAgreed}
+              onHide={setHide}
               onSubmit={submit}
             >
               {input}

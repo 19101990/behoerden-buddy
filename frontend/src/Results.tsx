@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { CalendarExport } from './CalendarExport'
 import { getOverview, type DeadlineOverview, type DeadlineView } from './deadlines'
 import {
   actionLabels,
@@ -141,7 +142,7 @@ function DeadlineItem({ view }: { view: DeadlineView }) {
             <p className="muted small">
               {deadline.rule.type === 'fixed_date'
                 ? 'This date is printed in the letter.'
-                : 'Calculated, assuming the letter was posted on its date. Public holidays are ignored.'}
+                : 'Calculated, assuming the letter was posted on its date. Weekends and nationwide holidays are skipped, but not holidays of single states.'}
             </p>
           </>
         ) : (
@@ -354,6 +355,8 @@ export function Results({ analysis, fromPhotos = false }: { analysis: Analysis; 
           )}
         </div>
       </div>
+
+      <CalendarExport analysis={analysis} />
 
       <p className="disclaimer">
         An AI read this letter and can be wrong or miss something. Always compare the results with the

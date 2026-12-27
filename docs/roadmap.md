@@ -22,7 +22,7 @@ Each phase is built on its own `feature/<name>` branch.
 | 3 | `feature/hosting` | A public demo online | Done |
 | 4 | `feature/pwa` | Install on a phone | Built, to check on a phone |
 | 5 | `feature/camera-capture` | Take photos with the phone camera | Built, to check on a phone |
-| 6 | `feature/calendar-export` | Add deadlines and appointments to a calendar | Not started |
+| 6 | `feature/calendar-export` | Add deadlines and appointments to a calendar | Built |
 | 7 | — | Requirements before using real letters | Not started |
 
 ### 1. Letter text
@@ -44,14 +44,13 @@ The demo is public, so that anyone who finds the project can see how it works. T
 - Hosted on Vercel, with the backend in Frankfurt. A test deploy confirmed that the PDF worker and its time limit work there (see the [README](../README.md#hosting)).
 - No costs can arise: the AI account is on a free plan without a payment method. When its daily allowance is used up, analysis stops until the next day.
 - A notice says to use made-up letters only and explains what is sent where.
-- Three sample letters can be analysed with one click.
+- Three sample letters can be analysed with one click. They are dated shortly before the visit, so that their deadlines have not passed.
 - Letter text is never logged, which was checked in Vercel's logs.
 - PDFs are limited to 4 MB, because Vercel refuses larger requests.
 
 Possible later:
 
 - A limit per visitor in Vercel's Firewall, if one visitor uses up the daily allowance.
-- Samples dated shortly before the visit, so that their deadlines have not passed.
 
 ### 4. Installable app
 
@@ -75,10 +74,13 @@ Still to check on a real phone: that the back camera opens, that several pages c
 
 ### 6. Calendar
 
-- An `.ics` file is built in the browser, with reminders 7 days and 1 day before each date.
-- The user approves each entry.
-- Uncertain dates must be confirmed or corrected before they can be exported.
-- Before release, deadline calculation must take German public holidays into account.
+- An `.ics` file is built in the browser, with reminders 7 days and 1 day before each date. Nothing is sent anywhere, but the app says that a calendar app may copy the entries to its online service.
+- The user approves each entry: none is chosen at first.
+- Passed deadlines and appointments are not offered.
+- Uncertain dates are offered without a date. The user must enter it after reading the quote, and passed dates are refused. The details of unconfirmed appointments, such as time and place, are not used either.
+- Deadlines are all-day entries that do not block the day, and remind at 9:00. Appointments use German time and last an hour.
+- Each entry names the sender and quotes the letter. Only confirmed details are used, and dates that were calculated or entered by the user say so.
+- A period that ends on a nationwide public holiday moves to the next working day, as it does for weekends. Holidays of single states are ignored, because the reader's state is unknown, so a date can only come out too early. An assumed delivery day on a nationwide holiday makes the deadline uncertain, as one on a weekend does.
 
 ### 7. Before real letters
 

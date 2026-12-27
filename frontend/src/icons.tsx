@@ -30,6 +30,12 @@ export const CameraIcon = () => (
   </Icon>
 )
 
+export const CalendarIcon = () => (
+  <Icon>
+    <path d="M7.5 3.5v3m9-3v3M4.5 9.5h15M6.5 5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+  </Icon>
+)
+
 export const FileIcon = () => (
   <Icon>
     <path d="M13.5 3.5h-6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-10l-5-5Zm0 0v5h5M9 13h6m-6 3.5h4" />

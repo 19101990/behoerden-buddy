@@ -45,7 +45,7 @@ export function localFiles(): Record<string, string> {
     files[`ocr/core/${name}`] = join(core, name)
   }
   for (const sample of SAMPLES) {
-    files[samplePath(sample).slice(1)] = join(LETTERS_DIR, sample.folder, 'letter.pdf')
+    files[samplePath(sample).slice(1)] = join(LETTERS_DIR, sample.folder, 'letter.txt')
   }
   return files
 }
@@ -55,6 +55,7 @@ const TYPES: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.wasm': 'application/wasm',
   '.pdf': 'application/pdf',
+  '.txt': 'text/plain; charset=utf-8',
 }
 
 export function localFilesPlugin(): Plugin {

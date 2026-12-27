@@ -4,7 +4,7 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. The app can be installed on a phone, and photos can be taken with its camera. Calendar export is planned. See the [roadmap](docs/roadmap.md).
+Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. The app can be installed on a phone, and photos can be taken with its camera. Deadlines and appointments can be added to a calendar. See the [roadmap](docs/roadmap.md).
 
 Try the public demo at https://behoerden-buddy.vercel.app/ with one of its sample letters, or with your own made-up letter. Never use real letters: their text is sent to an AI service.
 
@@ -128,7 +128,7 @@ What the demo relies on:
 
 - **AI settings.** `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY` and `AI_ANSWER_FORMAT` are set in the Vercel project, not in a file. Use a token that can only use Workers AI. Changes take effect after a redeploy.
 - **No costs.** The Cloudflare account is on the free Workers plan without a payment method. When the daily allowance is used up, analysis stops until the next day and the website says so.
-- **Sample letters.** The website build copies three letters from `data/synthetic-letters/` to `/samples/` (listed in [`frontend/src/samples.ts`](frontend/src/samples.ts)).
+- **Sample letters.** The website build copies the text of three letters from `data/synthetic-letters/` to `/samples/` (listed in [`frontend/src/samples.ts`](frontend/src/samples.ts)). When one is chosen, the page moves its dates by whole weeks so that it is dated 4 to 10 days before the visit, and makes it into a PDF ([`frontend/src/sampleLetter.ts`](frontend/src/sampleLetter.ts)).
 - **Upload size.** Vercel refuses requests over 4.5 MB, so PDFs are limited to 4 MB.
 - **No letters in logs.** The backend writes no letter text to the logs, and Vercel's request logs show only the method, path and status.
 

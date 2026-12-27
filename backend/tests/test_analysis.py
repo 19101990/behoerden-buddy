@@ -8,7 +8,12 @@ import pytest
 from pydantic import TypeAdapter
 
 from app.analysis import analyze
-from app.deadlines import add_period, resolve_deadline
+from app.deadlines import (
+    add_period,
+    easter_sunday,
+    nationwide_holidays,
+    resolve_deadline,
+)
 from app.evidence import (
     contains_period,
     contains_quote,
@@ -204,6 +209,69 @@ def test_assumed_delivery_on_a_weekend_is_not_guessed() -> None:
     # Posted on Tuesday, so the fourth day is a Saturday.
     result = resolve({**DEEMED, **MONTH}, "einen Monat", dt.date(2026, 9, 15))
     assert result == "delivery_day_ambiguous"
+
+
+def test_assumed_delivery_on_a_holiday_is_not_guessed() -> None:
+    # Posted on Monday, so the fourth day is Christmas Day.
+    result = resolve({**DEEMED, **MONTH}, "einen Monat", dt.date(2026, 12, 21))
+    assert result == "delivery_day_ambiguous"
+
+
+TEN_DAYS = {**LETTER, "amount": 10, "unit": "day"}
+
+
+@pytest.mark.parametrize(
+    ("letter_date", "expected"),
+    [
+        # Ends on Christmas Day, a Friday, then a weekend.
+        ("2026-12-15", "2026-12-28"),
+        # Ends on Good Friday, then a weekend and Easter Monday.
+        ("2027-03-16", "2027-03-30"),
+        # Ends on Ascension Day, a Thursday.
+        ("2027-04-26", "2027-05-07"),
+        # Ends on 3 October, a Tuesday in 2028.
+        ("2028-09-23", "2028-10-04"),
+    ],
+)
+def test_periods_move_past_nationwide_holidays(letter_date: str, expected: str) -> None:
+    quote = "10 Tage ab Datum des Schreibens"
+    assert resolve(TEN_DAYS, quote, dt.date.fromisoformat(letter_date)) == expected
+
+
+def test_holidays_of_single_states_are_ignored() -> None:
+    # 6 January 2027 is a holiday in Bavaria only, and a Wednesday.
+    quote = "10 Tage ab Datum des Schreibens"
+    assert resolve(TEN_DAYS, quote, dt.date(2026, 12, 27)) == "2027-01-06"
+
+
+@pytest.mark.parametrize(
+    ("year", "expected"),
+    [
+        (2000, "2000-04-23"),
+        (2019, "2019-04-21"),
+        (2024, "2024-03-31"),
+        (2026, "2026-04-05"),
+        (2027, "2027-03-28"),
+        (2038, "2038-04-25"),
+    ],
+)
+def test_easter_sunday(year: int, expected: str) -> None:
+    assert easter_sunday(year).isoformat() == expected
+
+
+def test_nationwide_holidays() -> None:
+    holidays = sorted(day.isoformat() for day in nationwide_holidays(2027))
+    assert holidays == [
+        "2027-01-01",
+        "2027-03-26",
+        "2027-03-29",
+        "2027-05-01",
+        "2027-05-06",
+        "2027-05-17",
+        "2027-10-03",
+        "2027-12-25",
+        "2027-12-26",
+    ]
 
 
 @pytest.mark.parametrize("rule", [{**DEEMED, **MONTH}, {**LETTER, **MONTH}])

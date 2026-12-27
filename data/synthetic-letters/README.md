@@ -63,8 +63,8 @@ uv run python -m pytest
 ## Assumptions
 
 - Letters are assumed to be posted on the letter date. A later arrival can change the deadline.
-- Some letters state that delivery is deemed to happen on the fourth day after posting. If that day is a working day, the deadline is calculated. If it falls on a weekend (letter 11), the deadline stays unresolved, because whether it moves depends on the area of law.
-- If the last day of a relative period is a Saturday or Sunday, it moves to the next working day. None of the relative periods here end on a public holiday.
+- Some letters state that delivery is deemed to happen on the fourth day after posting. If that day is a working day, the deadline is calculated. If it falls on a weekend (letter 11) or a nationwide public holiday, the deadline stays unresolved, because whether it moves depends on the area of law.
+- If the last day of a relative period is a Saturday, a Sunday or a nationwide public holiday, it moves to the next working day. Holidays of single states are ignored. None of the relative periods here end on a public holiday.
 - A deadline is `unresolved` when the letter does not contain enough information or the payment is recurring.
 
 The letters imitate common wording for testing. They are not legal advice or templates, and no legal expert has reviewed them.

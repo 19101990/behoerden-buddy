@@ -87,7 +87,12 @@ Still to check on a real phone: that the back camera opens, that several pages c
 Real letters may only be used once all of these are in place. Until then, the public demo asks for made-up letters only.
 
 - An AI service that does not train on letters and keeps them briefly or not at all, preferably in the EU.
-- Optional hiding of names, addresses, IBANs and tax numbers before sending.
+- Optional hiding of names, addresses, IBANs and tax numbers before sending. **Built, accuracy with hiding not yet measured.**
+  - On by default, and the user can turn it off. Our backend replaces each detail with a placeholder such as `[Name 1]` before the text goes to the AI, and puts the details back into its answer. The quotes are then checked against the letter itself, as without hiding.
+  - The backend does it for PDFs, pasted text and photos alike, so PDFs are still read as before. The full letter still reaches our backend, but not the AI.
+  - Found: names after "Frau" or "Herr" and each of their words, the recipient's address lines up to the postcode, IBANs, tax numbers in the form 123/456/78901 or after their label, and tax IDs after their label. Only the recipient's postcode line is hidden, because the authority is often in the same town.
+  - Not found: names without "Frau" or "Herr", insurance and customer numbers, dates of birth, phone numbers and e-mail addresses.
+  - Still to do: measure with `--hide-personal-data` whether hiding changes accuracy.
 - A fix for the hidden notes that still produce wrong definite dates (see [accuracy](accuracy.md)).
 
 ## Later

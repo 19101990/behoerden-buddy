@@ -5,12 +5,21 @@ export class ApiError extends Error {}
 
 const UNREACHABLE = 'The backend could not be reached. Is it running?'
 
-/** Sends a PDF file, or text pasted by the user. */
-export async function analyzeLetter(letter: File | string, signal: AbortSignal): Promise<Analysis> {
+/**
+ * Sends a PDF file, or text pasted by the user. With hidePersonalData, the
+ * backend hides the recipient's name and address, IBANs and tax numbers from
+ * the AI.
+ */
+export async function analyzeLetter(
+  letter: File | string,
+  signal: AbortSignal,
+  { hidePersonalData }: { hidePersonalData: boolean },
+): Promise<Analysis> {
   const contentType = typeof letter === 'string' ? 'text/plain; charset=utf-8' : 'application/pdf'
   let response: Response
   try {
-    response = await fetch('/api/letters/analysis', {
+    const query = hidePersonalData ? '?hide_personal_data=true' : ''
+    response = await fetch(`/api/letters/analysis${query}`, {
       method: 'POST',
       headers: { 'Content-Type': contentType },
       body: letter,

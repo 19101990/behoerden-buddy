@@ -12,7 +12,21 @@ import {
   reasonTexts,
 } from './format'
 import { ChevronIcon, PlaceIcon, QuestionIcon, WarningIcon } from './icons'
-import type { Analysis } from './types'
+import type { Analysis, HiddenKind } from './types'
+
+const hiddenLabels: Record<HiddenKind, string> = {
+  name: 'name',
+  address: 'address',
+  iban: 'IBAN',
+  tax_number: 'tax number',
+}
+
+/** "the name, address and tax number" */
+function listHidden(kinds: HiddenKind[]): string {
+  const labels = kinds.map((kind) => hiddenLabels[kind])
+  const last = labels.pop()
+  return `the ${labels.length > 0 ? `${labels.join(', ')} and ${last}` : last}`
+}
 
 /** Quotes of confirmed findings are folded away. Uncertain ones stay visible. */
 function Quote({ texts, open = false }: { texts: string[]; open?: boolean }) {
@@ -161,7 +175,16 @@ function DeadlineItem({ view }: { view: DeadlineView }) {
   )
 }
 
-export function Results({ analysis, fromPhotos = false }: { analysis: Analysis; fromPhotos?: boolean }) {
+export function Results({
+  analysis,
+  fromPhotos = false,
+  hidden = false,
+}: {
+  analysis: Analysis
+  fromPhotos?: boolean
+  /** Whether personal details were to be hidden from the AI. */
+  hidden?: boolean
+}) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { extraction, unverified } = analysis
   const isUnverified = (name: string) => unverified.includes(name)
@@ -219,6 +242,14 @@ export function Results({ analysis, fromPhotos = false }: { analysis: Analysis; 
           {analysis.several_dates.map((kind) => deadlineLabels[kind].toLowerCase()).join(', ')}. One of them
           may be wrong, so only instalments with their own amount are shown as certain.
         </Warning>
+      )}
+
+      {hidden && (
+        <p className="muted small hidden-note">
+          {analysis.hidden.length > 0
+            ? `Hidden from the AI: ${listHidden(analysis.hidden)}. They are shown here again.`
+            : 'No names, addresses, IBANs or tax numbers were found to hide from the AI.'}
+        </p>
       )}
 
       <Highlight overview={overview} />

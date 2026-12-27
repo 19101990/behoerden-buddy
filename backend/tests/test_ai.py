@@ -293,8 +293,48 @@ def test_analysis_endpoint(fake: FakeModel) -> None:
         "source": "pdf",
         "page_count": 1,
         "pages_without_text": [],
+        "hidden": [],
     }
     assert "Haushaltshilfe" in fake.texts[0]
+    assert "Max Muster" in fake.texts[0]
+
+
+@pytest.mark.parametrize("content_type", ["application/pdf", "text/plain"])
+def test_personal_data_is_hidden_from_the_ai(
+    fake: FakeModel, content_type: str
+) -> None:
+    pdf = (LETTER / "letter.pdf").read_bytes()
+    data = pdf if content_type == "application/pdf" else post("/letters").json()["text"]
+    response = client.post(
+        "/letters/analysis?hide_personal_data=true",
+        content=data,
+        headers={"Content-Type": content_type},
+    )
+
+    assert response.status_code == 200
+    sent = fake.texts[0]
+    assert "Max" not in sent and "Muster\n" not in sent and "Testweg 8" not in sent
+    assert "[Name 1]" in sent and "[Anschrift 1]" in sent
+    assert "Haushaltshilfe" in sent
+    body = response.json()
+    assert body["hidden"] == ["name", "address"]
+    # Results are the same as without hiding.
+    assert body["extraction"] == EXPECTED["extraction"]
+    assert body["deadline_results"] == EXPECTED["deadline_results"]
+    assert body["unverified"] == []
+
+
+def test_placeholders_in_the_answer_are_restored(fake: FakeModel) -> None:
+    fake.answer = {
+        **EXPECTED["extraction"],
+        "subject": {"value": "Antrag von [Name 1]", "quote": "Ihr Antrag"},
+    }
+    response = client.post(
+        "/letters/analysis?hide_personal_data=true",
+        content=(LETTER / "letter.pdf").read_bytes(),
+        headers={"Content-Type": "application/pdf"},
+    )
+    assert response.json()["extraction"]["subject"]["value"] == "Antrag von Max Muster"
 
 
 @pytest.mark.parametrize(

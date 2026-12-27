@@ -1116,3 +1116,11 @@ dd blockquote {
   border: 1px solid var(--border);
   border-radius: 1rem;
 }
+
+.hide-note {
+  display: block;
+}
+
+.hidden-note {
+  padding: 0 0.3rem;
+}

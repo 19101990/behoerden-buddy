@@ -39,7 +39,9 @@ def settings_id(model: str, answer_format: str) -> str:
     return hashlib.sha256(content.encode()).hexdigest()[:12]
 
 
-async def ask(model: LetterModel, letter: Path, target: Path, hide: bool) -> str:
+async def ask(
+    model: LetterModel, letter: Path, target: Path, hide: bool = False
+) -> str:
     """Save the model's answer, and return an error code or an empty string."""
     started = time.monotonic()
     text = read_pdf((letter / "letter.pdf").read_bytes()).text
@@ -67,7 +69,11 @@ async def ask(model: LetterModel, letter: Path, target: Path, hide: bool) -> str
 
 
 async def collect(
-    model: LetterModel, letters: list[Path], folder: Path, runs: int, hide: bool
+    model: LetterModel,
+    letters: list[Path],
+    folder: Path,
+    runs: int,
+    hide: bool = False,
 ) -> None:
     # Finish each run before the next, so a full set exists as early as possible.
     for run in range(1, runs + 1):

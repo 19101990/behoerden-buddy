@@ -1,6 +1,8 @@
 /**
  * Made-up letters that visitors can analyse with one click. The build copies
- * them from data/synthetic-letters to samples/<id>.pdf (see local-files.ts).
+ * their text from data/synthetic-letters to samples/<id>.txt (see
+ * local-files.ts), and the page makes them into PDFs dated shortly before the
+ * visit (see sampleLetter.ts).
  */
 export interface Sample {
   id: string
@@ -33,5 +35,5 @@ export const SAMPLES: Sample[] = [
 ]
 
 export function samplePath(sample: Sample): string {
-  return `/samples/${sample.id}.pdf`
+  return `/samples/${sample.id}.txt`
 }

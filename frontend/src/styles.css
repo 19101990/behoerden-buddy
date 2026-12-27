@@ -1044,6 +1044,71 @@ dd blockquote {
   padding: 0 0.3rem;
 }
 
+/* Calendar */
+
+.calendar-intro {
+  margin-top: 0.4rem;
+}
+
+.calendar-item {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.calendar-entry {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 2.15rem;
+}
+
+.calendar-entry blockquote {
+  margin: 0;
+}
+
+.calendar-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.calendar-fields label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+
+.calendar-fields input {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+}
+
+.calendar-fields input:hover {
+  border-color: var(--accent);
+}
+
+.calendar-fields input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.calendar-actions {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-top: 1.1rem;
+}
+
+.calendar-actions .primary {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .disclaimer {
   margin-top: 0.8rem;
   padding: 1rem 1.2rem;

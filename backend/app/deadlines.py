@@ -1,12 +1,15 @@
 """Calculate due dates from the rules found in a letter.
 
 Calculated dates must never be too late. They assume the letter was posted on
-its letter date, and public holidays are ignored because they differ between
-states. A later posting or a holiday could only move the real deadline back.
+its letter date. A period that ends on a weekend or a nationwide public holiday
+moves to the next working day. Holidays of single states are ignored, because
+the reader's state is unknown. A later posting or such a holiday could only
+move the real deadline back.
 """
 
 import calendar
 import datetime as dt
+from functools import cache
 from typing import assert_never
 
 from app.evidence import (
@@ -59,9 +62,47 @@ def add_period(start: dt.date, period: Period) -> dt.date:
     return dt.date(year, month, min(start.day, last_day))
 
 
+def easter_sunday(year: int) -> dt.date:
+    """Easter Sunday in the Gregorian calendar (the anonymous Gregorian algorithm)."""
+    a = year % 19
+    b, c = divmod(year, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    m = (32 + 2 * e + 2 * i - h - k) % 7
+    n = (a + 11 * h + 22 * m) // 451
+    month, day = divmod(h + m - 7 * n + 114, 31)
+    return dt.date(year, month, day + 1)
+
+
+@cache
+def nationwide_holidays(year: int) -> frozenset[dt.date]:
+    """The public holidays of every German state."""
+    easter = easter_sunday(year)
+    return frozenset(
+        {
+            dt.date(year, 1, 1),  # Neujahr
+            easter - dt.timedelta(days=2),  # Karfreitag
+            easter + dt.timedelta(days=1),  # Ostermontag
+            dt.date(year, 5, 1),  # Tag der Arbeit
+            easter + dt.timedelta(days=39),  # Christi Himmelfahrt
+            easter + dt.timedelta(days=50),  # Pfingstmontag
+            dt.date(year, 10, 3),  # Tag der Deutschen Einheit
+            dt.date(year, 12, 25),  # 1. Weihnachtstag
+            dt.date(year, 12, 26),  # 2. Weihnachtstag
+        }
+    )
+
+
+def is_working_day(day: dt.date) -> bool:
+    return day.weekday() < SATURDAY and day not in nationwide_holidays(day.year)
+
+
 def end_of_period(start: dt.date, period: Period) -> CalculatedDeadline:
     due = add_period(start, period)
-    while due.weekday() >= SATURDAY:
+    while not is_working_day(due):
         due += dt.timedelta(days=1)
     return CalculatedDeadline(status="calculated", due_date=due)
 
@@ -116,8 +157,9 @@ def resolve_deadline(
             if letter_date is None:
                 return unresolved("letter_date_unknown")
             delivered = letter_date + dt.timedelta(days=rule.delivery_days)
-            # Whether this day moves past a weekend depends on the area of law.
-            if delivered.weekday() >= SATURDAY:
+            # Whether this day moves past a weekend or holiday depends on the
+            # area of law.
+            if not is_working_day(delivered):
                 return unresolved("delivery_day_ambiguous")
             return end_of_period(delivered, rule)
         case _:

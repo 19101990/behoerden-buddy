@@ -5,6 +5,7 @@ import { FileIcon, Logo, WarningIcon } from './icons'
 import type { OcrPage } from './ocr'
 import { joinPages, makePhotos, PhotoInput, PhotoReview, type Photo } from './Photos'
 import { Results } from './Results'
+import { makeSamplePdf } from './sampleLetter'
 import { samplePath, SAMPLES, type Sample } from './samples'
 import { receiveShared, sortShared } from './share'
 import type { Analysis } from './types'
@@ -73,6 +74,22 @@ function UpdateNotice() {
         Reload
       </button>
     </div>
+  )
+}
+
+/** A link that opens a file made on this device, such as a sample letter. */
+function FileLink({ file, children }: { file: File; children: string }) {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    const created = URL.createObjectURL(file)
+    setUrl(created)
+    return () => URL.revokeObjectURL(created)
+  }, [file])
+  if (!url) return null
+  return (
+    <a href={url} target="_blank" rel="noopener">
+      {children}
+    </a>
   )
 }
 
@@ -267,7 +284,9 @@ export function App() {
     try {
       const response = await fetch(samplePath(chosen), { signal: controller.signal })
       if (!response.ok) throw new Error(`Sample not found: ${response.status}`)
-      pdf = new File([await response.blob()], `${chosen.id}.pdf`, { type: 'application/pdf' })
+      // Dated shortly before today, so that its deadlines have not passed.
+      const bytes = makeSamplePdf(await response.text(), new Date())
+      pdf = new File([bytes], `${chosen.id}.pdf`, { type: 'application/pdf' })
     } catch {
       if (controller.signal.aborted) return
       setState({ status: 'error', message: 'The sample letter could not be loaded.' })
@@ -402,10 +421,13 @@ export function App() {
                 <FileIcon />
                 {sample && state.from === 'pdf' ? (
                   <span>
-                    Sample letter: {sample.label} ·{' '}
-                    <a href={samplePath(sample)} target="_blank" rel="noopener">
-                      Open the letter
-                    </a>
+                    Sample letter: {sample.label}
+                    {file && (
+                      <>
+                        {' · '}
+                        <FileLink file={file}>Open the letter</FileLink>
+                      </>
+                    )}
                   </span>
                 ) : (
                   <span>{sources[state.from]}</span>

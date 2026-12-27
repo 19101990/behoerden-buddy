@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { checkPhotos, formatSize, MAX_PHOTO_MB, MAX_PHOTOS, PHOTO_TYPES } from './format'
-import { CloseIcon, UploadIcon, WarningIcon } from './icons'
+import { CameraIcon, CloseIcon, UploadIcon, WarningIcon } from './icons'
 import { preparePhoto } from './images'
 import { findMarks, segment, type Mark } from './marks'
 import type { OcrPage, OcrProgress } from './ocr'
@@ -134,30 +134,52 @@ export function PhotoInput({ photos, loading, onAdd, onRemove, onMove, onRead, o
       )}
 
       {photos.length < MAX_PHOTOS && !busy && (
-        <div
-          className={dragging ? 'dropzone dragging' : 'dropzone'}
-          onDragOver={() => setDragging(true)}
-          onDragLeave={() => setDragging(false)}
-          onDrop={drop}
-        >
-          <input
-            id="photos"
-            className="visually-hidden"
-            type="file"
-            accept={PHOTO_TYPES.join(',')}
-            multiple
-            onChange={choose}
-          />
-          <label htmlFor="photos" className={photos.length > 0 ? 'compact' : undefined}>
-            <span className="badge">
-              <UploadIcon />
+        <>
+          {/* Opens the back camera on a phone. It is hidden where there is no touch
+              screen, because there it would only open a second file picker. */}
+          <div className="camera">
+            <input
+              id="camera"
+              className="visually-hidden"
+              type="file"
+              accept={PHOTO_TYPES.join(',')}
+              capture="environment"
+              onChange={choose}
+            />
+            <label htmlFor="camera" className="primary">
+              <CameraIcon />
+              Take photo of page {photos.length + 1}
+            </label>
+            <span className="muted small">
+              Hold the phone straight above the page, in good light.
             </span>
-            <strong>{photos.length > 0 ? 'Add more pages' : 'Choose photos of the letter'}</strong>
-            <span className="muted">
-              One photo per page, in order. JPEG, PNG or WebP, up to {MAX_PHOTO_MB} MB each
-            </span>
-          </label>
-        </div>
+          </div>
+
+          <div
+            className={dragging ? 'dropzone dragging' : 'dropzone'}
+            onDragOver={() => setDragging(true)}
+            onDragLeave={() => setDragging(false)}
+            onDrop={drop}
+          >
+            <input
+              id="photos"
+              className="visually-hidden"
+              type="file"
+              accept={PHOTO_TYPES.join(',')}
+              multiple
+              onChange={choose}
+            />
+            <label htmlFor="photos" className={photos.length > 0 ? 'compact' : undefined}>
+              <span className="badge">
+                <UploadIcon />
+              </span>
+              <strong>{photos.length > 0 ? 'Add more pages' : 'Choose photos of the letter'}</strong>
+              <span className="muted">
+                One photo per page, in order. JPEG, PNG or WebP, up to {MAX_PHOTO_MB} MB each
+              </span>
+            </label>
+          </div>
+        </>
       )}
 
       <p className="muted small">

@@ -4,7 +4,7 @@ An AI-assisted app to help people understand German official letters. It aims to
 
 ## Project status
 
-Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. The app can be installed on a phone, and photos can be taken with its camera. Deadlines and appointments can be added to a calendar. See the [roadmap](docs/roadmap.md).
+Early development. PDF letters, photos, scanned PDFs and pasted letter text can be analysed. Photos and scans are read on the device, and the user checks the text before anything is sent. Names, addresses, IBANs and tax numbers are hidden from the AI by default. The results show the letter and every quote in English too. The app can be installed on a phone, and photos can be taken with its camera. Deadlines and appointments can be added to a calendar. See the [roadmap](docs/roadmap.md).
 
 Try the public demo at https://behoerden-buddy.vercel.app/ with one of its sample letters, or with your own made-up letter. Never use real letters: their text is sent to an AI service.
 
@@ -18,6 +18,8 @@ Try the public demo at https://behoerden-buddy.vercel.app/ with one of its sampl
 
 - Use synthetic letters only for development, testing, and demos.
 - Never commit secrets; keep them in a local `.env` file.
+- Hide personal data from the AI by default. The user can turn this off.
+- Check every finding against the German letter. The English translation is only shown, never used as evidence.
 - Require explicit user approval before saving drafts or creating calendar entries.
 
 ## Local development

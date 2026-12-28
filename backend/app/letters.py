@@ -2,6 +2,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
+from pydantic import BaseModel
 
 from app.ai import LetterModel, ModelError, ModelErrorCode, get_model
 from app.analysis import LetterAnalysis, analyze
@@ -15,6 +16,7 @@ from app.pdf_text import (
 from app.pdf_worker import read_pdf_isolated
 from app.personal_data import Kind, hide_personal_data, restore_extraction
 from app.plain_text import TextError, TextErrorCode, read_text
+from app.translation import TranslatedPassage, translate_letter
 
 # Vercel refuses request bodies over 4.5 MB before they reach the backend.
 MAX_UPLOAD_MB = 4
@@ -151,10 +153,11 @@ async def analyze_letter(
     """
     letter = await read_letter(request)
     hidden = hide_personal_data(letter.text) if hide_personal_data_ else None
+    sent = hidden.text if hidden else letter.text
     try:
         if model is None:
             raise ModelError("not_configured")
-        extraction = await model.extract(hidden.text if hidden else letter.text)
+        extraction = await model.extract(sent)
     except ModelError as exc:
         status_code, message = MODEL_ERRORS[exc.code]
         raise error(status_code, exc.code, message) from None
@@ -175,3 +178,34 @@ async def analyze_letter(
         pages_without_text=letter.pages_without_text,
         hidden=hidden.kinds if hidden else [],
     )
+
+
+class TranslationResponse(BaseModel):
+    # Null if the letter could not be translated, for example because it is too
+    # long or the AI service's limit was reached.
+    translation: list[TranslatedPassage] | None
+
+
+@router.post("/letters/translation", openapi_extra=LETTER_REQUEST)
+async def translate_letter_text(
+    request: Request,
+    response: Response,
+    model: Annotated[LetterModel | None, Depends(get_model)],
+    hide_personal_data_: Annotated[bool, Query(alias="hide_personal_data")] = False,
+) -> TranslationResponse:
+    """Translate a letter into English, passage by passage.
+
+    The website asks for this at the same time as the analysis, so that the
+    results do not wait for it. The translation is only shown, never used as
+    evidence. With hide_personal_data, the same details are hidden as for the
+    analysis.
+    """
+    letter = await read_letter(request)
+    if model is None:
+        status_code, message = MODEL_ERRORS["not_configured"]
+        raise error(status_code, "not_configured", message)
+    hidden = hide_personal_data(letter.text) if hide_personal_data_ else None
+    sent = hidden.text if hidden else letter.text
+    translation = await translate_letter(model, sent, hidden)
+    response.headers["Cache-Control"] = "no-store"
+    return TranslationResponse(translation=translation)

@@ -39,9 +39,9 @@ interface Props {
 }
 
 const MODES: { mode: Mode; label: string }[] = [
-  { mode: 'pdf', label: 'PDF file' },
+  { mode: 'pdf', label: 'PDF' },
   { mode: 'photos', label: 'Photos' },
-  { mode: 'text', label: 'Paste text' },
+  { mode: 'text', label: 'Text' },
 ]
 
 export function Upload(props: Props) {

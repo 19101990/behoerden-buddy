@@ -43,7 +43,7 @@ Then start the backend and website together from the repository root. Press Ctrl
 node dev.mjs
 ```
 
-The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`, switch to "Photos" and add photos of a letter, or switch to "Paste text" and paste a letter's text. Synthetic photos for trying it out are made by the measurement below.
+The website opens at http://localhost:5173. Choose a letter from `data/synthetic-letters/`, switch to "Photos" and add photos of a letter, or switch to "Text" and paste a letter's text. Synthetic photos for trying it out are made by the measurement below.
 
 Text recognition (Tesseract.js) and PDF reading (pdf.js) load their files from this website, never from a CDN. `frontend/local-files.ts` serves them from `node_modules` while developing and copies them into the build.
 

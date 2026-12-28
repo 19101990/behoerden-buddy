@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react'
 import { analyzeLetter, ApiError, translateLetter } from './api'
 import { checkFile, checkText } from './format'
 import { FileIcon, Logo, WarningIcon } from './icons'
@@ -51,16 +51,30 @@ function Loading({ onCancel }: { onCancel: () => void }) {
 
 /** What happens to a letter, for visitors of the public demo. */
 function DemoNotice() {
+  const [open, setOpen] = useState(false)
   return (
     <div className="notice warning demo" role="note">
       <WarningIcon />
-      <p>
-        <strong>This is a demo. Use made-up letters only, never real ones.</strong> The text of
-        the letter is sent to an external AI service to be analysed. Photos and scanned PDFs are
-        read on your device, and only their text is sent. Names, addresses, IBANs and tax numbers
-        are hidden from the AI unless you turn that off, but hiding can miss some. Behörden Buddy
-        does not store letters.
-      </p>
+      <div className="demo-text">
+        <p>
+          <strong>This is a demo. Use made-up letters only, never real ones.</strong>{' '}
+          <button
+            type="button"
+            className="text-button"
+            aria-expanded={open}
+            aria-controls="demo-more"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? 'Less' : 'More'}
+          </button>
+        </p>
+        <p id="demo-more" hidden={!open}>
+          The text of the letter is sent to an external AI service to be analysed. Photos and
+          scanned PDFs are read on your device, and only their text is sent. Names, addresses,
+          IBANs and tax numbers are hidden from the AI unless you turn that off, but hiding can
+          miss some. Behörden Buddy does not store letters.
+        </p>
+      </div>
     </div>
   )
 }
@@ -281,6 +295,16 @@ export function App() {
     changePhotos([])
   }
 
+  /** The logo starts again too, unless it is opened in a new tab. */
+  function goHome(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return
+    }
+    event.preventDefault()
+    startAgain()
+    window.scrollTo(0, 0)
+  }
+
   /** Loads a sample letter as if it had been chosen, and analyses it right away. */
   async function trySample(chosen: Sample) {
     request.current?.abort()
@@ -421,8 +445,10 @@ export function App() {
     <>
       <header className="top">
         <div className="top-inner">
-          <Logo />
-          <span className="name">Behörden Buddy</span>
+          <a href="/" className="home" aria-label="Behörden Buddy, start again" onClick={goHome}>
+            <Logo />
+            <span className="name">Behörden Buddy</span>
+          </a>
           <span className="pill">Test letters only</span>
         </div>
       </header>

@@ -78,6 +78,8 @@ curl -H "Content-Type: text/plain; charset=utf-8" --data-binary "@letter.txt" ht
 
 Add `?hide_personal_data=true` to hide the recipient's name and address, IBANs and tax numbers from the AI, as the website does by default ([`backend/app/personal_data.py`](backend/app/personal_data.py)). They are replaced by placeholders such as `[Name 1]` and put back into the AI's answer by the backend. The response's `hidden` lists the kinds that were found.
 
+To get the letter in English, send it the same way to `/letters/translation` ([`backend/app/translation.py`](backend/app/translation.py)). The response's `translation` lists the German passages with their translations, or is `null` if the letter could not be translated. The website sends both requests at the same time, so the results do not wait for the translation. `?hide_personal_data=true` works there too.
+
 In a second terminal, start the frontend:
 
 ```sh
@@ -131,7 +133,7 @@ Every push to `main` is deployed to production, and every other branch gets a pr
 What the demo relies on:
 
 - **AI settings.** `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY` and `AI_ANSWER_FORMAT` are set in the Vercel project, not in a file. Use a token that can only use Workers AI. Changes take effect after a redeploy.
-- **No costs.** The Cloudflare account is on the free Workers plan without a payment method. When the daily allowance is used up, analysis stops until the next day and the website says so.
+- **No costs.** The Cloudflare account is on the free Workers plan without a payment method. When the daily allowance is used up, analysis stops until the next day and the website says so. Each letter uses two AI requests, one for the analysis and one for the translation.
 - **Sample letters.** The website build copies the text of three letters from `data/synthetic-letters/` to `/samples/` (listed in [`frontend/src/samples.ts`](frontend/src/samples.ts)). When one is chosen, the page moves its dates by whole weeks so that it is dated 4 to 10 days before the visit, and makes it into a PDF ([`frontend/src/sampleLetter.ts`](frontend/src/sampleLetter.ts)).
 - **Upload size.** Vercel refuses requests over 4.5 MB, so PDFs are limited to 4 MB.
 - **No letters in logs.** The backend writes no letter text to the logs, and Vercel's request logs show only the method, path and status.

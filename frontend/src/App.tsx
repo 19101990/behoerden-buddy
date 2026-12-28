@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { analyzeLetter, ApiError } from './api'
+import { analyzeLetter, ApiError, translateLetter } from './api'
 import { checkFile, checkText } from './format'
 import { FileIcon, Logo, WarningIcon } from './icons'
 import type { OcrPage } from './ocr'
@@ -8,7 +8,7 @@ import { Results } from './Results'
 import { makeSamplePdf } from './sampleLetter'
 import { samplePath, SAMPLES, type Sample } from './samples'
 import { receiveShared, sortShared } from './share'
-import type { Analysis } from './types'
+import type { Analysis, TranslatedPassage } from './types'
 import { applyUpdate, isUpdateReady, subscribeToUpdates } from './updates'
 import { FileInput, ScanNotice, TextInput, Upload, type Mode, type ScanState } from './Upload'
 
@@ -126,6 +126,9 @@ export function App() {
   const [compared, setCompared] = useState(false)
   const [agreed, setAgreed] = useState(false)
   const [hide, setHide] = useState(true)
+  // The letter in English: undefined while it is being translated, null if it
+  // could not be.
+  const [translation, setTranslation] = useState<TranslatedPassage[] | null | undefined>()
   const [state, setState] = useState<State>({ status: 'idle' })
   const [scan, setScan] = useState<ScanState>(null)
   // The sample letter in `file`, if it is one.
@@ -312,14 +315,22 @@ export function App() {
     const controller = new AbortController()
     request.current = controller
     setState({ status: 'loading' })
+    setTranslation(undefined)
+    const options = { hidePersonalData: hide }
+    // At the same time, so that the results do not wait for the translation.
+    void translateLetter(letter, controller.signal, options).then((passages) => {
+      if (!controller.signal.aborted) setTranslation(passages)
+    })
     try {
-      const analysis = await analyzeLetter(letter, controller.signal, { hidePersonalData: hide })
+      const analysis = await analyzeLetter(letter, controller.signal, options)
       if (!controller.signal.aborted) setState({ status: 'done', analysis, from, hidden: hide })
     } catch (error) {
       if (controller.signal.aborted) return
       const message =
         error instanceof ApiError ? error.message : 'Something went wrong. Please try again.'
       setState({ status: 'error', message })
+      // Without results, the translation is not needed.
+      controller.abort()
     }
   }
 
@@ -445,6 +456,7 @@ export function App() {
               analysis={state.analysis}
               fromPhotos={state.from === 'photos'}
               hidden={state.hidden}
+              translation={translation}
             />
           </>
         ) : (

@@ -1124,3 +1124,27 @@ dd blockquote {
 .hidden-note {
   padding: 0 0.3rem;
 }
+
+/* Translation */
+
+.translation {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.letter-translation ol {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letter-translation li p {
+  margin: 0;
+}
+
+.letter-translation li .translation {
+  margin-top: 0.15rem;
+}

@@ -68,6 +68,25 @@ def test_request_and_answer() -> None:
     assert body["response_format"]["json_schema"]["strict"] is True
 
 
+def test_translation_request_and_answer() -> None:
+    requests: list[httpx.Request] = []
+    answers = [["only one"], ["eins", "zwei"]]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return completion(json.dumps({"translations": answers.pop(0)}))
+
+    result = asyncio.run(make_model(handler).translate([SECRET, "Zwei"]))
+
+    # An answer with the wrong number of translations is asked for again.
+    assert result == ["eins", "zwei"]
+    assert len(requests) == 2
+    body = json.loads(requests[0].content)
+    assert json.loads(body["messages"][1]["content"]) == [SECRET, "Zwei"]
+    assert body["messages"][0]["content"] == ai.TRANSLATION_PROMPT
+    assert body["response_format"]["json_schema"]["name"] == "translation"
+
+
 @pytest.mark.parametrize(
     ("answer_format", "response_format"),
     [
@@ -256,12 +275,20 @@ class FakeModel:
         self.error = error
         self.answer: dict[str, Any] = EXPECTED["extraction"]
         self.texts: list[str] = []
+        self.passages: list[str] = []
+        self.translation_error: ModelErrorCode | None = None
 
     async def extract(self, text: str) -> LetterExtraction:
         self.texts.append(text)
         if self.error:
             raise ModelError(self.error)
         return LetterExtraction.model_validate_json(json.dumps(self.answer))
+
+    async def translate(self, passages: list[str]) -> list[str]:
+        self.passages = passages
+        if self.translation_error:
+            raise ModelError(self.translation_error)
+        return [f"EN {passage}" for passage in passages]
 
 
 @pytest.fixture
@@ -296,6 +323,8 @@ def test_analysis_endpoint(fake: FakeModel) -> None:
         "hidden": [],
     }
     assert "Haushaltshilfe" in fake.texts[0]
+    # The analysis never asks for a translation.
+    assert fake.passages == []
     assert "Max Muster" in fake.texts[0]
 
 
@@ -322,6 +351,52 @@ def test_personal_data_is_hidden_from_the_ai(
     assert body["extraction"] == EXPECTED["extraction"]
     assert body["deadline_results"] == EXPECTED["deadline_results"]
     assert body["unverified"] == []
+
+
+def translate(query: str = "") -> httpx.Response:
+    return client.post(
+        f"/letters/translation?{query}",
+        content=(LETTER / "letter.pdf").read_bytes(),
+        headers={"Content-Type": "application/pdf"},
+    )
+
+
+def test_translation_endpoint(fake: FakeModel) -> None:
+    response = translate()
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    translation = response.json()["translation"]
+    assert len(translation) == len(fake.passages) > 10
+    sentence = next(p for p in translation if "Haushaltshilfe" in p["german"])
+    assert sentence["english"] == f"EN {sentence['german']}"
+    # Translating never asks for an analysis.
+    assert fake.texts == []
+
+
+def test_a_failed_translation_is_null(fake: FakeModel) -> None:
+    fake.translation_error = "rate_limited"
+    response = translate()
+
+    assert response.status_code == 200
+    assert response.json() == {"translation": None}
+
+
+def test_translation_without_a_model() -> None:
+    app.dependency_overrides[ai.get_model] = lambda: None
+    try:
+        assert translate().status_code == 503
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_personal_data_is_hidden_from_the_translation(fake: FakeModel) -> None:
+    response = translate("hide_personal_data=true")
+
+    sent = " ".join(fake.passages)
+    assert "Max Muster" not in sent and "[Name 1]" in sent
+    german = [passage["german"] for passage in response.json()["translation"]]
+    assert "Max Muster" in german
 
 
 def test_placeholders_in_the_answer_are_restored(fake: FakeModel) -> None:

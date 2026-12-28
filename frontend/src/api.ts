@@ -1,25 +1,57 @@
-import type { Analysis } from './types'
+import type { Analysis, TranslatedPassage } from './types'
 
 /** An error whose message can be shown to the user. */
 export class ApiError extends Error {}
 
 const UNREACHABLE = 'The backend could not be reached. Is it running?'
 
-/**
- * Sends a PDF file, or text pasted by the user. With hidePersonalData, the
- * backend hides the recipient's name and address, IBANs and tax numbers from
- * the AI.
- */
-export async function analyzeLetter(
+interface Options {
+  /** Hide the recipient's name and address, IBANs and tax numbers from the AI. */
+  hidePersonalData: boolean
+}
+
+/** Sends a PDF file, or text pasted by the user, to be analysed. */
+export function analyzeLetter(
   letter: File | string,
   signal: AbortSignal,
-  { hidePersonalData }: { hidePersonalData: boolean },
+  options: Options,
 ): Promise<Analysis> {
+  return send<Analysis>('analysis', letter, signal, options)
+}
+
+/**
+ * Asks for the letter in English, at the same time as its analysis. Null if it
+ * could not be translated: the analysis is shown either way.
+ */
+export async function translateLetter(
+  letter: File | string,
+  signal: AbortSignal,
+  options: Options,
+): Promise<TranslatedPassage[] | null> {
+  try {
+    const body = await send<{ translation: TranslatedPassage[] | null }>(
+      'translation',
+      letter,
+      signal,
+      options,
+    )
+    return body.translation
+  } catch {
+    return null
+  }
+}
+
+async function send<T>(
+  path: 'analysis' | 'translation',
+  letter: File | string,
+  signal: AbortSignal,
+  { hidePersonalData }: Options,
+): Promise<T> {
   const contentType = typeof letter === 'string' ? 'text/plain; charset=utf-8' : 'application/pdf'
   let response: Response
   try {
     const query = hidePersonalData ? '?hide_personal_data=true' : ''
-    response = await fetch(`/api/letters/analysis${query}`, {
+    response = await fetch(`/api/letters/${path}${query}`, {
       method: 'POST',
       headers: { 'Content-Type': contentType },
       body: letter,
@@ -39,7 +71,7 @@ export async function analyzeLetter(
     throw new ApiError(UNREACHABLE)
   }
   if (!response.ok) throw new ApiError(errorMessage(body))
-  return body as Analysis
+  return body as T
 }
 
 function errorMessage(body: unknown): string {

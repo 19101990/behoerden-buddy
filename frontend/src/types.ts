@@ -82,4 +82,9 @@ export interface Analysis {
   hidden: HiddenKind[]
 }
 
+export interface TranslatedPassage {
+  german: string
+  english: string
+}
+
 export type HiddenKind = 'name' | 'address' | 'iban' | 'tax_number'
